@@ -2,7 +2,7 @@
 <html lang="fr"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BINTU KaZi v2.6.1</title>
+<title>BINTU KaZi v2.7.0</title>
 <style>
 body{font-family:Arial;background:#eef2f0;margin:0;padding:15px}
 .header{background:linear-gradient(135deg,#0a7a42,#063d22);color:#fff;padding:25px;border-radius:20px;text-align:center}
@@ -32,7 +32,7 @@ if(n==5&&typeof majPaiement=='function')majPaiement();window.scrollTo(0,0)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head><body>
 <div class="ticker"><span>🔒 BINTU KaZi Sécurisé - Ne partage jamais ton PIN - Vérifie le numéro officiel</span></div>
-<div class="header"><h1>🔒 BINTU KaZi</h1><p>Version 2.6.1 - Paiement et Administration</p><p>Le travail du peuple, par le peuple, pour le peuple.</p></div>
+<div class="header"><h1>🔒 BINTU KaZi</h1><p>Version 2.7.0 - Paiement et Administration</p><p>Le travail du peuple, par le peuple, pour le peuple.</p></div>
 <p class="etape" id="etapeTexte">Étape 1 sur 5</p>
 
 <div class="card active" id="page1"><h2>👋 Bienvenue chez BINTU KaZi</h2>
@@ -76,13 +76,15 @@ if(n==5&&typeof majPaiement=='function')majPaiement();window.scrollTo(0,0)}
 <option value="depot">Déposer</option><option value="investissement">Investir</option><option value="retrait">Retirer</option></select>
 <label>2. Investisseur :</label><select id="typeInvestisseur" onchange="majPaiement()">
 <option value="national_rdc">🇨🇩 National RDC</option><option value="etranger">🌍 Étranger</option></select>
-<label>3. Moyen de paiement :</label><select id="moyenPaiement" onchange="majPaiement()"></select>
+<label>3. Choisis ton opérateur :</label><select id="moyenPaiement" onchange="majPaiement()"></select>
 <div class="info" id="infoPaiement">Chargement...</div>
 <label>4. Montant :</label><input id="montant" type="number" placeholder="Ex: 10000">
 <label>5. Devise :</label><select id="devise"><option>CDF</option><option>USD</option></select>
 <div id="blocDuree" style="display:none"><label>6. Durée :</label>
 <select id="duree"><option value="7_jours">7 jours</option><option value="30_jours">30 jours</option></select></div>
-<button onclick="envoyerOperation()">✅ Confirmer l'opération</button><p id="msgOperation"></p>
+<button class="orange" id="btnSIM" onclick="ouvrirSIM()">📲 Ouvrir le menu de ma SIM</button>
+<p>👆 Clique ce bouton, choisis ta SIM si le téléphone le demande, puis dans le menu de l'opérateur fais <b>Transfert / Envoyer l'argent</b> vers le numéro officiel affiché ci-dessus, avec ton montant.</p>
+<button onclick="envoyerOperation()">✅ J'ai fait le dépôt, confirmer</button><p id="msgOperation"></p>
 <button class="rouge" onclick="location.reload()">Se déconnecter</button></div>
 
 <div class="card" id="page6"><h2>🔐 Connexion Administrateur</h2>
@@ -103,12 +105,17 @@ if(n==5&&typeof majPaiement=='function')majPaiement();window.scrollTo(0,0)}
 
 <script>
 var db=null,auth=null,monPin='',monNom='',monTel='',maLat=null,maLng=null,parametres={};
+var USSD={mpesa:['*1122#','📱 Ouvrir M-Pesa Vodacom *1122#'],orange_money:['*144#','🟠 Ouvrir Orange Money *144#'],airtel_money:['*501#','🔴 Ouvrir Airtel Money *501#'],africell_money:['*1020#','🟣 Ouvrir Africell Money *1020#']};
 var CHAMPS=['mpesaNumero','mpesaNom','orangeNumero','orangeNom','airtelNumero','airtelNom','africellNumero','africellNom','banqueNom','banqueCompte','banqueBeneficiaire','visaLien'];
 document.getElementById('champsAdmin').innerHTML=CHAMPS.map(function(c){return '<label>'+c+'</label><input id="'+c+'">'}).join('');
 try{firebase.initializeApp({apiKey:"AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",authDomain:"bintu-kazi-eb19e.firebaseapp.com",projectId:"bintu-kazi-eb19e",storageBucket:"bintu-kazi-eb19e.firebasestorage.app",messagingSenderId:"1046998295688",appId:"1:1046998295688:web:61dc1fbd1ae57cc8cdeb3d"});
 db=firebase.firestore();auth=firebase.auth()}catch(e){console.log(e)}
 function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function $(id){return document.getElementById(id)}
+function ouvrirSIM(){var m=$('moyenPaiement').value;
+if(!USSD[m]){alert('Choisis d abord un opérateur Mobile Money');return}
+if(!$('montant').value){alert('Écris d abord le montant, puis clique ce bouton');return}
+window.location.href='tel:'+encodeURIComponent(USSD[m][0])}
 async function chargerParametres(){try{var d=await db.collection('parametres').doc('paiements').get();parametres=d.exists?d.data():{}}catch(e){parametres={}}}
 chargerParametres();
 function localisation(){$('locTexte').innerText='Recherche...';navigator.geolocation.getCurrentPosition(function(p){maLat=p.coords.latitude;maLng=p.coords.longitude;$('locTexte').innerText='✅ Localisation ajoutée'},function(){$('locTexte').innerText='⚠️ Refusée, continue sans'})}
@@ -132,19 +139,21 @@ $('telMasque').innerText=tel.slice(0,3)+'***'+tel.slice(-4);$('solde').innerText
 catch(e){$('erreurConnexion').innerText='Erreur : '+e.message;$('btnConnexion').innerText='Se connecter'}}
 async function majPaiement(){await chargerParametres();var inv=$('typeInvestisseur').value,moyen=$('moyenPaiement'),ancien=moyen.value;
 $('blocDuree').style.display=$('typeOperation').value=='investissement'?'block':'none';
-if(inv=='national_rdc'){moyen.innerHTML='<option value="mpesa">📱 M-Pesa</option><option value="orange_money">🟠 Orange Money</option><option value="airtel_money">🔴 Airtel Money</option><option value="africell_money">🟣 Africell Money</option>';$('devise').value='CDF'}
+if(inv=='national_rdc'){moyen.innerHTML='<option value="mpesa">📱 M-Pesa Vodacom</option><option value="orange_money">🟠 Orange Money</option><option value="airtel_money">🔴 Airtel Money</option><option value="africell_money">🟣 Africell Money</option>';$('devise').value='CDF'}
 else{moyen.innerHTML='<option value="visa">💳 Visa</option><option value="virement_bancaire">🏦 Virement bancaire</option>';$('devise').value='USD'}
 if(ancien&&moyen.querySelector('[value="'+ancien+'"]'))moyen.value=ancien;
 var m=moyen.value,info=$('infoPaiement');
+$('btnSIM').innerText=USSD[m]?USSD[m][1]:'📲 Paiement par carte / banque';
+$('btnSIM').style.display=USSD[m]?'block':'none';
 var nums={mpesa:[parametres.mpesaNumero,parametres.mpesaNom,'M-Pesa'],orange_money:[parametres.orangeNumero,parametres.orangeNom,'Orange Money'],airtel_money:[parametres.airtelNumero,parametres.airtelNom,'Airtel Money'],africell_money:[parametres.africellNumero,parametres.africellNom,'Africell Money']};
-if(nums[m])info.innerHTML=nums[m][0]?'<b>Numéro officiel '+nums[m][2]+' :</b><br><span style="font-size:22px"><b>'+esc(nums[m][0])+'</b></span><br>Bénéficiaire : <b>'+esc(nums[m][1]||'BINTU KaZi')+'</b>':'<b>⚠️ Numéro '+nums[m][2]+' pas encore publié.</b>';
+if(nums[m])info.innerHTML=nums[m][0]?'<b>Envoie vers ce numéro officiel '+nums[m][2]+' :</b><br><span style="font-size:24px"><b>'+esc(nums[m][0])+'</b></span><br>Bénéficiaire : <b>'+esc(nums[m][1]||'BINTU KaZi')+'</b><br>Retiens ce numéro, tu le taperas dans le menu de ta SIM.':'<b>⚠️ Numéro '+nums[m][2]+' pas encore publié par l administration.</b>';
 else if(m=='visa')info.innerHTML=parametres.visaLien?'<a href="'+esc(parametres.visaLien)+'" target="_blank">💳 Ouvrir le paiement Visa officiel</a>':'<b>💳 Visa :</b> lien pas encore publié.';
 else info.innerHTML=parametres.banqueCompte?'<b>🏦 Banque :</b> '+esc(parametres.banqueNom)+'<br>Compte : <b>'+esc(parametres.banqueCompte)+'</b><br>Bénéficiaire : <b>'+esc(parametres.banqueBeneficiaire||'BINTU KaZi')+'</b>':'<b>🏦 Banque :</b> coordonnées pas encore publiées.'}
 async function envoyerOperation(){var montant=+$('montant').value;
 if(!montant){alert('Montant incorrect');return}
-if(prompt('Confirme avec ton PIN')!==monPin){alert('🔴 PIN incorrect');return}
+if(prompt('Confirme avec ton PIN BINTU KaZi')!==monPin){alert('🔴 PIN incorrect');return}
 try{await db.collection('operations').add({nomInvestisseur:monNom,telephoneInvestisseur:monTel,typeOperation:$('typeOperation').value,typeInvestisseur:$('typeInvestisseur').value,moyenPaiement:$('moyenPaiement').value,montant:montant,devise:$('devise').value,duree:$('typeOperation').value=='investissement'?$('duree').value:'aucune',statut:'en_attente_validation',dateOperation:firebase.firestore.FieldValue.serverTimestamp()});
-$('msgOperation').innerHTML='<span style="color:green"><b>✅ Demande envoyée</b></span>';alert('✅ Demande envoyée')}
+$('msgOperation').innerHTML='<span style="color:green"><b>✅ Demande envoyée à l administration</b></span>';alert('✅ Demande envoyée')}
 catch(e){$('msgOperation').innerText='Erreur : '+e.message}}
 async function connexionAdmin(){try{var r=await auth.signInWithEmailAndPassword($('adminEmail').value.trim(),$('adminPass').value);
 if(r.user.email!=='wotobenjamin20@gmail.com'){await auth.signOut();throw new Error('Pas administrateur')}
@@ -165,4 +174,4 @@ async function remplirParametres(){await chargerParametres();CHAMPS.forEach(func
 async function enregistrerParametres(){var data={};CHAMPS.forEach(function(c){data[c]=$(c).value.trim()});
 try{await db.collection('parametres').doc('paiements').set(data);parametres=data;$('msgParametres').innerText='✅ Numéros enregistrés'}catch(e){$('msgParametres').innerText='Erreur : '+e.message}}
 </script>
-</body></html>ta
+</body></html>
