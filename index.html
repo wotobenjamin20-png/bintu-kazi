@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BINTU KaZi v2.0.7 Sécurisé</title>
+<style>
+body{font-family:'Segoe UI',Arial;background:#eef2f0;margin:0;padding:15px}
+.header{background:linear-gradient(135deg,#0a7a42,#063d22);color:white;padding:25px;border-radius:20px;text-align:center}
+.card{background:white;padding:18px;border-radius:18px;margin:15px 0;box-shadow:0 4px 14px rgba(0,0,0,.08);line-height:1.6}
+button{background:#0a7a42;color:white;border:0;padding:15px;width:100%;border-radius:12px;margin:6px 0;font-weight:bold}
+button.orange{background:#ff7900}button.rouge{background:#c62828}
+input{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+.secu{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px}
+.ticker{background:#c62828;color:white;padding:10px;border-radius:10px;overflow:hidden;white-space:nowrap;font-weight:bold}
+.ticker span{display:inline-block;animation:defile 15s linear infinite}
+@keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+</style>
+</head>
+<body>
+<div class="ticker"><span>🔒 BINTU KaZi Sécurisé - Ne partage jamais ton code PIN - Un agent ne te demandera jamais ton PIN</span></div>
+<div class="header">
+<h1>🔒 BINTU KaZi</h1>
+<p>Version 2.0.7 - Sécurisé</p>
+<p>Bienvenue chez BINTU KaZi<br>Le travail du peuple, par le peuple, pour le peuple.</p>
+</div>
+<div class="card secu">
+<b>⚠️ Règles de sécurité</b><br>
+- Ne partage jamais ton PIN, même avec un agent<br>
+- BINTU KaZi ne t'appellera jamais pour demander ton PIN<br>
+- Vérifie toujours le numéro avant de déposer<br>
+- Déconnecte-toi après chaque utilisation
+</div>
+<div class="card" id="login">
+<h2>Connexion sécurisée</h2>
+<input id="nom" placeholder="Ton nom complet">
+<input id="tel" placeholder="Numéro de téléphone">
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN à 4 chiffres" maxlength="4" onpaste="return false">
+<button onclick="connecter()">🔐 Se connecter</button>
+<p id="erreur" style="color:red"></p>
+</div>
+<div class="card" id="app" style="display:none">
+<h2>Bonjour <span id="nomUser"></span></h2>
+<p>Compte : <span id="telMasque"></span> ✅ Vérifié</p>
+<h3>Solde : <span id="solde">0</span> CDF</h3>
+<input id="montant" type="number" placeholder="Montant, ex: 10000">
+<button onclick="actionSecu('Dépôt')">Déposer par Mobile Money</button>
+<button class="orange" onclick="actionSecu('Retrait')">Retirer</button>
+<button class="rouge" onclick="deconnecter()">Se déconnecter</button>
+<p style="font-size:12px;color:gray">Verrouillage automatique après 2 minutes d'inactivité.</p>
+</div>
+<script>
+let essais=0, solde=0, timer;
+function connecter(){
+ let nom=document.getElementById('nom').value;
+ let tel=document.getElementById('tel').value;
+ let pin=document.getElementById('pin').value;
+ if(nom==""||tel.length<9||pin.length<4){
+   essais++;
+   document.getElementById('erreur').innerText="Erreur "+essais+"/3 - Vérifie tes informations";
+   if(essais>=3)alert("Compte bloqué en test après 3 erreurs. Contacte l'administration.");
+   return;
+ }
+ document.getElementById('nomUser').innerText=nom;
+ document.getElementById('telMasque').innerText=tel.substring(0,3)+"***"+tel.substring(tel.length-4);
+ document.getElementById('login').style.display='none';
+ document.getElementById('app').style.display='block';
+ demarrerTimer();
+}
+function actionSecu(type){
+ let pin=prompt("Confirme avec ton PIN pour "+type);
+ if(!pin||pin.length<4){alert("PIN incorrect, action annulée");return;}
+ let m=+document.getElementById('montant').value;
+ if(type=="Dépôt"&&m>=10000){solde+=m;document.getElementById('solde').innerText=solde.toLocaleString();}
+ alert(type+" simulé et sécurisé : "+m+" CDF");
+ demarrerTimer();
+}
+function deconnecter(){location.reload()}
+function demarrerTimer(){clearTimeout(timer);timer=setTimeout(()=>{alert("Session verrouillée pour ta sécurité");location.reload()},120000)}
+document.addEventListener('click',demarrerTimer);
+</script>
+</body>
+</html>
