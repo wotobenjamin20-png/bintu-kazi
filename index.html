@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BINTU KaZi v2.6.0</title>
-<style>
+<style><script>
+function aller(n){
+ for(var i=1;i<=8;i++){var p=document.getElementById('page'+i);if(p)p.classList.remove('active');}
+ document.getElementById('page'+n).classList.add('active');
+ document.getElementById('etapeTexte').innerText=n<=5?"Étape "+n+" sur 5":(n==8?"Connexion utilisateur":"Administration BINTU KaZi");
+ if(n==5&&typeof majPaiement==="function")majPaiement();
+ window.scrollTo(0,0);
+}
+ </script>
 body{font-family:Arial;background:#eef2f0;margin:0;padding:15px;padding-bottom:40px}
 .header{background:linear-gradient(135deg,#0a7a42,#063d22);color:white;padding:25px;border-radius:20px;text-align:center}
 .card{background:white;padding:18px;border-radius:18px;margin:15px 0;box-shadow:0 4px 14px rgba(0,0,0,.08);line-height:1.6;display:none}
