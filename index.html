@@ -3,16 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BINTU KaZi v2.6.0</title>
-<style><script>
-function aller(n){
- for(var i=1;i<=8;i++){var p=document.getElementById('page'+i);if(p)p.classList.remove('active');}
- document.getElementById('page'+n).classList.add('active');
- document.getElementById('etapeTexte').innerText=n<=5?"Étape "+n+" sur 5":(n==8?"Connexion utilisateur":"Administration BINTU KaZi");
- if(n==5&&typeof majPaiement==="function")majPaiement();
- window.scrollTo(0,0);
-}
- </script>
+<title>BINTU KaZi v2.6.1</title>
+<style>
 body{font-family:Arial;background:#eef2f0;margin:0;padding:15px;padding-bottom:40px}
 .header{background:linear-gradient(135deg,#0a7a42,#063d22);color:white;padding:25px;border-radius:20px;text-align:center}
 .card{background:white;padding:18px;border-radius:18px;margin:15px 0;box-shadow:0 4px 14px rgba(0,0,0,.08);line-height:1.6;display:none}
@@ -31,13 +23,22 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-r
 .etape{text-align:center;color:#0a7a42;font-weight:bold}
 label{font-weight:bold;color:#063d22}
 </style>
+<script>
+function aller(n){
+ for(var i=1;i<=8;i++){var p=document.getElementById('page'+i);if(p)p.classList.remove('active');}
+ document.getElementById('page'+n).classList.add('active');
+ document.getElementById('etapeTexte').innerText=n<=5?"Étape "+n+" sur 5":(n==8?"Connexion utilisateur":"Administration BINTU KaZi");
+ if(n==5&&typeof majPaiement==="function")majPaiement();
+ window.scrollTo(0,0);
+}
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head>
 <body>
 <div class="ticker"><span>🔒 BINTU KaZi Sécurisé - Ne partage jamais ton PIN - Vérifie toujours le numéro officiel de paiement</span></div>
-<div class="header"><h1>🔒 BINTU KaZi</h1><p>Version 2.6.0 - Paiement et Administration</p><p>Le travail du peuple, par le peuple, pour le peuple.</p></div>
+<div class="header"><h1>🔒 BINTU KaZi</h1><p>Version 2.6.1 - Paiement et Administration</p><p>Le travail du peuple, par le peuple, pour le peuple.</p></div>
 <p class="etape" id="etapeTexte">Étape 1 sur 5</p>
 
 <div class="card active" id="page1">
@@ -82,103 +83,4 @@ label{font-weight:bold;color:#063d22}
 <div class="card" id="page4">
 <h2>⏳ Vérification en cours</h2>
 <div class="succes">Ton inscription a été enregistrée. L'administration va l'approuver.</div>
-<button onclick="aller(5)">Voir le menu de paiement ➜</button>
-</div>
-
-<div class="card" id="page5">
-<h2>Bonjour <span id="nomUser"></span> ✅</h2>
-<p>Compte : <span id="telMasque"></span></p>
-<h3>Solde : <span id="solde">0</span> CDF</h3>
-<h2>💳 Menu de paiement</h2>
-<label>1. Quelle opération veux-tu faire ?</label>
-<select id="typeOperation" onchange="majPaiement()">
-<option value="depot">Déposer de l'argent</option>
-<option value="investissement">Investir</option>
-<option value="retrait">Retirer de l'argent</option>
-</select>
-<label>2. Tu es investisseur :</label>
-<select id="typeInvestisseur" onchange="majPaiement()">
-<option value="national_rdc">🇨🇩 National, je suis en RDC</option>
-<option value="etranger">🌍 Étranger, je suis hors de la RDC</option>
-</select>
-<label>3. Choisis ton moyen de paiement :</label>
-<select id="moyenPaiement" onchange="majPaiement()"></select>
-<div class="info" id="infoPaiement">Chargement du numéro officiel...</div>
-<label>4. Montant :</label>
-<input id="montant" type="number" placeholder="Ex: 10000">
-<label>5. Devise :</label>
-<select id="devise">
-<option value="CDF">CDF - Franc congolais</option>
-<option value="USD">USD - Dollar</option>
-</select>
-<div id="blocDuree" style="display:none">
-<label>6. Durée de l'investissement :</label>
-<select id="duree">
-<option value="7_jours">7 jours</option>
-<option value="30_jours">30 jours</option>
-</select>
-</div>
-<button id="btnOperation" onclick="envoyerOperation()">✅ Confirmer l'opération</button>
-<p id="msgOperation"></p>
-<button class="rouge" onclick="location.reload()">Se déconnecter</button>
-</div>
-
-<div class="card" id="page6">
-<h2>🔐 Connexion Administrateur</h2>
-<p>Réservé à l'administration BINTU KaZi.</p>
-<input id="adminEmail" type="email" placeholder="Email administrateur">
-<input id="adminPass" type="password" placeholder="Mot de passe administrateur">
-<button class="bleu" onclick="connexionAdmin()">Entrer dans le tableau de bord</button>
-<p id="erreurAdmin" style="color:red"></p>
-<button class="gris" onclick="aller(1)">⬅ Retour</button>
-</div>
-
-<div class="card" id="page7">
-<h2>👑 Tableau de bord Admin</h2>
-<p id="adminConnecte"></p>
-<h3>✅ Investisseurs à approuver</h3>
-<button class="bleu" onclick="chargerInvestisseurs()">🔄 Actualiser les investisseurs</button>
-<div id="listeInvestisseurs">Chargement...</div>
-<h3>💳 Opérations à valider</h3>
-<button class="bleu" onclick="chargerOperations()">🔄 Actualiser les opérations</button>
-<div id="listeOperations">Chargement...</div>
-<h3>📱 Numéros officiels de paiement</h3>
-<p>Ces numéros s'afficheront chez tous les investisseurs.</p>
-<label>M-Pesa Vodacom</label>
-<input id="mpesaNumero" placeholder="Numéro M-Pesa officiel">
-<input id="mpesaNom" placeholder="Nom du bénéficiaire M-Pesa">
-<label>Orange Money</label>
-<input id="orangeNumero" placeholder="Numéro Orange Money officiel">
-<input id="orangeNom" placeholder="Nom du bénéficiaire Orange">
-<label>Airtel Money</label>
-<input id="airtelNumero" placeholder="Numéro Airtel Money officiel">
-<input id="airtelNom" placeholder="Nom du bénéficiaire Airtel">
-<label>Africell Money</label>
-<input id="africellNumero" placeholder="Numéro Africell Money officiel">
-<input id="africellNom" placeholder="Nom du bénéficiaire Africell">
-<label>Banque, pour les étrangers</label>
-<input id="banqueNom" placeholder="Nom de la banque">
-<input id="banqueCompte" placeholder="Numéro de compte bancaire">
-<input id="banqueBeneficiaire" placeholder="Nom du bénéficiaire du compte">
-<label>Visa, pour les étrangers</label>
-<input id="visaLien" placeholder="Lien de paiement Visa sécurisé">
-<button onclick="enregistrerParametres()">💾 Enregistrer les numéros officiels</button>
-<p id="msgParametres"></p>
-<button class="rouge" onclick="deconnexionAdmin()">Se déconnecter de l'admin</button>
-</div>
-
-<script>
-const firebaseConfig={apiKey:"AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",authDomain:"bintu-kazi-eb19e.firebaseapp.com",projectId:"bintu-kazi-eb19e",storageBucket:"bintu-kazi-eb19e.firebasestorage.app",messagingSenderId:"1046998295688",appId:"1:1046998295688:web:61dc1fbd1ae57cc8cdeb3d",measurementId:"G-984X2R0PTR"};
-firebase.initializeApp(firebaseConfig);
-const db=firebase.firestore();const auth=firebase.auth();
-let essais=0,monPin="",maLat=null,maLng=null,monNom="",monTel="",parametres={};
-function echapper(t){return String(t||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function aller(n){
- for(let i=1;i<=8;i++)document.getElementById('page'+i).classList.remove('active');
- document.getElementById('page'+n).classList.add('active');
- document.getElementById('etapeTexte').innerText=n<=5?"Étape "+n+" sur 5":(n==8?"Connexion utilisateur":"Administration BINTU KaZi");
- if(n==5)majPaiement();
- window.scrollTo(0,0);
-}
-async function chargerParametres(){
- try{let doc=
+<button onclick="aller(5)">Voir le
