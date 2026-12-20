@@ -3,19 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BINTU KaZi v2.1.0</title>
+<title>BINTU KaZi v2.3.0</title>
 <style>
 body{font-family:'Segoe UI',Arial;background:#eef2f0;margin:0;padding:15px;padding-bottom:90px}
 .header{background:linear-gradient(135deg,#0a7a42,#063d22);color:white;padding:25px;border-radius:20px;text-align:center}
 .card{background:white;padding:18px;border-radius:18px;margin:15px 0;box-shadow:0 4px 14px rgba(0,0,0,.08);line-height:1.6;display:none}
 .card.active{display:block}
 button{background:#0a7a42;color:white;border:0;padding:15px;width:100%;border-radius:12px;margin:6px 0;font-weight:bold}
-button.orange{background:#ff7900}button.gris{background:#777}button.rouge{background:#c62828}button.bleu{background:#1565c0}
+button.orange{background:#ff7900}button.gris{background:#777}button.rouge{background:#c62828}button.bleu{background:#1565c0}button.noir{background:#222}
 input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
 .alerte{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px;margin:10px 0}
 .succes{background:#e8f5e9;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:10px 0}
 .danger{background:#ffebee;border-left:5px solid #c62828;padding:12px;border-radius:10px;margin:10px 0}
-.secu{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px;margin:10px 0}
 .ticker{background:#c62828;color:white;padding:10px;border-radius:10px;overflow:hidden;white-space:nowrap;font-weight:bold;margin-bottom:12px}
 .ticker span{display:inline-block;animation:defile 15s linear infinite}
 @keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
@@ -23,96 +22,94 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-r
 details{background:#f7f7f7;border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0}
 summary{font-weight:bold;color:#0a7a42;font-size:17px}
 .whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 5px 15px rgba(0,0,0,.3);z-index:99}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border:1px solid #ccc;padding:7px;text-align:left}
+.photoRonde{width:130px;height:130px;object-fit:cover;border-radius:50%;display:none;margin:10px auto;border:4px solid #0a7a42}
+@media print{button,.whatsapp,.ticker{display:none}}
 </style>
 </head>
 <body>
 
 <div class="ticker"><span>🔒 BINTU KaZi Sécurisé - Ne partage jamais ton PIN - Un agent ne te demandera jamais ton PIN</span></div>
-
-<div class="header"><h1>🔒 BINTU KaZi</h1><p>Version 2.1.0 - Sécurisé</p><p>Le travail du peuple, par le peuple, pour le peuple.</p></div>
+<div class="header"><h1>🔒 BINTU KaZi</h1><p>Version 2.3.0 - Sécurisé</p><p>Le travail du peuple, par le peuple, pour le peuple.</p></div>
 <p class="etape" id="etapeTexte">Accueil</p>
 
-<!-- PAGE 1 : ACCUEIL -->
 <div class="card active" id="page1">
 <h2>👋 Bienvenue chez BINTU KaZi</h2>
-<p><b>BINTU KaZi</b> signifie <b>le travail du peuple</b>. Ici, ton argent ne dort pas. Dès 10.000 CDF, il peut financer de vrais commerçants de produits du quotidien.</p>
-
-<details open>
-<summary>🎯 Notre mission</summary>
-<p>Notre mission est de relier les Congolais qui veulent faire travailler leur épargne, même avec un petit montant, aux commerçants et travailleurs de nos quartiers qui ont besoin d'un fonds pour acheter et vendre des produits du quotidien.</p>
-<p>Nous voulons créer un système organisé, transparent et suivi, où chaque dépôt est enregistré, chaque commerçant est connu et classé, et chaque investisseur peut suivre l'évolution de son argent.</p>
-<p>Notre objectif n'est pas de promettre la richesse rapide. Notre objectif est de construire, étape par étape, une activité réelle, basée sur le travail, la confiance et la discipline.</p>
-<p><b>Le travail du peuple, par le peuple, pour le peuple.</b></p>
-</details>
-
-<details>
-<summary>📋 Notre état des besoins</summary>
-<p>Pour lancer BINTU KaZi dans de bonnes conditions et protéger l'argent des investisseurs, nous avons besoin de :</p>
-<p>- Un local de bureau identifiable<br>
-- Des ordinateurs et une connexion internet stable<br>
-- Un serveur sécurisé pour protéger les comptes et les données<br>
-- Un système officiel de paiement Mobile Money<br>
-- Un fonds de démarrage pour les premiers commerçants vérifiés<br>
-- Des agents de terrain pour vérifier et suivre les commerçants<br>
-- Un accompagnement juridique et comptable en RDC<br>
-- Des moyens de communication transparents</p>
-<p>Chaque soutien reçu sera enregistré et fera l'objet d'un rapport.</p>
-</details>
-
-<details>
-<summary>⚠️ Nos difficultés</summary>
-<p>Nous préférons dire la vérité dès le début :</p>
-<p>- Le manque de fonds pour le local, le matériel et le serveur<br>
-- La méfiance de la population à cause des arnaques<br>
-- Le suivi des commerçants sur le terrain<br>
-- Les retards possibles quand un commerçant vend lentement<br>
-- Le coût des démarches officielles</p>
-<p>C'est pour cela que nous commençons petit, avec des montants limités et des commerçants vérifiés.</p>
-</details>
-
-<details>
-<summary>🤝 Appel aux investisseurs</summary>
-<p>Nous lançons un appel aux investisseurs, aux partenaires et aux personnes de bonne volonté qui croient au travail de notre peuple.</p>
-<p>Nous ne vous demandons pas de nous faire confiance aveuglément. Visitez-nous, posez vos questions, vérifiez notre organisation, et commencez petit si vous décidez de nous accompagner.</p>
-<p>Nous nous engageons à enregistrer chaque dépôt et chaque retrait, à vous informer en cas de retard, à ne jamais vous demander votre PIN et à présenter des rapports d'activité.</p>
-<p><b>Investir comporte toujours un risque, aucun gain n'est garanti.</b> Mais avec l'organisation, la transparence et le travail réel, nous pouvons construire ensemble une solution congolaise, pour les Congolais.</p>
-</details>
-
-<div class="secu"><b>⚠️ Sécurité :</b><br>- Ne partage jamais ton PIN, même avec un agent<br>- BINTU KaZi ne t'appellera jamais pour demander ton PIN<br>- Vérifie toujours le numéro avant de déposer</div>
-
-<button class="bleu" onclick="allerVisite()">👀 Menu Visite - Demander un code d'accès</button>
-<button onclick="aller(2)">Je veux m'inscrire ➜</button>
-</div>
-
-<!-- PAGE VISITE -->
-<div class="card" id="pageVisite">
-<h2>👀 Espace Visite</h2>
-<p>Bienvenue visiteur. Pour prendre connaissance de notre mission, de notre état des besoins et de nos difficultés, demande un code d'accès à l'administration.</p>
-<input id="nomVisiteur" placeholder="Ton nom complet">
-<input id="telVisiteur" placeholder="Ton numéro WhatsApp">
-<button class="orange" onclick="demanderCode()">📩 Demander un code d'accès sur WhatsApp</button>
-<div class="alerte">L'administrateur te répondra sur WhatsApp avec un code utilisable une seule fois.</div>
-<input id="codeVisite" placeholder="Entre le code reçu" inputmode="numeric">
-<button onclick="entrerVisite()">Ouvrir la visite avec mon code</button>
-
-<div id="contenuVisite" style="display:none">
-<div class="succes">✅ Code accepté. Bonne visite chez BINTU KaZi.</div>
+<p><b>BINTU KaZi</b> signifie <b>le travail du peuple</b>. Dès 10.000 CDF, ton épargne peut financer de vrais commerçants de produits du quotidien.</p>
 <details open><summary>🎯 Notre mission</summary>
-<p>Relier les Congolais qui veulent faire travailler leur épargne aux commerçants et travailleurs de nos quartiers, dans un système organisé, transparent et suivi.</p>
+<p>Relier les Congolais qui veulent faire travailler leur épargne, même avec un petit montant, aux commerçants et travailleurs de nos quartiers, dans un système organisé, transparent et suivi.</p>
+<p>Notre objectif n'est pas la richesse rapide, mais une activité réelle, basée sur le travail, la confiance et la discipline.</p>
 <p><b>Le travail du peuple, par le peuple, pour le peuple.</b></p></details>
 <details><summary>📋 Notre état des besoins</summary>
-<p>Local de bureau, ordinateurs, internet stable, serveur sécurisé, paiement Mobile Money officiel, fonds de démarrage, agents de terrain, accompagnement juridique et comptable, communication transparente.</p></details>
+<p>- Local de bureau identifiable<br>- Ordinateurs et internet stable<br>- Serveur sécurisé<br>- Paiement Mobile Money officiel<br>- Fonds de démarrage<br>- Agents de terrain<br>- Accompagnement juridique et comptable en RDC<br>- Communication transparente</p>
+<p>Chaque soutien reçu sera enregistré et fera l'objet d'un rapport.</p></details>
 <details><summary>⚠️ Nos difficultés</summary>
-<p>Manque de fonds, méfiance de la population à cause des arnaques, suivi des commerçants, retards possibles de vente, coût des démarches officielles. Nous commençons donc petit et avec prudence.</p></details>
+<p>- Manque de fonds pour le local, le matériel et le serveur<br>- Méfiance de la population à cause des arnaques<br>- Suivi des commerçants sur le terrain<br>- Retards possibles quand un commerçant vend lentement<br>- Coût des démarches officielles</p>
+<p>Nous commençons donc petit, avec des montants limités et des commerçants vérifiés.</p></details>
 <details><summary>🤝 Appel aux investisseurs</summary>
-<p>Ne nous faites pas confiance aveuglément : visitez, questionnez, vérifiez, commencez petit. Investir comporte toujours un risque, aucun gain n'est garanti.</p></details>
-<button onclick="aller(2)">Je veux m'inscrire ➜</button>
+<p>Ne nous faites pas confiance aveuglément : visitez, posez vos questions, vérifiez notre organisation, commencez petit.</p>
+<p><b>Investir comporte toujours un risque, aucun gain n'est garanti.</b></p></details>
+<div class="alerte"><b>⚠️ Sécurité :</b> Ne partage jamais ton PIN, même avec un agent.</div>
+<button class="bleu" onclick="allerVisite()">👀 Menu Visite - Demander un code</button>
+<button onclick="aller(2)">🆕 Je suis nouveau - M'inscrire</button>
+<button class="orange" onclick="afficher('pageConnexion','Utilisateur existant')">👤 J'ai déjà un compte - Me connecter</button>
+<button class="noir" onclick="afficher('pageAdminLogin','Espace administrateur')">👑 Espace Administrateur</button>
 </div>
 
+<div class="card" id="pageConnexion">
+<h2>👤 Utilisateur existant</h2>
+<p>Entre ton numéro et ton PIN pour ouvrir ton compte.</p>
+<input id="telConnexion" placeholder="Ton numéro, ex: 0991234567">
+<input id="pinConnexion" type="password" inputmode="numeric" placeholder="Ton PIN à 4 chiffres" maxlength="4">
+<button onclick="connecter()">Se connecter</button>
+<div class="alerte">PIN oublié ? Contacte l'administration sur WhatsApp. Ne donne ton PIN à personne.</div>
 <button class="gris" onclick="aller(1)">⬅ Retour à l'accueil</button>
 </div>
 
-<!-- PAGE 2 -->
+<div class="card" id="pageAdminLogin">
+<h2>👑 Espace Administrateur</h2>
+<p>Réservé à l'administration BINTU KaZi.</p>
+<input id="pinAdmin" type="password" inputmode="numeric" placeholder="Code administrateur" maxlength="6">
+<button class="noir" onclick="connecterAdmin()">Entrer dans l'administration</button>
+<button class="gris" onclick="aller(1)">⬅ Retour à l'accueil</button>
+</div>
+
+<div class="card" id="pageAdmin">
+<h2>👑 Menu Administrateur</h2>
+<div class="succes">Bienvenue Administrateur BINTU KaZi ✅</div>
+<p><b>📊 Résumé du jour (exemple)</b><br>Utilisateurs inscrits : 0<br>Comptes en attente de vérification : 0<br>Demandes de code visite : reçues sur ton WhatsApp<br>Total dépôts : 0 CDF<br>Retraits en attente : 0 CDF</p>
+<button class="orange" onclick="genererCodeVisite()">🎟️ Générer un code visite</button>
+<p id="nouveauCode" style="font-weight:bold;color:#0a7a42"></p>
+<h3>📄 Rapport financier</h3>
+<table>
+<tr><th>Nom</th><th>Numéro</th><th>Montant</th><th>Statut</th></tr>
+<tr><td>Exemple</td><td>099***4567</td><td>10.000 CDF</td><td>En attente</td></tr>
+</table>
+<button class="bleu" onclick="window.print()">🖨️ Imprimer / Télécharger le rapport en PDF</button>
+<button onclick="window.open('https://wa.me/243987594935','_blank')">💬 Ouvrir mon WhatsApp admin</button>
+<button class="rouge" onclick="location.reload()">Se déconnecter</button>
+</div>
+
+<div class="card" id="pageVisite">
+<h2>👀 Espace Visite</h2>
+<p>Demande un code d'accès à l'administration pour connaître notre mission, nos besoins et nos difficultés.</p>
+<input id="nomVisiteur" placeholder="Ton nom complet">
+<input id="telVisiteur" placeholder="Ton numéro WhatsApp">
+<button class="orange" onclick="demanderCode()">📩 Demander un code sur WhatsApp</button>
+<input id="codeVisite" placeholder="Entre le code reçu" inputmode="numeric">
+<button onclick="entrerVisite()">Ouvrir la visite avec mon code</button>
+<div id="contenuVisite" style="display:none">
+<div class="succes">✅ Code accepté. Bonne visite chez BINTU KaZi.</div>
+<details open><summary>🎯 Notre mission</summary><p>Relier l'épargne des Congolais aux commerçants de nos quartiers, avec transparence et suivi.</p></details>
+<details><summary>📋 Notre état des besoins</summary><p>Local, ordinateurs, internet, serveur sécurisé, Mobile Money officiel, fonds de démarrage, agents de terrain, accompagnement juridique et comptable.</p></details>
+<details><summary>⚠️ Nos difficultés</summary><p>Manque de fonds, méfiance à cause des arnaques, suivi des commerçants, retards possibles, démarches officielles.</p></details>
+<details><summary>🤝 Appel aux investisseurs</summary><p>Visitez, questionnez, vérifiez, commencez petit. Aucun gain n'est garanti.</p></details>
+<button onclick="aller(2)">Je veux m'inscrire ➜</button>
+</div>
+<button class="gris" onclick="aller(1)">⬅ Retour à l'accueil</button>
+</div>
+
 <div class="card" id="page2">
 <h2>🎯 Teste ton niveau</h2>
 <select id="q1"><option value="0">Je n'ai jamais investi</option><option value="1">J'ai déjà investi</option></select>
@@ -123,92 +120,105 @@ summary{font-weight:bold;color:#0a7a42;font-size:17px}
 <button id="btn2" style="display:none" onclick="aller(3)">Suivant ➜</button>
 </div>
 
-<!-- PAGE 3 -->
 <div class="card" id="page3">
 <h2>💡 Qui sommes-nous ?</h2>
-<p><b>BINTU</b> = les gens, le peuple. <b>KaZi</b> = le travail.</p>
-<p><b>Vision :</b> Chaque Congolais peut financer le travail réel de son pays.</p>
-<p><b>Business plan :</b> Dépôt Mobile Money → 10 commerçants à 100.000 CDF → Vente → Remboursement → Partage du bénéfice.</p>
+<p><b>BINTU</b> = le peuple. <b>KaZi</b> = le travail.</p>
+<p>Dépôt Mobile Money → commerçants vérifiés → vente → remboursement → partage du bénéfice.</p>
 <p>🔵 Bleu = paie bien<br>🟠 Orange = paie assez bien<br>🔴 Rouge X = litigieux, exclu</p>
 <button class="gris" onclick="aller(2)">⬅ Retour</button>
 <button onclick="aller(4)">Je m'inscris ➜</button>
 </div>
 
-<!-- PAGE 4 -->
 <div class="card" id="page4">
 <h2>🔐 Inscription sécurisée</h2>
 <input id="nom" placeholder="Ton nom complet">
 <input id="tel" placeholder="Numéro WhatsApp, ex: 0991234567">
 <input id="email" placeholder="Ton adresse email">
-<input id="pin" type="password" inputmode="numeric" placeholder="Crée ton PIN à 4 chiffres" maxlength="4" onpaste="return false">
+<p><b>📸 Ta photo (obligatoire)</b><br><small>Appuie ci-dessous pour prendre une photo ou choisir dans ta galerie. Sans photo, l'inscription est bloquée.</small></p>
+<input id="photo" type="file" accept="image/*" capture="user" onchange="apercuPhoto(event)">
+<img id="photoApercu" class="photoRonde">
+<input id="pin" type="password" inputmode="numeric" placeholder="Crée ton PIN à 4 chiffres" maxlength="4">
 <button onclick="inscrire()">Créer mon compte</button>
-<p id="erreur" style="color:red"></p>
+<p id="erreur" style="color:red;font-weight:bold"></p>
+<button class="gris" onclick="aller(3)">⬅ Retour</button>
 </div>
 
-<!-- PAGE 5 -->
 <div class="card" id="page5">
 <h2>⏳ Vérification en cours</h2>
-<div class="alerte"><b>Information :</b> Ton compte a été envoyé à l'administration pour vérification.</div>
-<p>1. Garde ton téléphone près de toi<br>2. Tu recevras une alerte quand ton compte sera vérifié<br>3. Ne dépose pas encore d'argent</p>
-<button class="orange" onclick="verifier()">Simuler la réponse de l'administration</button>
+<img id="photoVerif" class="photoRonde">
+<div class="alerte">Ton compte avec ta photo a été envoyé à l'administration pour vérification. Ne dépose pas encore d'argent.</div>
+<button class="orange" onclick="aller(6)">Simuler la réponse de l'administration</button>
 </div>
 
-<!-- PAGE 6 -->
 <div class="card" id="page6">
 <h2>✅ Compte vérifié</h2>
-<div class="succes"><b>Félicitations <span id="nomVerifie"></span> !</b><br>Ton compte a été vérifié par l'administration BINTU KaZi.</div>
-<p><b>Ce qu'il faut faire :</b><br>1. Premier dépôt minimum 10.000 CDF<br>2. Choisis 7 jours ou 30 jours<br>3. Garde ton PIN secret</p>
+<div class="succes">Félicitations <span id="nomVerifie"></span> ! Ton compte est vérifié.</div>
 <button onclick="entrer()">Entrer dans mon compte ➜</button>
 </div>
 
-<!-- PAGE 7 -->
 <div class="card" id="page7">
 <h2>Bonjour <span id="nomUser"></span> ✅</h2>
+<img id="photoUser" class="photoRonde">
 <p>Compte : <span id="telMasque"></span> ✅ Vérifié</p>
 <h3>Solde : <span id="solde">0</span> CDF</h3>
-<div class="danger"><b>⚠️ Anomalies :</b> Aucune anomalie grave. Ton compte est en règle.</div>
-<div class="alerte">🟠 Si un commerçant orange retarde, tu seras alerté ici.<br>🔴 PIN incorrect 3 fois = blocage<br>🔴 Connexion sur un autre téléphone = alerte</div>
+<div class="danger"><b>⚠️ Anomalies :</b> Aucune anomalie grave.</div>
 <input id="montant" type="number" placeholder="Montant, ex: 10000">
 <button onclick="actionSecu('Dépôt')">Déposer par Mobile Money</button>
 <button class="orange" onclick="actionSecu('Retrait')">Retirer</button>
 <button class="bleu" onclick="allerVisite()">👀 Menu Visite</button>
 <button class="rouge" onclick="location.reload()">Se déconnecter</button>
-<p style="font-size:12px;color:gray">Verrouillage automatique après 2 minutes d'inactivité.</p>
 </div>
 
 <a class="whatsapp" href="https://wa.me/243987594935?text=Bonjour%20Administration%20BINTU%20KaZi" target="_blank">💬</a>
 
 <script>
-let essais=0,solde=0,timer,monPin="";
+let essais=0,solde=0,monPin="",photoData="";
 let codeVisiteTest="202612";
-function cacherTout(){
- for(let i=1;i<=7;i++)document.getElementById('page'+i).classList.remove('active');
- document.getElementById('pageVisite').classList.remove('active');
+let codeAdminTest="2026";
+function cacherTout(){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'))}
+function afficher(id,titre){cacherTout();document.getElementById(id).classList.add('active');document.getElementById('etapeTexte').innerText=titre;window.scrollTo(0,0)}
+function aller(n){afficher('page'+n,n==1?"Accueil":"Étape "+n+" sur 7")}
+function allerVisite(){afficher('pageVisite',"Menu Visite")}
+function apercuPhoto(event){
+ let fichier=event.target.files[0];
+ if(!fichier)return;
+ let lecteur=new FileReader();
+ lecteur.onload=function(e){
+  photoData=e.target.result;
+  let img=document.getElementById('photoApercu');
+  img.src=photoData;img.style.display='block';
+  document.getElementById('erreur').innerText="";
+ };
+ lecteur.readAsDataURL(fichier);
 }
-function aller(n){
- cacherTout();
- document.getElementById('page'+n).classList.add('active');
- document.getElementById('etapeTexte').innerText=n==1?"Accueil":"Étape "+n+" sur 7";
- window.scrollTo(0,0);
+function connecter(){
+ let tel=document.getElementById('telConnexion').value;
+ let pin=document.getElementById('pinConnexion').value;
+ if(tel.length<9||pin.length<4){alert("⚠️ Vérifie ton numéro et ton PIN à 4 chiffres");return;}
+ monPin=pin;
+ document.getElementById('nomUser').innerText="Utilisateur";
+ document.getElementById('telMasque').innerText=tel.substring(0,3)+"***"+tel.substring(tel.length-4);
+ aller(7);
+ alert("✅ Connexion réussie. Bienvenue dans ton compte BINTU KaZi.");
 }
-function allerVisite(){
- cacherTout();
- document.getElementById('pageVisite').classList.add('active');
- document.getElementById('etapeTexte').innerText="Menu Visite";
- window.scrollTo(0,0);
+function connecterAdmin(){
+ if(document.getElementById('pinAdmin').value!==codeAdminTest){alert("🔴 Code administrateur incorrect");return;}
+ afficher('pageAdmin',"Menu Administrateur");
+}
+function genererCodeVisite(){
+ let code=Math.floor(100000+Math.random()*900000);
+ document.getElementById('nouveauCode').innerText="🎟️ Nouveau code visite à envoyer au visiteur : "+code+" (version test)";
 }
 function demanderCode(){
  let nom=document.getElementById('nomVisiteur').value;
  let tel=document.getElementById('telVisiteur').value;
  if(nom==""||tel.length<9){alert("Écris ton nom et ton numéro WhatsApp");return;}
- let texte="Bonjour Administration BINTU KaZi, je suis "+nom+", numéro "+tel+". Je demande un code d'accès visite pour connaître votre mission, votre état des besoins et vos difficultés.";
+ let texte="Bonjour Administration BINTU KaZi, je suis "+nom+", numéro "+tel+". Je demande un code d'accès visite.";
  window.open("https://wa.me/243987594935?text="+encodeURIComponent(texte),"_blank");
 }
 function entrerVisite(){
- let code=document.getElementById('codeVisite').value;
- if(code!==codeVisiteTest){alert("Code incorrect. Demande un code à l'administration sur WhatsApp.");return;}
+ if(document.getElementById('codeVisite').value!==codeVisiteTest){alert("Code incorrect. Demande un code à l'administration.");return;}
  document.getElementById('contenuVisite').style.display='block';
- alert("✅ Bienvenue dans l'espace visite BINTU KaZi");
 }
 function tester(){
  let s=+document.getElementById('q1').value + +document.getElementById('q2').value;
@@ -219,31 +229,32 @@ function inscrire(){
  let nom=document.getElementById('nom').value;
  let tel=document.getElementById('tel').value;
  let pin=document.getElementById('pin').value;
+ if(photoData==""){
+  document.getElementById('erreur').innerText="📸 Photo obligatoire : ajoute ta photo pour continuer";
+  alert("📸 Tu dois ajouter ta photo, c'est obligatoire");
+  return;
+ }
  if(nom==""||tel.length<9||pin.length<4){
   essais++;
   document.getElementById('erreur').innerText="⚠️ Anomalie "+essais+"/3 : vérifie nom, numéro et PIN";
-  if(essais>=3)alert("🔴 Compte bloqué après 3 erreurs. Contacte l'administration sur WhatsApp.");
   return;
  }
  monPin=pin;
  document.getElementById('nomVerifie').innerText=nom;
  document.getElementById('nomUser').innerText=nom;
  document.getElementById('telMasque').innerText=tel.substring(0,3)+"***"+tel.substring(tel.length-4);
+ let pv=document.getElementById('photoVerif');pv.src=photoData;pv.style.display='block';
+ let pu=document.getElementById('photoUser');pu.src=photoData;pu.style.display='block';
  aller(5);
- alert("📩 Ton compte a été envoyé à l'administration pour vérification.");
 }
-function verifier(){aller(6);alert("✅ ALERTE : Ton compte a été vérifié par l'administration !")}
-function entrer(){aller(7);demarrerTimer()}
+function entrer(){aller(7)}
 function actionSecu(type){
  let pin=prompt("Confirme avec ton PIN pour "+type);
- if(pin!==monPin){alert("🔴 Anomalie : PIN incorrect, action annulée");return;}
+ if(pin!==monPin){alert("🔴 PIN incorrect, action annulée");return;}
  let m=+document.getElementById('montant').value;
  if(type=="Dépôt"&&m>=10000){solde+=m;document.getElementById('solde').innerText=solde.toLocaleString();}
  alert(type+" simulé et sécurisé : "+m+" CDF");
- demarrerTimer();
 }
-function demarrerTimer(){clearTimeout(timer);timer=setTimeout(()=>{alert("🔒 Session verrouillée pour ta sécurité");location.reload()},120000)}
-document.addEventListener('click',()=>{if(document.getElementById('page7').classList.contains('active'))demarrerTimer()});
 </script>
 </body>
 </html>
