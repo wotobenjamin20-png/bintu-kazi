@@ -1,177 +1,249 @@
 <!DOCTYPE html>
-<html lang="fr"><head>
+<html lang="fr">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BINTU KaZi v2.7.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BINTU KaZi v2.1.0</title>
 <style>
-body{font-family:Arial;background:#eef2f0;margin:0;padding:15px}
-.header{background:linear-gradient(135deg,#0a7a42,#063d22);color:#fff;padding:25px;border-radius:20px;text-align:center}
-.card{background:#fff;padding:18px;border-radius:18px;margin:15px 0;box-shadow:0 4px 14px #0002;line-height:1.6;display:none}
+body{font-family:'Segoe UI',Arial;background:#eef2f0;margin:0;padding:15px;padding-bottom:90px}
+.header{background:linear-gradient(135deg,#0a7a42,#063d22);color:white;padding:25px;border-radius:20px;text-align:center}
+.card{background:white;padding:18px;border-radius:18px;margin:15px 0;box-shadow:0 4px 14px rgba(0,0,0,.08);line-height:1.6;display:none}
 .card.active{display:block}
-button{background:#0a7a42;color:#fff;border:0;padding:15px;width:100%;border-radius:12px;margin:6px 0;font-weight:bold}
-.orange{background:#ff7900}.gris{background:#777}.rouge{background:#c62828}.bleu{background:#1565c0}
-.petit{width:auto;padding:10px 14px;margin:4px}
+button{background:#0a7a42;color:white;border:0;padding:15px;width:100%;border-radius:12px;margin:6px 0;font-weight:bold}
+button.orange{background:#ff7900}button.gris{background:#777}button.rouge{background:#c62828}button.bleu{background:#1565c0}
 input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
-.alerte{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px}
-.succes{background:#e8f5e9;border-left:5px solid #0a7a42;padding:12px;border-radius:10px}
-.info{background:#e3f2fd;border-left:5px solid #1565c0;padding:12px;border-radius:10px}
-.item{border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0}
-.ticker{background:#c62828;color:#fff;padding:10px;border-radius:10px;overflow:hidden;white-space:nowrap;font-weight:bold}
-.ticker span{display:inline-block;animation:d 15s linear infinite}
-@keyframes d{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.etape{text-align:center;color:#0a7a42;font-weight:bold}label{font-weight:bold;color:#063d22}
+.alerte{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px;margin:10px 0}
+.succes{background:#e8f5e9;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:10px 0}
+.danger{background:#ffebee;border-left:5px solid #c62828;padding:12px;border-radius:10px;margin:10px 0}
+.secu{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px;margin:10px 0}
+.ticker{background:#c62828;color:white;padding:10px;border-radius:10px;overflow:hidden;white-space:nowrap;font-weight:bold;margin-bottom:12px}
+.ticker span{display:inline-block;animation:defile 15s linear infinite}
+@keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.etape{text-align:center;color:#0a7a42;font-weight:bold}
+details{background:#f7f7f7;border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0}
+summary{font-weight:bold;color:#0a7a42;font-size:17px}
+.whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 5px 15px rgba(0,0,0,.3);z-index:99}
 </style>
-<script>
-function aller(n){for(var i=1;i<=8;i++){var p=document.getElementById('page'+i);if(p)p.classList.remove('active')}
-document.getElementById('page'+n).classList.add('active');
-document.getElementById('etapeTexte').innerText=n<=5?'Étape '+n+' sur 5':n==8?'Connexion utilisateur':'Administration BINTU KaZi';
-if(n==5&&typeof majPaiement=='function')majPaiement();window.scrollTo(0,0)}
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-</head><body>
-<div class="ticker"><span>🔒 BINTU KaZi Sécurisé - Ne partage jamais ton PIN - Vérifie le numéro officiel</span></div>
-<div class="header"><h1>🔒 BINTU KaZi</h1><p>Version 2.7.0 - Paiement et Administration</p><p>Le travail du peuple, par le peuple, pour le peuple.</p></div>
-<p class="etape" id="etapeTexte">Étape 1 sur 5</p>
+</head>
+<body>
 
-<div class="card active" id="page1"><h2>👋 Bienvenue chez BINTU KaZi</h2>
-<p>Ici, ton argent ne dort pas. Dès 10.000 CDF, il finance de vrais commerçants.</p>
-<div class="alerte"><b>⚠️ Sécurité :</b><br>- Ne partage jamais ton PIN<br>- Paie seulement sur les numéros officiels</div>
-<button class="orange" onclick="aller(8)">👤 Connexion utilisateur existant</button>
-<button onclick="aller(2)">Nouvel utilisateur ? Commencer ➜</button>
-<button class="bleu" onclick="aller(6)">🔐 Espace Administrateur</button></div>
+<div class="ticker"><span>🔒 BINTU KaZi Sécurisé - Ne partage jamais ton PIN - Un agent ne te demandera jamais ton PIN</span></div>
 
-<div class="card" id="page8"><h2>👤 Connexion utilisateur</h2>
-<p>Tu as déjà un compte ? Entre ton numéro et ton PIN.</p>
-<input id="telConnexion" placeholder="Numéro WhatsApp, ex: 0991234567">
-<input id="pinConnexion" type="password" inputmode="numeric" maxlength="4" placeholder="Ton PIN à 4 chiffres">
-<button class="orange" id="btnConnexion" onclick="connexionUtilisateur()">Se connecter</button>
-<p id="erreurConnexion" style="color:red"></p>
-<button class="gris" onclick="aller(1)">⬅ Retour</button></div>
+<div class="header"><h1>🔒 BINTU KaZi</h1><p>Version 2.1.0 - Sécurisé</p><p>Le travail du peuple, par le peuple, pour le peuple.</p></div>
+<p class="etape" id="etapeTexte">Accueil</p>
 
-<div class="card" id="page2"><h2>💡 Qui sommes-nous ?</h2>
-<p><b>BINTU</b> = le peuple. <b>KaZi</b> = le travail.</p>
-<p>Dépôt Mobile Money ou Visa/Banque → commerçants → vente → remboursement → bénéfice.</p>
+<!-- PAGE 1 : ACCUEIL -->
+<div class="card active" id="page1">
+<h2>👋 Bienvenue chez BINTU KaZi</h2>
+<p><b>BINTU KaZi</b> signifie <b>le travail du peuple</b>. Ici, ton argent ne dort pas. Dès 10.000 CDF, il peut financer de vrais commerçants de produits du quotidien.</p>
+
+<details open>
+<summary>🎯 Notre mission</summary>
+<p>Notre mission est de relier les Congolais qui veulent faire travailler leur épargne, même avec un petit montant, aux commerçants et travailleurs de nos quartiers qui ont besoin d'un fonds pour acheter et vendre des produits du quotidien.</p>
+<p>Nous voulons créer un système organisé, transparent et suivi, où chaque dépôt est enregistré, chaque commerçant est connu et classé, et chaque investisseur peut suivre l'évolution de son argent.</p>
+<p>Notre objectif n'est pas de promettre la richesse rapide. Notre objectif est de construire, étape par étape, une activité réelle, basée sur le travail, la confiance et la discipline.</p>
+<p><b>Le travail du peuple, par le peuple, pour le peuple.</b></p>
+</details>
+
+<details>
+<summary>📋 Notre état des besoins</summary>
+<p>Pour lancer BINTU KaZi dans de bonnes conditions et protéger l'argent des investisseurs, nous avons besoin de :</p>
+<p>- Un local de bureau identifiable<br>
+- Des ordinateurs et une connexion internet stable<br>
+- Un serveur sécurisé pour protéger les comptes et les données<br>
+- Un système officiel de paiement Mobile Money<br>
+- Un fonds de démarrage pour les premiers commerçants vérifiés<br>
+- Des agents de terrain pour vérifier et suivre les commerçants<br>
+- Un accompagnement juridique et comptable en RDC<br>
+- Des moyens de communication transparents</p>
+<p>Chaque soutien reçu sera enregistré et fera l'objet d'un rapport.</p>
+</details>
+
+<details>
+<summary>⚠️ Nos difficultés</summary>
+<p>Nous préférons dire la vérité dès le début :</p>
+<p>- Le manque de fonds pour le local, le matériel et le serveur<br>
+- La méfiance de la population à cause des arnaques<br>
+- Le suivi des commerçants sur le terrain<br>
+- Les retards possibles quand un commerçant vend lentement<br>
+- Le coût des démarches officielles</p>
+<p>C'est pour cela que nous commençons petit, avec des montants limités et des commerçants vérifiés.</p>
+</details>
+
+<details>
+<summary>🤝 Appel aux investisseurs</summary>
+<p>Nous lançons un appel aux investisseurs, aux partenaires et aux personnes de bonne volonté qui croient au travail de notre peuple.</p>
+<p>Nous ne vous demandons pas de nous faire confiance aveuglément. Visitez-nous, posez vos questions, vérifiez notre organisation, et commencez petit si vous décidez de nous accompagner.</p>
+<p>Nous nous engageons à enregistrer chaque dépôt et chaque retrait, à vous informer en cas de retard, à ne jamais vous demander votre PIN et à présenter des rapports d'activité.</p>
+<p><b>Investir comporte toujours un risque, aucun gain n'est garanti.</b> Mais avec l'organisation, la transparence et le travail réel, nous pouvons construire ensemble une solution congolaise, pour les Congolais.</p>
+</details>
+
+<div class="secu"><b>⚠️ Sécurité :</b><br>- Ne partage jamais ton PIN, même avec un agent<br>- BINTU KaZi ne t'appellera jamais pour demander ton PIN<br>- Vérifie toujours le numéro avant de déposer</div>
+
+<button class="bleu" onclick="allerVisite()">👀 Menu Visite - Demander un code d'accès</button>
+<button onclick="aller(2)">Je veux m'inscrire ➜</button>
+</div>
+
+<!-- PAGE VISITE -->
+<div class="card" id="pageVisite">
+<h2>👀 Espace Visite</h2>
+<p>Bienvenue visiteur. Pour prendre connaissance de notre mission, de notre état des besoins et de nos difficultés, demande un code d'accès à l'administration.</p>
+<input id="nomVisiteur" placeholder="Ton nom complet">
+<input id="telVisiteur" placeholder="Ton numéro WhatsApp">
+<button class="orange" onclick="demanderCode()">📩 Demander un code d'accès sur WhatsApp</button>
+<div class="alerte">L'administrateur te répondra sur WhatsApp avec un code utilisable une seule fois.</div>
+<input id="codeVisite" placeholder="Entre le code reçu" inputmode="numeric">
+<button onclick="entrerVisite()">Ouvrir la visite avec mon code</button>
+
+<div id="contenuVisite" style="display:none">
+<div class="succes">✅ Code accepté. Bonne visite chez BINTU KaZi.</div>
+<details open><summary>🎯 Notre mission</summary>
+<p>Relier les Congolais qui veulent faire travailler leur épargne aux commerçants et travailleurs de nos quartiers, dans un système organisé, transparent et suivi.</p>
+<p><b>Le travail du peuple, par le peuple, pour le peuple.</b></p></details>
+<details><summary>📋 Notre état des besoins</summary>
+<p>Local de bureau, ordinateurs, internet stable, serveur sécurisé, paiement Mobile Money officiel, fonds de démarrage, agents de terrain, accompagnement juridique et comptable, communication transparente.</p></details>
+<details><summary>⚠️ Nos difficultés</summary>
+<p>Manque de fonds, méfiance de la population à cause des arnaques, suivi des commerçants, retards possibles de vente, coût des démarches officielles. Nous commençons donc petit et avec prudence.</p></details>
+<details><summary>🤝 Appel aux investisseurs</summary>
+<p>Ne nous faites pas confiance aveuglément : visitez, questionnez, vérifiez, commencez petit. Investir comporte toujours un risque, aucun gain n'est garanti.</p></details>
+<button onclick="aller(2)">Je veux m'inscrire ➜</button>
+</div>
+
+<button class="gris" onclick="aller(1)">⬅ Retour à l'accueil</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="page2">
+<h2>🎯 Teste ton niveau</h2>
+<select id="q1"><option value="0">Je n'ai jamais investi</option><option value="1">J'ai déjà investi</option></select>
+<select id="q2"><option value="0">10.000 CDF</option><option value="1">50.000 CDF et plus</option></select>
+<button onclick="tester()">Voir mon niveau</button>
+<p id="resultat"></p>
 <button class="gris" onclick="aller(1)">⬅ Retour</button>
-<button onclick="aller(3)">Je m'inscris ➜</button></div>
+<button id="btn2" style="display:none" onclick="aller(3)">Suivant ➜</button>
+</div>
 
-<div class="card" id="page3"><h2>🔐 Inscription sécurisée</h2>
+<!-- PAGE 3 -->
+<div class="card" id="page3">
+<h2>💡 Qui sommes-nous ?</h2>
+<p><b>BINTU</b> = les gens, le peuple. <b>KaZi</b> = le travail.</p>
+<p><b>Vision :</b> Chaque Congolais peut financer le travail réel de son pays.</p>
+<p><b>Business plan :</b> Dépôt Mobile Money → 10 commerçants à 100.000 CDF → Vente → Remboursement → Partage du bénéfice.</p>
+<p>🔵 Bleu = paie bien<br>🟠 Orange = paie assez bien<br>🔴 Rouge X = litigieux, exclu</p>
+<button class="gris" onclick="aller(2)">⬅ Retour</button>
+<button onclick="aller(4)">Je m'inscris ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card" id="page4">
+<h2>🔐 Inscription sécurisée</h2>
 <input id="nom" placeholder="Ton nom complet">
 <input id="tel" placeholder="Numéro WhatsApp, ex: 0991234567">
-<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Crée ton PIN à 4 chiffres">
-<button class="orange" onclick="localisation()">📍 Ajouter ma localisation</button><p id="locTexte"></p>
-<button id="btnInscrire" onclick="inscrire()">Créer mon compte</button>
+<input id="email" placeholder="Ton adresse email">
+<input id="pin" type="password" inputmode="numeric" placeholder="Crée ton PIN à 4 chiffres" maxlength="4" onpaste="return false">
+<button onclick="inscrire()">Créer mon compte</button>
 <p id="erreur" style="color:red"></p>
-<button class="gris" onclick="aller(2)">⬅ Retour</button></div>
+</div>
 
-<div class="card" id="page4"><h2>⏳ Vérification en cours</h2>
-<div class="succes">Inscription enregistrée. L'administration va l'approuver.</div>
-<button onclick="aller(5)">Voir le menu de paiement ➜</button></div>
+<!-- PAGE 5 -->
+<div class="card" id="page5">
+<h2>⏳ Vérification en cours</h2>
+<div class="alerte"><b>Information :</b> Ton compte a été envoyé à l'administration pour vérification.</div>
+<p>1. Garde ton téléphone près de toi<br>2. Tu recevras une alerte quand ton compte sera vérifié<br>3. Ne dépose pas encore d'argent</p>
+<button class="orange" onclick="verifier()">Simuler la réponse de l'administration</button>
+</div>
 
-<div class="card" id="page5"><h2>Bonjour <span id="nomUser"></span> ✅</h2>
-<p>Compte : <span id="telMasque"></span></p><h3>Solde : <span id="solde">0</span> CDF</h3>
-<h2>💳 Menu de paiement</h2>
-<label>1. Opération :</label><select id="typeOperation" onchange="majPaiement()">
-<option value="depot">Déposer</option><option value="investissement">Investir</option><option value="retrait">Retirer</option></select>
-<label>2. Investisseur :</label><select id="typeInvestisseur" onchange="majPaiement()">
-<option value="national_rdc">🇨🇩 National RDC</option><option value="etranger">🌍 Étranger</option></select>
-<label>3. Choisis ton opérateur :</label><select id="moyenPaiement" onchange="majPaiement()"></select>
-<div class="info" id="infoPaiement">Chargement...</div>
-<label>4. Montant :</label><input id="montant" type="number" placeholder="Ex: 10000">
-<label>5. Devise :</label><select id="devise"><option>CDF</option><option>USD</option></select>
-<div id="blocDuree" style="display:none"><label>6. Durée :</label>
-<select id="duree"><option value="7_jours">7 jours</option><option value="30_jours">30 jours</option></select></div>
-<button class="orange" id="btnSIM" onclick="ouvrirSIM()">📲 Ouvrir le menu de ma SIM</button>
-<p>👆 Clique ce bouton, choisis ta SIM si le téléphone le demande, puis dans le menu de l'opérateur fais <b>Transfert / Envoyer l'argent</b> vers le numéro officiel affiché ci-dessus, avec ton montant.</p>
-<button onclick="envoyerOperation()">✅ J'ai fait le dépôt, confirmer</button><p id="msgOperation"></p>
-<button class="rouge" onclick="location.reload()">Se déconnecter</button></div>
+<!-- PAGE 6 -->
+<div class="card" id="page6">
+<h2>✅ Compte vérifié</h2>
+<div class="succes"><b>Félicitations <span id="nomVerifie"></span> !</b><br>Ton compte a été vérifié par l'administration BINTU KaZi.</div>
+<p><b>Ce qu'il faut faire :</b><br>1. Premier dépôt minimum 10.000 CDF<br>2. Choisis 7 jours ou 30 jours<br>3. Garde ton PIN secret</p>
+<button onclick="entrer()">Entrer dans mon compte ➜</button>
+</div>
 
-<div class="card" id="page6"><h2>🔐 Connexion Administrateur</h2>
-<input id="adminEmail" type="email" placeholder="Email administrateur">
-<input id="adminPass" type="password" placeholder="Mot de passe administrateur">
-<button class="bleu" onclick="connexionAdmin()">Entrer</button>
-<p id="erreurAdmin" style="color:red"></p>
-<button class="gris" onclick="aller(1)">⬅ Retour</button></div>
+<!-- PAGE 7 -->
+<div class="card" id="page7">
+<h2>Bonjour <span id="nomUser"></span> ✅</h2>
+<p>Compte : <span id="telMasque"></span> ✅ Vérifié</p>
+<h3>Solde : <span id="solde">0</span> CDF</h3>
+<div class="danger"><b>⚠️ Anomalies :</b> Aucune anomalie grave. Ton compte est en règle.</div>
+<div class="alerte">🟠 Si un commerçant orange retarde, tu seras alerté ici.<br>🔴 PIN incorrect 3 fois = blocage<br>🔴 Connexion sur un autre téléphone = alerte</div>
+<input id="montant" type="number" placeholder="Montant, ex: 10000">
+<button onclick="actionSecu('Dépôt')">Déposer par Mobile Money</button>
+<button class="orange" onclick="actionSecu('Retrait')">Retirer</button>
+<button class="bleu" onclick="allerVisite()">👀 Menu Visite</button>
+<button class="rouge" onclick="location.reload()">Se déconnecter</button>
+<p style="font-size:12px;color:gray">Verrouillage automatique après 2 minutes d'inactivité.</p>
+</div>
 
-<div class="card" id="page7"><h2>👑 Tableau de bord Admin</h2><p id="adminConnecte"></p>
-<h3>✅ Investisseurs</h3><button class="bleu" onclick="chargerInvestisseurs()">🔄 Actualiser</button>
-<div id="listeInvestisseurs"></div>
-<h3>💳 Opérations</h3><button class="bleu" onclick="chargerOperations()">🔄 Actualiser</button>
-<div id="listeOperations"></div>
-<h3>📱 Numéros officiels</h3><div id="champsAdmin"></div>
-<button onclick="enregistrerParametres()">💾 Enregistrer les numéros</button><p id="msgParametres"></p>
-<button class="rouge" onclick="deconnexionAdmin()">Se déconnecter admin</button></div>
+<a class="whatsapp" href="https://wa.me/243987594935?text=Bonjour%20Administration%20BINTU%20KaZi" target="_blank">💬</a>
 
 <script>
-var db=null,auth=null,monPin='',monNom='',monTel='',maLat=null,maLng=null,parametres={};
-var USSD={mpesa:['*1122#','📱 Ouvrir M-Pesa Vodacom *1122#'],orange_money:['*144#','🟠 Ouvrir Orange Money *144#'],airtel_money:['*501#','🔴 Ouvrir Airtel Money *501#'],africell_money:['*1020#','🟣 Ouvrir Africell Money *1020#']};
-var CHAMPS=['mpesaNumero','mpesaNom','orangeNumero','orangeNom','airtelNumero','airtelNom','africellNumero','africellNom','banqueNom','banqueCompte','banqueBeneficiaire','visaLien'];
-document.getElementById('champsAdmin').innerHTML=CHAMPS.map(function(c){return '<label>'+c+'</label><input id="'+c+'">'}).join('');
-try{firebase.initializeApp({apiKey:"AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",authDomain:"bintu-kazi-eb19e.firebaseapp.com",projectId:"bintu-kazi-eb19e",storageBucket:"bintu-kazi-eb19e.firebasestorage.app",messagingSenderId:"1046998295688",appId:"1:1046998295688:web:61dc1fbd1ae57cc8cdeb3d"});
-db=firebase.firestore();auth=firebase.auth()}catch(e){console.log(e)}
-function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function $(id){return document.getElementById(id)}
-function ouvrirSIM(){var m=$('moyenPaiement').value;
-if(!USSD[m]){alert('Choisis d abord un opérateur Mobile Money');return}
-if(!$('montant').value){alert('Écris d abord le montant, puis clique ce bouton');return}
-window.location.href='tel:'+encodeURIComponent(USSD[m][0])}
-async function chargerParametres(){try{var d=await db.collection('parametres').doc('paiements').get();parametres=d.exists?d.data():{}}catch(e){parametres={}}}
-chargerParametres();
-function localisation(){$('locTexte').innerText='Recherche...';navigator.geolocation.getCurrentPosition(function(p){maLat=p.coords.latitude;maLng=p.coords.longitude;$('locTexte').innerText='✅ Localisation ajoutée'},function(){$('locTexte').innerText='⚠️ Refusée, continue sans'})}
-async function inscrire(){var nom=$('nom').value.trim(),tel=$('tel').value.trim(),pin=$('pin').value;
-if(!nom||tel.length<9||pin.length<4){$('erreur').innerText='⚠️ Vérifie nom, numéro et PIN';return}
-try{var deja=await db.collection('utilisateurs').where('telephone','==',tel).get();
-if(!deja.empty){$('erreur').innerText='⚠️ Compte déjà existant, utilise Connexion';return}
-await db.collection('utilisateurs').add({nom:nom,telephone:tel,pin:pin,latitude:maLat,longitude:maLng,statut:'en_attente_verification',solde:0,dateInscription:firebase.firestore.FieldValue.serverTimestamp()});
-monNom=nom;monTel=tel;monPin=pin;$('nomUser').innerText=nom;$('telMasque').innerText=tel.slice(0,3)+'***'+tel.slice(-4);aller(4)}
-catch(e){$('erreur').innerText='Erreur : '+e.message}}
-async function connexionUtilisateur(){var tel=$('telConnexion').value.trim(),pin=$('pinConnexion').value;
-if(tel.length<9||pin.length<4){$('erreurConnexion').innerText='⚠️ Numéro et PIN requis';return}
-$('btnConnexion').innerText='Vérification...';
-try{var s=await db.collection('utilisateurs').where('telephone','==',tel).get();
-if(s.empty){$('erreurConnexion').innerText='🔴 Aucun compte avec ce numéro';$('btnConnexion').innerText='Se connecter';return}
-var doc=s.docs[0],u=doc.data();
-if(!u.pin)await doc.ref.update({pin:pin});
-else if(u.pin!==pin){$('erreurConnexion').innerText='🔴 PIN incorrect';$('btnConnexion').innerText='Se connecter';return}
-monNom=u.nom;monTel=tel;monPin=pin;$('nomUser').innerText=u.nom;
-$('telMasque').innerText=tel.slice(0,3)+'***'+tel.slice(-4);$('solde').innerText=u.solde||0;aller(5)}
-catch(e){$('erreurConnexion').innerText='Erreur : '+e.message;$('btnConnexion').innerText='Se connecter'}}
-async function majPaiement(){await chargerParametres();var inv=$('typeInvestisseur').value,moyen=$('moyenPaiement'),ancien=moyen.value;
-$('blocDuree').style.display=$('typeOperation').value=='investissement'?'block':'none';
-if(inv=='national_rdc'){moyen.innerHTML='<option value="mpesa">📱 M-Pesa Vodacom</option><option value="orange_money">🟠 Orange Money</option><option value="airtel_money">🔴 Airtel Money</option><option value="africell_money">🟣 Africell Money</option>';$('devise').value='CDF'}
-else{moyen.innerHTML='<option value="visa">💳 Visa</option><option value="virement_bancaire">🏦 Virement bancaire</option>';$('devise').value='USD'}
-if(ancien&&moyen.querySelector('[value="'+ancien+'"]'))moyen.value=ancien;
-var m=moyen.value,info=$('infoPaiement');
-$('btnSIM').innerText=USSD[m]?USSD[m][1]:'📲 Paiement par carte / banque';
-$('btnSIM').style.display=USSD[m]?'block':'none';
-var nums={mpesa:[parametres.mpesaNumero,parametres.mpesaNom,'M-Pesa'],orange_money:[parametres.orangeNumero,parametres.orangeNom,'Orange Money'],airtel_money:[parametres.airtelNumero,parametres.airtelNom,'Airtel Money'],africell_money:[parametres.africellNumero,parametres.africellNom,'Africell Money']};
-if(nums[m])info.innerHTML=nums[m][0]?'<b>Envoie vers ce numéro officiel '+nums[m][2]+' :</b><br><span style="font-size:24px"><b>'+esc(nums[m][0])+'</b></span><br>Bénéficiaire : <b>'+esc(nums[m][1]||'BINTU KaZi')+'</b><br>Retiens ce numéro, tu le taperas dans le menu de ta SIM.':'<b>⚠️ Numéro '+nums[m][2]+' pas encore publié par l administration.</b>';
-else if(m=='visa')info.innerHTML=parametres.visaLien?'<a href="'+esc(parametres.visaLien)+'" target="_blank">💳 Ouvrir le paiement Visa officiel</a>':'<b>💳 Visa :</b> lien pas encore publié.';
-else info.innerHTML=parametres.banqueCompte?'<b>🏦 Banque :</b> '+esc(parametres.banqueNom)+'<br>Compte : <b>'+esc(parametres.banqueCompte)+'</b><br>Bénéficiaire : <b>'+esc(parametres.banqueBeneficiaire||'BINTU KaZi')+'</b>':'<b>🏦 Banque :</b> coordonnées pas encore publiées.'}
-async function envoyerOperation(){var montant=+$('montant').value;
-if(!montant){alert('Montant incorrect');return}
-if(prompt('Confirme avec ton PIN BINTU KaZi')!==monPin){alert('🔴 PIN incorrect');return}
-try{await db.collection('operations').add({nomInvestisseur:monNom,telephoneInvestisseur:monTel,typeOperation:$('typeOperation').value,typeInvestisseur:$('typeInvestisseur').value,moyenPaiement:$('moyenPaiement').value,montant:montant,devise:$('devise').value,duree:$('typeOperation').value=='investissement'?$('duree').value:'aucune',statut:'en_attente_validation',dateOperation:firebase.firestore.FieldValue.serverTimestamp()});
-$('msgOperation').innerHTML='<span style="color:green"><b>✅ Demande envoyée à l administration</b></span>';alert('✅ Demande envoyée')}
-catch(e){$('msgOperation').innerText='Erreur : '+e.message}}
-async function connexionAdmin(){try{var r=await auth.signInWithEmailAndPassword($('adminEmail').value.trim(),$('adminPass').value);
-if(r.user.email!=='wotobenjamin20@gmail.com'){await auth.signOut();throw new Error('Pas administrateur')}
-$('adminConnecte').innerText='Connecté : '+r.user.email;aller(7);chargerInvestisseurs();chargerOperations();remplirParametres()}
-catch(e){$('erreurAdmin').innerText='Erreur : '+e.message}}
-async function deconnexionAdmin(){await auth.signOut();aller(1)}
-async function chargerInvestisseurs(){var z=$('listeInvestisseurs');z.innerHTML='Chargement...';
-try{var s=await db.collection('utilisateurs').get();z.innerHTML=s.empty?'Aucun investisseur.':'';
-s.forEach(function(doc){var u=doc.data();z.innerHTML+='<div class="item"><b>'+esc(u.nom)+'</b><br>📱 '+esc(u.telephone)+'<br>Statut : <b>'+esc(u.statut)+'</b> | Solde : '+esc(u.solde)+' CDF<br><button class="petit" onclick="changerStatut(\''+doc.id+'\',\'verifie\')">✅ Approuver</button><button class="petit rouge" onclick="changerStatut(\''+doc.id+'\',\'refuse\')">❌ Refuser</button></div>'})}
-catch(e){z.innerText='Erreur : '+e.message}}
-async function changerStatut(id,s){await db.collection('utilisateurs').doc(id).update({statut:s});chargerInvestisseurs()}
-async function chargerOperations(){var z=$('listeOperations');z.innerHTML='Chargement...';
-try{var s=await db.collection('operations').get();z.innerHTML=s.empty?'Aucune opération.':'';
-s.forEach(function(doc){var o=doc.data();z.innerHTML+='<div class="item"><b>'+esc(o.nomInvestisseur)+'</b> '+esc(o.telephoneInvestisseur)+'<br>'+esc(o.typeOperation)+' | '+esc(o.moyenPaiement)+' : <b>'+esc(o.montant)+' '+esc(o.devise)+'</b><br>Statut : <b>'+esc(o.statut)+'</b><br><button class="petit" onclick="changerOperation(\''+doc.id+'\',\'validee\')">✅ Valider</button><button class="petit rouge" onclick="changerOperation(\''+doc.id+'\',\'refusee\')">❌ Refuser</button></div>'})}
-catch(e){z.innerText='Erreur : '+e.message}}
-async function changerOperation(id,s){await db.collection('operations').doc(id).update({statut:s});chargerOperations()}
-async function remplirParametres(){await chargerParametres();CHAMPS.forEach(function(c){$(c).value=parametres[c]||''})}
-async function enregistrerParametres(){var data={};CHAMPS.forEach(function(c){data[c]=$(c).value.trim()});
-try{await db.collection('parametres').doc('paiements').set(data);parametres=data;$('msgParametres').innerText='✅ Numéros enregistrés'}catch(e){$('msgParametres').innerText='Erreur : '+e.message}}
+let essais=0,solde=0,timer,monPin="";
+let codeVisiteTest="202612";
+function cacherTout(){
+ for(let i=1;i<=7;i++)document.getElementById('page'+i).classList.remove('active');
+ document.getElementById('pageVisite').classList.remove('active');
+}
+function aller(n){
+ cacherTout();
+ document.getElementById('page'+n).classList.add('active');
+ document.getElementById('etapeTexte').innerText=n==1?"Accueil":"Étape "+n+" sur 7";
+ window.scrollTo(0,0);
+}
+function allerVisite(){
+ cacherTout();
+ document.getElementById('pageVisite').classList.add('active');
+ document.getElementById('etapeTexte').innerText="Menu Visite";
+ window.scrollTo(0,0);
+}
+function demanderCode(){
+ let nom=document.getElementById('nomVisiteur').value;
+ let tel=document.getElementById('telVisiteur').value;
+ if(nom==""||tel.length<9){alert("Écris ton nom et ton numéro WhatsApp");return;}
+ let texte="Bonjour Administration BINTU KaZi, je suis "+nom+", numéro "+tel+". Je demande un code d'accès visite pour connaître votre mission, votre état des besoins et vos difficultés.";
+ window.open("https://wa.me/243987594935?text="+encodeURIComponent(texte),"_blank");
+}
+function entrerVisite(){
+ let code=document.getElementById('codeVisite').value;
+ if(code!==codeVisiteTest){alert("Code incorrect. Demande un code à l'administration sur WhatsApp.");return;}
+ document.getElementById('contenuVisite').style.display='block';
+ alert("✅ Bienvenue dans l'espace visite BINTU KaZi");
+}
+function tester(){
+ let s=+document.getElementById('q1').value + +document.getElementById('q2').value;
+ document.getElementById('resultat').innerHTML=s==0?"<b>🌱 Débutant : 10.000 CDF en 7 jours.</b>":"<b>🌿 Tu as de l'expérience.</b>";
+ document.getElementById('btn2').style.display='block';
+}
+function inscrire(){
+ let nom=document.getElementById('nom').value;
+ let tel=document.getElementById('tel').value;
+ let pin=document.getElementById('pin').value;
+ if(nom==""||tel.length<9||pin.length<4){
+  essais++;
+  document.getElementById('erreur').innerText="⚠️ Anomalie "+essais+"/3 : vérifie nom, numéro et PIN";
+  if(essais>=3)alert("🔴 Compte bloqué après 3 erreurs. Contacte l'administration sur WhatsApp.");
+  return;
+ }
+ monPin=pin;
+ document.getElementById('nomVerifie').innerText=nom;
+ document.getElementById('nomUser').innerText=nom;
+ document.getElementById('telMasque').innerText=tel.substring(0,3)+"***"+tel.substring(tel.length-4);
+ aller(5);
+ alert("📩 Ton compte a été envoyé à l'administration pour vérification.");
+}
+function verifier(){aller(6);alert("✅ ALERTE : Ton compte a été vérifié par l'administration !")}
+function entrer(){aller(7);demarrerTimer()}
+function actionSecu(type){
+ let pin=prompt("Confirme avec ton PIN pour "+type);
+ if(pin!==monPin){alert("🔴 Anomalie : PIN incorrect, action annulée");return;}
+ let m=+document.getElementById('montant').value;
+ if(type=="Dépôt"&&m>=10000){solde+=m;document.getElementById('solde').innerText=solde.toLocaleString();}
+ alert(type+" simulé et sécurisé : "+m+" CDF");
+ demarrerTimer();
+}
+function demarrerTimer(){clearTimeout(timer);timer=setTimeout(()=>{alert("🔒 Session verrouillée pour ta sécurité");location.reload()},120000)}
+document.addEventListener('click',()=>{if(document.getElementById('page7').classList.contains('active'))demarrerTimer()});
 </script>
-</body></html>
+</body>
+</html>
