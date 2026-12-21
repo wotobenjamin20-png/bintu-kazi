@@ -7,271 +7,275 @@
 <style>
 body{font-family:'Segoe UI',Arial;background:#eef2f0;margin:0;padding:15px;padding-bottom:90px}
 .header{background:linear-gradient(135deg,#0a7a42,#063d22);color:white;padding:25px;border-radius:20px;text-align:center}
-.header img{width:190px;height:190px;object-fit:cover;border-radius:50%;border:4px solid white;box-shadow:0 5px 18px rgba(0,0,0,.4)}
+.header img{width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid white}
 .card{background:white;padding:18px;border-radius:18px;margin:15px 0;box-shadow:0 4px 14px rgba(0,0,0,.08);line-height:1.6;display:none}
 .card.active{display:block}
 button{background:#0a7a42;color:white;border:0;padding:15px;width:100%;border-radius:12px;margin:6px 0;font-weight:bold}
-button.orange{background:#ff7900}button.gris{background:#777}button.rouge{background:#c62828}button.bleu{background:#1565c0}button.noir{background:#222}
+button.orange{background:#ff7900}button.gris{background:#777}button.rouge{background:#c62828}button.noir{background:#222}
+button:disabled{background:#aaa}
 input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
-#langue{font-weight:bold;font-size:16px;background:white}
+input[type=checkbox]{width:auto}
 .alerte{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px;margin:10px 0}
 .succes{background:#e8f5e9;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:10px 0}
-.danger{background:#ffebee;border-left:5px solid #c62828;padding:12px;border-radius:10px;margin:10px 0}
-.ticker{background:#c62828;color:white;padding:10px;border-radius:10px;overflow:hidden;white-space:nowrap;font-weight:bold;margin-bottom:12px}
-.ticker span{display:inline-block;animation:defile 15s linear infinite}
-@keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.etape{text-align:center;color:#0a7a42;font-weight:bold}
-details{background:#f7f7f7;border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0}
-summary{font-weight:bold;color:#0a7a42;font-size:17px}
-.whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 5px 15px rgba(0,0,0,.3);z-index:99}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{border:1px solid #ccc;padding:7px;text-align:left}
-.photoRonde{width:130px;height:130px;object-fit:cover;border-radius:50%;display:none;margin:10px auto;border:4px solid #0a7a42}
-@media print{button,.whatsapp,.ticker,#langue{display:none}}
+.resultat{background:#e8f5e9;border-radius:14px;padding:16px;margin:14px 0}
+.whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:99}
 </style>
 </head>
 <body>
-
-<div class="ticker"><span>🔒 BINTU KaZi - Ne partage jamais ton PIN - Un agent ne te demandera jamais ton PIN</span></div>
-
-<select id="langue" onchange="changerLangue()">
-<option value="fr">🌐 Traduire / Changer de langue : 🇫🇷 Français</option>
-<option value="en">🌐 Translate : 🇬🇧 English</option>
-<option value="ln">🌐 Lingala</option>
-<option value="sw">🌐 Swahili</option>
-<option value="kg">🌐 Kikongo</option>
-<option value="ts">🌐 Tshiluba</option>
-</select>
-
 <div class="header">
 <img src="IMG-20261220-WA8349.jpg" alt="BINTU KaZi">
 <h1>BINTU KaZi</h1>
-<p>Version 2.5.0 - Sécurisé</p>
-<p id="tSlogan">Le travail du peuple, par le peuple, pour le peuple.</p>
+<p>Le travail du peuple, par le peuple, pour le peuple.</p>
 </div>
-<p class="etape" id="etapeTexte">Accueil</p>
 
-<div class="card active" id="page1">
-<h2 id="tBienvenue">👋 Bienvenue chez BINTU KaZi</h2>
-<p id="tIntro">BINTU KaZi signifie le travail du peuple. Ses fonctionnalités sont nationales, pour toutes les provinces de la RDC, et internationales, pour les Congolais de la diaspora. Dès 10.000 CDF, ton épargne peut financer de vrais commerçants.</p>
-<details open><summary id="tMission">🎯 Notre mission</summary>
-<p>Relier les Congolais, en RDC et dans la diaspora, qui veulent faire travailler leur épargne, aux commerçants et travailleurs de nos provinces, dans un système organisé, transparent et suivi. Pas de richesse rapide : du travail réel, de la confiance et de la discipline.</p></details>
-<details><summary id="tBesoins">📋 Notre état des besoins</summary>
-<p>Local, ordinateurs, internet stable, serveur sécurisé, Mobile Money officiel, fonds de démarrage, agents de terrain, accompagnement juridique et comptable en RDC.</p></details>
-<details><summary id="tDifficultes">⚠️ Nos difficultés</summary>
-<p>Manque de fonds, méfiance à cause des arnaques, suivi des commerçants, retards possibles, démarches officielles. Nous commençons petit et avec prudence.</p></details>
-<details><summary id="tAppel">🤝 Appel aux investisseurs</summary>
-<p>Visitez, posez vos questions, vérifiez, commencez petit. Investir comporte toujours un risque, aucun gain n'est garanti.</p></details>
-<div class="alerte" id="tSecurite"><b>⚠️ Sécurité :</b> Ne partage jamais ton PIN, même avec un agent.</div>
-<button class="bleu" id="tBtnVisite" onclick="allerVisite()">👀 Menu Visite - Demander un code</button>
-<button id="tBtnInscrire" onclick="aller(2)">🆕 Je suis nouveau - M'inscrire</button>
-<button class="orange" id="tBtnConnexion" onclick="afficher('pageConnexion','Utilisateur existant')">👤 J'ai déjà un compte - Me connecter</button>
-<button class="noir" id="tBtnAdmin" onclick="afficher('pageAdminLogin','Espace administrateur')">👑 Espace Administrateur</button>
+<div class="card active" id="pageAccueil">
+<h2>👋 Bienvenue chez BINTU KaZi</h2>
+<p>Dès 10.000 CDF, ton épargne peut financer de vrais commerçants en RDC et depuis la diaspora. Investir comporte un risque, aucun gain n'est garanti.</p>
+<div class="alerte"><b>⚠️ Sécurité :</b> Ne partage jamais ton PIN, même avec un agent.</div>
+<button onclick="afficher('pageInscription')">🆕 Je suis nouveau - M'inscrire</button>
+<button class="orange" onclick="afficher('pageConnexion')">👤 J'ai déjà un compte - Me connecter</button>
+<button class="noir" onclick="afficher('pageAdminLogin')">👑 Espace Administrateur</button>
+</div>
+
+<div class="card" id="pageInscription">
+<h2>🔐 Inscription sécurisée</h2>
+<input id="nom" placeholder="Nom complet">
+<input id="tel" placeholder="WhatsApp +243...">
+<input id="email" type="email" placeholder="Email">
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN 6 chiffres" maxlength="6">
+<button onclick="inscrire()">Créer mon compte</button>
+<p id="erreurInscription" style="color:red;font-weight:bold"></p>
+<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
 </div>
 
 <div class="card" id="pageConnexion">
-<h2 id="tConnexionTitre">👤 Utilisateur existant</h2>
+<h2>👤 Me connecter</h2>
 <input id="telConnexion" placeholder="+243991234567">
-<input id="pinConnexion" type="password" inputmode="numeric" placeholder="PIN" maxlength="4">
-<button id="tBtnSeConnecter" onclick="connecter()">Se connecter</button>
-<button class="gris tRetour" onclick="aller(1)">⬅ Retour à l'accueil</button>
+<input id="pinConnexion" type="password" inputmode="numeric" placeholder="PIN 6 chiffres" maxlength="6">
+<button onclick="connecter()">Se connecter</button>
+<p id="erreurConnexion" style="color:red;font-weight:bold"></p>
+<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
+</div>
+
+<div class="card" id="pageAttente">
+<h2>⏳ Vérification</h2>
+<div class="alerte">Ton compte est en attente de vérification par l'administration. Ne dépose pas encore d'argent.</div>
+<button class="rouge" onclick="deconnecter()">Se déconnecter</button>
+</div>
+
+<div class="card" id="pageUser">
+<h2>Bonjour <span id="nomUser"></span> ✅</h2>
+<h3>Solde : <span id="solde">0</span> CDF</h3>
+
+<h2>💰 Calcule ton investissement</h2>
+<select id="categorie" onchange="calculer()">
+<option value="30|30|Commerce rapide">Commerce rapide - 30 jours</option>
+<option value="15|30|Alimentation">Alimentation - 30 jours</option>
+<option value="10|45|Artisans">Artisans - 45 jours</option>
+<option value="20|90|Agriculture">Agriculture - 90 jours</option>
+</select>
+<input id="montantInvesti" type="number" placeholder="Montant à investir (CDF)" oninput="calculer()">
+<div class="resultat">
+<p>Tu investis : <b id="afficheMontant">0 CDF</b></p>
+<p>Bénéfice prévu : <b id="afficheBenefice">0 CDF</b></p>
+<p>Tu recevras à l'échéance : <b id="afficheTotal">0 CDF</b></p>
+<p>Date d'échéance : <b id="afficheDate">-</b></p>
+</div>
+<label><input type="checkbox" id="cgu" onchange="verifier()"> J'accepte les Conditions Générales d'Utilisation</label><br>
+<label><input type="checkbox" id="confidentialite" onchange="verifier()"> J'accepte la Politique de Confidentialité</label><br>
+<button id="btnInvestir" disabled onclick="investir()">Investir</button>
+
+<h2>📝 Demande de financement</h2>
+<input id="nomDemandeur" placeholder="Nom complet">
+<input id="paysDemandeur" placeholder="Pays">
+<input id="provinceDemandeur" placeholder="Province">
+<input id="chefferieDemandeur" placeholder="Chefferie / Commune">
+<input id="localiteDemandeur" placeholder="Localité / Quartier">
+<input id="telDemandeur" placeholder="Numéro de téléphone / WhatsApp">
+<input id="adressePro" placeholder="Adresse professionnelle">
+<select id="categorieDemande">
+<option>Commerce rapide</option><option>Alimentation</option>
+<option>Artisans</option><option>Agriculture</option>
+</select>
+<input id="montantDemande" type="number" placeholder="Montant demandé (CDF)">
+<p>Prépare tes pièces : carte d'électeur, passeport, photo passeport, photo de ta boutique. Tu les enverras sur WhatsApp, jamais sur le site.</p>
+<label><input type="checkbox" id="empreinte"> 👆 Je m'engage à donner mon empreinte digitale chez l'agent BINTU KaZi</label><br>
+<button onclick="envoyerDemande()">Envoyer ma demande</button>
+<button class="orange" onclick="envoyerPieces()">📲 Envoyer mes pièces sur WhatsApp</button>
+<button class="rouge" onclick="deconnecter()">Se déconnecter</button>
 </div>
 
 <div class="card" id="pageAdminLogin">
 <h2>👑 Administrateur</h2>
-<input id="pinAdmin" type="password" inputmode="numeric" placeholder="Code administrateur" maxlength="6">
+<input id="emailAdmin" type="email" placeholder="Email administrateur">
+<input id="mdpAdmin" type="password" placeholder="Mot de passe">
 <button class="noir" onclick="connecterAdmin()">Entrer</button>
-<button class="gris tRetour" onclick="aller(1)">⬅ Retour à l'accueil</button>
+<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
 </div>
 
 <div class="card" id="pageAdmin">
 <h2>👑 Menu Administrateur</h2>
-<div class="succes">Bienvenue Administrateur BINTU KaZi ✅</div>
-<p><b>📊 Résumé (exemple)</b><br>Utilisateurs : 0<br>En attente : 0<br>Dépôts : 0 CDF<br>Retraits en attente : 0 CDF</p>
-<button class="orange" onclick="genererCodeVisite()">🎟️ Générer un code visite</button>
-<p id="nouveauCode" style="font-weight:bold;color:#0a7a42"></p>
-<table>
-<tr><th>Nom</th><th>Pays</th><th>Numéro</th><th>Montant</th><th>Statut</th></tr>
-<tr><td>Exemple</td><td>RDC</td><td>099***4567</td><td>10.000 CDF</td><td>En attente</td></tr>
-</table>
-<button class="bleu" onclick="window.print()">🖨️ Rapport PDF</button>
-<button class="rouge" onclick="location.reload()">Se déconnecter</button>
-</div>
-
-<div class="card" id="pageVisite">
-<h2 id="tVisiteTitre">👀 Espace Visite</h2>
-<input id="nomVisiteur" placeholder="Nom complet">
-<input id="paysVisiteur" placeholder="Pays / Country">
-<input id="telVisiteur" placeholder="WhatsApp +243...">
-<button class="orange" id="tBtnDemanderCode" onclick="demanderCode()">📩 Demander un code sur WhatsApp</button>
-<input id="codeVisite" placeholder="Code / Code" inputmode="numeric">
-<button id="tBtnOuvrirVisite" onclick="entrerVisite()">Ouvrir la visite avec mon code</button>
-<div id="contenuVisite" style="display:none">
-<div class="succes">✅ Bonne visite chez BINTU KaZi.</div>
-<details open><summary>🎯 Mission</summary><p>Fonctionnalités nationales et internationales : relier l'épargne des Congolais de la RDC et de la diaspora aux commerçants de nos provinces.</p></details>
-<details><summary>📋 Besoins</summary><p>Local, ordinateurs, internet, serveur sécurisé, Mobile Money officiel, fonds de démarrage, agents de terrain.</p></details>
-<details><summary>⚠️ Difficultés</summary><p>Manque de fonds, méfiance, suivi des commerçants, retards possibles, démarches officielles.</p></details>
-<button onclick="aller(2)">Inscription / Register ➜</button>
-</div>
-<button class="gris tRetour" onclick="aller(1)">⬅ Retour à l'accueil</button>
-</div>
-
-<div class="card" id="page2">
-<h2>🎯 Teste ton niveau</h2>
-<select id="q1"><option value="0">Je n'ai jamais investi</option><option value="1">J'ai déjà investi</option></select>
-<select id="q2"><option value="0">10.000 CDF</option><option value="1">50.000 CDF et plus</option></select>
-<button onclick="tester()">OK</button>
-<p id="resultat"></p>
-<button class="gris tRetour" onclick="aller(1)">⬅ Retour</button>
-<button id="btn2" style="display:none" onclick="aller(3)">Suivant ➜</button>
-</div>
-
-<div class="card" id="page3">
-<h2>💡 BINTU KaZi</h2>
-<p><b>BINTU</b> = le peuple. <b>KaZi</b> = le travail.</p>
-<p>Fonctionnalités <b>nationales</b> : toutes les provinces de la RDC.<br>Fonctionnalités <b>internationales</b> : inscription et suivi depuis l'étranger pour la diaspora.</p>
-<p>🔵 Bleu = paie bien<br>🟠 Orange = paie assez bien<br>🔴 Rouge X = litigieux, exclu</p>
-<button class="gris" onclick="aller(2)">⬅ Retour</button>
-<button onclick="aller(4)">Je m'inscris ➜</button>
-</div>
-
-<div class="card" id="page4">
-<h2 id="tInscriptionTitre">🔐 Inscription sécurisée</h2>
-<input id="nom" placeholder="Nom complet / Full name">
-<input id="pays" placeholder="Pays / Country">
-<input id="ville" placeholder="Ville / Province">
-<input id="tel" placeholder="WhatsApp +243...">
-<input id="email" placeholder="Email">
-<p><b id="tPhoto">📸 Ta photo (obligatoire)</b></p>
-<input id="photo" type="file" accept="image/*" capture="user" onchange="apercuPhoto(event)">
-<img id="photoApercu" class="photoRonde">
-<input id="pin" type="password" inputmode="numeric" placeholder="PIN 4 chiffres" maxlength="4">
-<button id="tBtnCreer" onclick="inscrire()">Créer mon compte</button>
-<p id="erreur" style="color:red;font-weight:bold"></p>
-<button class="gris" onclick="aller(3)">⬅ Retour</button>
-</div>
-
-<div class="card" id="page5">
-<h2>⏳ Vérification / Verification</h2>
-<img id="photoVerif" class="photoRonde">
-<div class="alerte">En attente de vérification par l'administration. Ne dépose pas encore d'argent.</div>
-<button class="orange" onclick="aller(6)">Simuler la réponse admin</button>
-</div>
-
-<div class="card" id="page6">
-<h2>✅ Compte vérifié</h2>
-<div class="succes">Félicitations <span id="nomVerifie"></span> !</div>
-<button onclick="entrer()">Entrer ➜</button>
-</div>
-
-<div class="card" id="page7">
-<h2>Bonjour <span id="nomUser"></span> ✅</h2>
-<img id="photoUser" class="photoRonde">
-<p><span id="telMasque"></span> ✅<br><span id="paysUser"></span></p>
-<h3>Solde : <span id="solde">0</span> CDF</h3>
-<input id="montant" type="number" placeholder="10000">
-<button id="tBtnDeposer" onclick="actionSecu('Dépôt')">Déposer</button>
-<button class="orange" id="tBtnRetirer" onclick="actionSecu('Retrait')">Retirer</button>
-<button class="bleu" onclick="allerVisite()">👀 Visite</button>
-<button class="rouge" onclick="location.reload()">Se déconnecter</button>
+<button onclick="chargerAdmin()">🔄 Charger les demandes et opérations</button>
+<div id="listeAdmin"></div>
+<button class="rouge" onclick="deconnecter()">Se déconnecter</button>
 </div>
 
 <a class="whatsapp" href="https://wa.me/243987594935?text=Bonjour%20BINTU%20KaZi" target="_blank">💬</a>
 
-<script>
-let essais=0,solde=0,monPin="",photoData="";
-let codeVisiteTest="202612",codeAdminTest="2026";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const traductions={
-fr:{slogan:"Le travail du peuple, par le peuple, pour le peuple.",bienvenue:"👋 Bienvenue chez BINTU KaZi",intro:"BINTU KaZi signifie le travail du peuple. Ses fonctionnalités sont nationales, pour toutes les provinces de la RDC, et internationales, pour les Congolais de la diaspora. Dès 10.000 CDF, ton épargne peut financer de vrais commerçants.",mission:"🎯 Notre mission",besoins:"📋 Notre état des besoins",difficultes:"⚠️ Nos difficultés",appel:"🤝 Appel aux investisseurs",securite:"⚠️ Sécurité : Ne partage jamais ton PIN, même avec un agent.",visite:"👀 Menu Visite - Demander un code",inscrire:"🆕 Je suis nouveau - M'inscrire",connexion:"👤 J'ai déjà un compte - Me connecter",admin:"👑 Espace Administrateur",retour:"⬅ Retour à l'accueil",photo:"📸 Ta photo (obligatoire)",creer:"Créer mon compte",deposer:"Déposer",retirer:"Retirer"},
-en:{slogan:"The work of the people, by the people, for the people.",bienvenue:"👋 Welcome to BINTU KaZi",intro:"BINTU KaZi means the work of the people. Its features are national, for all provinces of the DRC, and international, for Congolese in the diaspora. From 10,000 CDF, your savings can fund real traders.",mission:"🎯 Our mission",besoins:"📋 Our needs",difficultes:"⚠️ Our difficulties",appel:"🤝 Call to investors",securite:"⚠️ Security: Never share your PIN, even with an agent.",visite:"👀 Visit Menu - Request a code",inscrire:"🆕 I am new - Register",connexion:"👤 I already have an account - Log in",admin:"👑 Administrator Area",retour:"⬅ Back to home",photo:"📸 Your photo (required)",creer:"Create my account",deposer:"Deposit",retirer:"Withdraw"},
-ln:{slogan:"Mosala ya bato, na bato, mpo na bato.",bienvenue:"👋 Boyei malamu na BINTU KaZi",intro:"BINTU KaZi elingi koloba mosala ya bato. Misala na yango ezali ya ekolo mobimba, mpo na bituka nyonso ya RDC, mpe ya mokili mobimba mpo na ba Congolais ya diaspora. Banda 10.000 CDF, mbongo na yo ekoki kosunga ba commerçants ya solo.",mission:"🎯 Mokano na biso",besoins:"📋 Bosenga na biso",difficultes:"⚠️ Mpasi na biso",appel:"🤝 Kobenga ba investisseurs",securite:"⚠️ Bokengi : Kopesa PIN na yo na moto te.",visite:"👀 Kotala - Kosenga code",inscrire:"🆕 Nazali ya sika - Kokomisa nkombo",connexion:"👤 Nazali na compte - Kokota",admin:"👑 Esika ya Administrateur",retour:"⬅ Kozonga na ebandeli",photo:"📸 Photo na yo (esengeli)",creer:"Kosala compte na ngai",deposer:"Kotia mbongo",retirer:"Kobimisa mbongo"},
-sw:{slogan:"Kazi ya watu, na watu, kwa watu.",bienvenue:"👋 Karibu BINTU KaZi",intro:"BINTU KaZi inamaanisha kazi ya watu. Huduma zake ni za kitaifa, kwa majimbo yote ya RDC, na za kimataifa, kwa Wakongomani wa diaspora. Kuanzia 10.000 CDF, akiba yako inaweza kufadhili wafanyabiashara halisi.",mission:"🎯 Dhamira yetu",besoins:"📋 Mahitaji yetu",difficultes:"⚠️ Magumu yetu",appel:"🤝 Wito kwa wawekezaji",securite:"⚠️ Usalama: Usishiriki PIN yako na mtu yeyote.",visite:"👀 Kutembelea - Omba code",inscrire:"🆕 Mimi ni mpya - Jisajili",connexion:"👤 Nina akaunti - Ingia",admin:"👑 Eneo la Msimamizi",retour:"⬅ Rudi mwanzo",photo:"📸 Picha yako (lazima)",creer:"Tengeneza akaunti yangu",deposer:"Weka pesa",retirer:"Toa pesa"},
-kg:{slogan:"Kisalu ya bantu, na bantu, sambu na bantu.",bienvenue:"👋 Mbote na BINTU KaZi",intro:"BINTU KaZi kele kisalu ya bantu. Bisalu na yo kele ya insi ya mvimba, sambu na ba province nyonso ya RDC, mpi ya inza ya mvimba sambu na ba Congolais ya diaspora. Banda 10.000 CDF, mbongo na nge lenda sadisa ba commerçants ya kieleka.",mission:"🎯 Lukanu na beto",besoins:"📋 Mambu beto kele na yo mfunu",difficultes:"⚠️ Mpasi na beto",appel:"🤝 Kubinga ba investisseurs",securite:"⚠️ Lukengolo: Kupesa PIN na nge na muntu ve.",visite:"👀 Kutala - Kulomba code",inscrire:"🆕 Mu kele ya mpa - Kusoneka zina",connexion:"👤 Mu kele na compte - Kukota",admin:"👑 Kisika ya Administrateur",retour:"⬅ Kuvutuka na luyantiku",photo:"📸 Foto na nge (mfunu)",creer:"Kusala compte na mono",deposer:"Kutula mbongo",retirer:"Kubasisa mbongo"},
-ts:{slogan:"Mudimu wa bantu, kudi bantu, bua bantu.",bienvenue:"👋 Ditaba dilenga ku BINTU KaZi",intro:"BINTU KaZi udi umvuija mudimu wa bantu. Midimu yende idi ya ditunga dijima, bua bisumbu bionso bia RDC, ne ya buloba bujima bua ba Congolais ba diaspora. Tshibangila ku 10.000 CDF, makuta ebe adi mua kukuatshisha ba commerçants ba bushuwa.",mission:"🎯 Tshikadilu tshietu",besoins:"📋 Bintu bitudi nakubikengela",difficultes:"⚠️ Makenga etu",appel:"🤝 Kubikila ba investisseurs",securite:"⚠️ Bukubi: Kupesha PIN webe kudi muntu nansha umue.",visite:"👀 Kutangila - Kulomba code",inscrire:"🆕 Ndi mupiamupia - Kudifundisha",connexion:"👤 Ndi ne compte - Kubuela",admin:"👑 Muaba wa Administrateur",retour:"⬅ Kupingana ku tshibangilu",photo:"📸 Tshimfuanyi tshiebe (tshidi tshikengela)",creer:"Kupanga compte wanyi",deposer:"Kuteka makuta",retirer:"Kupatula makuta"}
+const firebaseConfig = {
+  apiKey: "AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",
+  authDomain: "bintu-kazi-eb19e.firebaseapp.com",
+  projectId: "bintu-kazi-eb19e",
+  storageBucket: "bintu-kazi-eb19e.firebasestorage.app",
+  messagingSenderId: "1046998295688",
+  appId: "1:1046998295688:web:61dc1fbd1ae57cc8cdeb3d",
+  measurementId: "G-984X2R0PTR"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const EMAIL_ADMIN = "wotobenjamin20@gmail.com";
+const NUMERO_ADMIN = "243987594935";
+let profil = null;
+
+window.afficher = function(id){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
 };
 
-function changerLangue(){
- let l=document.getElementById('langue').value;
- let t=traductions[l];
- document.getElementById('tSlogan').innerText=t.slogan;
- document.getElementById('tBienvenue').innerText=t.bienvenue;
- document.getElementById('tIntro').innerText=t.intro;
- document.getElementById('tMission').innerText=t.mission;
- document.getElementById('tBesoins').innerText=t.besoins;
- document.getElementById('tDifficultes').innerText=t.difficultes;
- document.getElementById('tAppel').innerText=t.appel;
- document.getElementById('tSecurite').innerText=t.securite;
- document.getElementById('tBtnVisite').innerText=t.visite;
- document.getElementById('tBtnInscrire').innerText=t.inscrire;
- document.getElementById('tBtnConnexion').innerText=t.connexion;
- document.getElementById('tBtnAdmin').innerText=t.admin;
- document.getElementById('tPhoto').innerText=t.photo;
- document.getElementById('tBtnCreer').innerText=t.creer;
- document.getElementById('tBtnDeposer').innerText=t.deposer;
- document.getElementById('tBtnRetirer').innerText=t.retirer;
- document.querySelectorAll('.tRetour').forEach(b=>b.innerText=t.retour);
- localStorage.setItem('langueBintu',l);
-}
-window.onload=function(){
- let l=localStorage.getItem('langueBintu');
- if(l){document.getElementById('langue').value=l;changerLangue();}
+window.inscrire = async function(){
+  let nom = document.getElementById('nom').value.trim();
+  let tel = document.getElementById('tel').value.trim();
+  let email = document.getElementById('email').value.trim();
+  let pin = document.getElementById('pin').value.trim();
+  if(nom.length<2 || tel.length<9 || !email.includes('@') || pin.length!==6){
+    document.getElementById('erreurInscription').innerText = "⚠️ Vérifie le nom, le numéro, l'email et le PIN de 6 chiffres.";
+    return;
+  }
+  try{
+    let cred = await createUserWithEmailAndPassword(auth, email, pin);
+    await setDoc(doc(db,"utilisateurs",cred.user.uid),{
+      nom:nom, telephone:tel, email:email,
+      latitude:null, longitude:null,
+      statut:"en_attente_verification", solde:0,
+      dateInscription:serverTimestamp()
+    });
+    await setDoc(doc(db,"annuaire",tel),{email:email});
+    alert("Compte créé. En attente de vérification.");
+  }catch(e){ document.getElementById('erreurInscription').innerText = "⚠️ " + e.message; }
 };
 
-function cacherTout(){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'))}
-function afficher(id,titre){cacherTout();document.getElementById(id).classList.add('active');document.getElementById('etapeTexte').innerText=titre;window.scrollTo(0,0)}
-function aller(n){afficher('page'+n,n==1?"Accueil":"Étape "+n+" sur 7")}
-function allerVisite(){afficher('pageVisite',"Visite")}
-function apercuPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){photoData=ev.target.result;let i=document.getElementById('photoApercu');i.src=photoData;i.style.display='block'};r.readAsDataURL(f)}
-function connecter(){
- let tel=document.getElementById('telConnexion').value,pin=document.getElementById('pinConnexion').value;
- if(tel.length<9||pin.length<4){alert("⚠️ Numéro / PIN");return;}
- monPin=pin;document.getElementById('nomUser').innerText="Utilisateur";document.getElementById('paysUser').innerText="-";
- document.getElementById('telMasque').innerText=tel.substring(0,4)+"***"+tel.substring(tel.length-4);aller(7);
-}
-function connecterAdmin(){
- if(document.getElementById('pinAdmin').value!==codeAdminTest){alert("🔴 Code incorrect");return;}
- afficher('pageAdmin',"Administrateur");
-}
-function genererCodeVisite(){
- let code=Math.floor(100000+Math.random()*900000);
- document.getElementById('nouveauCode').innerText="🎟️ Code visite : "+code+" (test)";
-}
-function demanderCode(){
- let nom=document.getElementById('nomVisiteur').value,pays=document.getElementById('paysVisiteur').value,tel=document.getElementById('telVisiteur').value;
- if(nom==""||tel.length<9){alert("Nom / WhatsApp");return;}
- window.open("https://wa.me/243987594935?text="+encodeURIComponent("Bonjour BINTU KaZi, je suis "+nom+" ("+pays+"), "+tel+". Je demande un code visite."),"_blank");
-}
-function entrerVisite(){
- if(document.getElementById('codeVisite').value!==codeVisiteTest){alert("Code incorrect");return;}
- document.getElementById('contenuVisite').style.display='block';
-}
-function tester(){
- let s=+document.getElementById('q1').value + +document.getElementById('q2').value;
- document.getElementById('resultat').innerHTML=s==0?"<b>🌱 Débutant : 10.000 CDF / 7 jours</b>":"<b>🌿 Expérience</b>";
- document.getElementById('btn2').style.display='block';
-}
-function inscrire(){
- let nom=document.getElementById('nom').value,pays=document.getElementById('pays').value,tel=document.getElementById('tel').value,pin=document.getElementById('pin').value;
- if(photoData==""){alert("📸 Photo obligatoire / Photo required");return;}
- if(nom==""||pays==""||tel.length<9||pin.length<4){essais++;document.getElementById('erreur').innerText="⚠️ "+essais+"/3";return;}
- monPin=pin;
- document.getElementById('nomVerifie').innerText=nom;
- document.getElementById('nomUser').innerText=nom;
- document.getElementById('paysUser').innerText=pays;
- document.getElementById('telMasque').innerText=tel.substring(0,4)+"***"+tel.substring(tel.length-4);
- let pv=document.getElementById('photoVerif');pv.src=photoData;pv.style.display='block';
- let pu=document.getElementById('photoUser');pu.src=photoData;pu.style.display='block';
- aller(5);
-}
-function entrer(){aller(7)}
-function actionSecu(type){
- let pin=prompt("PIN - "+type);
- if(pin!==monPin){alert("🔴 PIN incorrect");return;}
- let m=+document.getElementById('montant').value;
- if(type=="Dépôt"&&m>=10000){solde+=m;document.getElementById('solde').innerText=solde.toLocaleString();}
- alert(type+" : "+m+" CDF");
-}
+window.connecter = async function(){
+  let tel = document.getElementById('telConnexion').value.trim();
+  let pin = document.getElementById('pinConnexion').value.trim();
+  try{
+    let annuaire = await getDoc(doc(db,"annuaire",tel));
+    if(!annuaire.exists()) throw new Error("Numéro inconnu");
+    await signInWithEmailAndPassword(auth, annuaire.data().email, pin);
+  }catch(e){ document.getElementById('erreurConnexion').innerText = "⚠️ Numéro ou PIN incorrect."; }
+};
+
+window.connecterAdmin = async function(){
+  try{
+    await signInWithEmailAndPassword(auth,
+      document.getElementById('emailAdmin').value.trim(),
+      document.getElementById('mdpAdmin').value);
+  }catch(e){ alert("🔴 Email ou mot de passe incorrect"); }
+};
+
+window.deconnecter = async function(){ await signOut(auth); location.reload(); };
+
+onAuthStateChanged(auth, async function(user){
+  if(!user) return;
+  if(user.email === EMAIL_ADMIN){ afficher('pageAdmin'); return; }
+  let snap = await getDoc(doc(db,"utilisateurs",user.uid));
+  if(!snap.exists()){ afficher('pageAttente'); return; }
+  profil = snap.data();
+  if(profil.statut !== "verifie"){ afficher('pageAttente'); return; }
+  document.getElementById('nomUser').innerText = profil.nom;
+  document.getElementById('solde').innerText = (profil.solde||0).toLocaleString();
+  afficher('pageUser');
+});
+
+window.calculer = function(){
+  let [taux,jours] = document.getElementById('categorie').value.split('|').map(Number);
+  let montant = Number(document.getElementById('montantInvesti').value)||0;
+  let benefice = montant*taux/100;
+  let date = new Date(); date.setDate(date.getDate()+jours);
+  document.getElementById('afficheMontant').textContent = montant.toLocaleString()+" CDF";
+  document.getElementById('afficheBenefice').textContent = benefice.toLocaleString()+" CDF ("+taux+"%)";
+  document.getElementById('afficheTotal').textContent = (montant+benefice).toLocaleString()+" CDF";
+  document.getElementById('afficheDate').textContent = date.toLocaleDateString('fr-FR');
+};
+
+window.verifier = function(){
+  document.getElementById('btnInvestir').disabled =
+    !(document.getElementById('cgu').checked && document.getElementById('confidentialite').checked);
+};
+
+window.investir = async function(){
+  let [taux,jours,nomCategorie] = document.getElementById('categorie').value.split('|');
+  let montant = Number(document.getElementById('montantInvesti').value)||0;
+  if(montant<10000){ alert("Minimum 10.000 CDF"); return; }
+  await addDoc(collection(db,"operations"),{
+    uid:auth.currentUser.uid,
+    nomInvestisseur:profil.nom,
+    telephoneInvestisseur:profil.telephone,
+    typeOperation:"investissement",
+    typeInvestisseur:nomCategorie,
+    moyenPaiement:"a_definir",
+    montant:montant, devise:"CDF", duree:Number(jours),
+    statut:"en_attente_validation",
+    dateOperation:serverTimestamp()
+  });
+  alert("Investissement enregistré. L'administrateur va te contacter pour le paiement.");
+};
+
+window.envoyerDemande = async function(){
+  if(!document.getElementById('empreinte').checked){ alert("Coche l'empreinte digitale"); return; }
+  await addDoc(collection(db,"demandes"),{
+    uid:auth.currentUser.uid,
+    nom:document.getElementById('nomDemandeur').value,
+    pays:document.getElementById('paysDemandeur').value,
+    province:document.getElementById('provinceDemandeur').value,
+    chefferie:document.getElementById('chefferieDemandeur').value,
+    localite:document.getElementById('localiteDemandeur').value,
+    telephone:document.getElementById('telDemandeur').value,
+    adressePro:document.getElementById('adressePro').value,
+    categorie:document.getElementById('categorieDemande').value,
+    montantDemande:Number(document.getElementById('montantDemande').value)||0,
+    statut:"en_attente", piecesVerifiees:false,
+    dateDemande:serverTimestamp()
+  });
+  alert("Demande envoyée. Envoie maintenant tes pièces sur WhatsApp.");
+};
+
+window.envoyerPieces = function(){
+  let nom = document.getElementById('nomDemandeur').value;
+  let tel = document.getElementById('telDemandeur').value;
+  let texte = encodeURIComponent("Bonjour BINTU KaZi, je suis "+nom+" ("+tel+"). Voici mes pièces : carte d'électeur, passeport, photo passeport et photo de ma boutique.");
+  window.open("https://wa.me/"+NUMERO_ADMIN+"?text="+texte,"_blank");
+};
+
+window.chargerAdmin = async function(){
+  let html = "<h3>📝 Demandes</h3>";
+  let demandes = await getDocs(collection(db,"demandes"));
+  demandes.forEach(d=>{ let x=d.data();
+    html += "<div class='alerte'><b>"+x.nom+"</b> - "+x.telephone+"<br>"+x.province+", "+x.chefferie+", "+x.localite+"<br>"+x.categorie+" : "+x.montantDemande+" CDF<br>Statut : "+x.statut+" | Pièces vérifiées : "+x.piecesVerifiees+"</div>";
+  });
+  html += "<h3>💰 Opérations</h3>";
+  let operations = await getDocs(collection(db,"operations"));
+  operations.forEach(d=>{ let x=d.data();
+    html += "<div class='succes'><b>"+x.nomInvestisseur+"</b> - "+x.telephoneInvestisseur+"<br>"+x.typeInvestisseur+" : "+x.montant+" CDF / "+x.duree+" jours<br>Statut : "+x.statut+"</div>";
+  });
+  document.getElementById('listeAdmin').innerHTML = html;
+};
 </script>
 </body>
 </html>
