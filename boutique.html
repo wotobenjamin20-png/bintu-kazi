@@ -1,133 +1,217 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BINTU KaZi - Boutique Longrich</title>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique BINTU KaZi</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f6f4;color:#222}
-header{background:#0a7a42;color:#fff;padding:18px;text-align:center}
-header h1{margin:0;font-size:22px}header p{margin:5px 0 0}
-.bar{padding:12px;position:sticky;top:0;background:#f4f6f4;z-index:2}
-input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;margin:5px 0;font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 20px}
-.card{background:#fff;border-radius:14px;padding:10px;box-shadow:0 2px 6px #0002}
-.card img{width:100%;height:130px;object-fit:cover;border-radius:10px;background:#eef7f0}
-.card h3{font-size:15px;margin:8px 0 4px;min-height:36px}
-.desc{color:#555;font-size:12px;line-height:1.4;min-height:50px}
-.prix{color:#0a7a42;font-size:20px;font-weight:bold}
-.loc{color:#666;font-size:13px;margin:4px 0 10px}
-button{background:#0a7a42;color:#fff;border:0;padding:11px;border-radius:10px;width:100%;font-size:15px;font-weight:bold}
-#cmd{display:none;position:fixed;inset:0;background:#000a;overflow:auto;z-index:5}
-.box{background:#fff;margin:20px 12px;border-radius:16px;padding:18px}
-.pay{background:#eef7f0;border-radius:10px;padding:12px;font-size:14px;line-height:1.6}
-.geo{background:#fff8e6;border:1px solid #f0c040;border-radius:10px;padding:12px;margin:8px 0}
-.geo label{font-weight:bold;font-size:16px}
-.geo input{width:auto;transform:scale(1.5);margin-right:10px}
-#resultat{margin-top:8px;font-size:15px;line-height:1.6}
-.fermer{background:#c0392b;margin-top:8px}
-</style></head><body>
-<header><h1>🛍️ BINTU KaZi</h1><p>Boutique Longrich - Annexe, Lubumbashi</p></header>
-<div class="bar"><input id="q" placeholder="🔍 Chercher un produit..." oninput="afficher()"></div>
-<div class="grid" id="liste"></div>
-<div id="cmd"><div class="box"><h2 id="titre"></h2><p id="ddesc"></p>
-<input id="nom" placeholder="Ton nom complet">
-<input id="tel" placeholder="Ton numéro de téléphone" type="tel">
-<input id="adresse" placeholder="Adresse de livraison (quartier, avenue, n°)">
-<div class="geo"><label><input type="checkbox" id="maloc" onchange="localiser()">📍 Ma localisation</label>
-<div id="resultat">Coche la case pour calculer automatiquement les frais de livraison.</div></div>
-<label>🕐 Heure de livraison souhaitée</label><input id="heure" type="time">
-<label>💰 Moyen de paiement</label>
-<select id="paiement"><option>Airtel Money</option><option>M-Pesa</option>
-<option>Paiement à la livraison</option></select>
-<div class="pay"><b>Paie ici :</b><br>📱 Airtel Money : <b>0987594935</b> - Woto Benjamin<br>
-📱 M-Pesa : <b>0833087123</b> - Marinha Batuambi<br>
-Envoie la preuve de paiement sur WhatsApp après la commande.</div><br>
-<button onclick="envoyer()">✅ Envoyer ma commande sur WhatsApp</button>
-<button class="fermer" onclick="document.getElementById('cmd').style.display='none'">Fermer</button>
-</div></div>
-<script>
-const DEPART={lat:-11.685,lon:27.475,nom:"Annexe, Lubumbashi"};
-let frais=null,distance=null,gps="";
-const IMG={
-pack:"https://daq.dongdonghao.com/storage/uploads/image/2024/05/14/8a36dedddcae15b19eb14eb18c39c766.jpg",
-sod:"https://img.alicdn.com/imgextra/i4/743903513/O1CN014wKO731bozrjfUacB_!!743903513.jpg_640x640q90.jpg",
-savon:"https://luxormall.com/wp-content/uploads/2026/02/Savon-noir-Longrich-1.jpg",
-marmite:"https://longrichcanada.com/wp-content/uploads/2024/10/Energy-Pot-24.jpg.webp"};
-function photo(n){n=n.toLowerCase();
- if(n.includes("marmite")||n.includes("cocotte")||n.includes("poêle")||n.includes("bouilloire"))return IMG.marmite;
- if(n.includes("savon"))return IMG.savon;
- if(n.includes("sod")||n.includes("lait")||n.includes("crème"))return IMG.sod;
- return IMG.pack;}
-function desc(n){const x=n.toLowerCase();
- if(x.includes("dentifrice"))return "Nettoie les dents, aide à garder une haleine fraîche et une bouche propre au quotidien.";
- if(x.includes("savon"))return "Nettoie la peau en douceur et aide à enlever les impuretés pour une peau propre et fraîche.";
- if(x.includes("thé"))return "Boisson à base de plantes, à boire chaude dans ta routine bien-être quotidienne.";
- if(x.includes("shampoing"))return "Lave les cheveux et le cuir chevelu, aide à les garder propres, doux et brillants.";
- if(x.includes("gel douche"))return "Nettoie le corps, laisse la peau douce, fraîche et parfumée après la douche.";
- if(x.includes("lait")||x.includes("crème"))return "Hydrate et nourrit la peau, aide à la garder douce, souple et éclatante.";
- if(x.includes("rouge")||x.includes("baume"))return "Colore et hydrate les lèvres pour un sourire élégant toute la journée.";
- if(x.includes("marmite")||x.includes("cocotte")||x.includes("poêle"))return "Ustensile de cuisine Longrich Énergie pour préparer tes repas en famille.";
- if(x.includes("serviette"))return "Protection hygiénique féminine pour rester propre et à l'aise toute la journée.";
- if(x.includes("slip"))return "Sous-vêtement magnétique Longrich, confortable à porter au quotidien.";
- if(x.includes("parfum"))return "Parfum Longrich pour sentir bon et rester frais toute la journée.";
- if(x.includes("huile"))return "Huile de soin Longrich pour nourrir et protéger la peau ou les cheveux.";
- if(x.includes("pack")||x.includes("kit"))return "Pack de produits Longrich pour commencer ou compléter ton activité.";
- return "Produit Longrich original, pour tes soins et ton bien-être au quotidien.";}
-const P=[
-["Rouge à lèvres hydratant",8],["Baume à lèvres",8],["Mousse nettoyante au thé blanc",9],
-["Crème mains anti-âge",9],["Crème mains hydratante",9],["Lait corporel SOD",9],
-["Dentifrice 100g",9],["Shampoing anti-pelliculaire 2 en 1",10],["Gel douche hydratant",10],
-["Shampoing à l'huile de serpent",11],["Poudre pour la santé",11],["Dentifrice 200g",12],
-["Crème anti-vergetures",12],["Gel de rasage",12],["Crème éclaircissante",12],
-["Huile de serpent",12],["Serviette hygiénique",12],["Slip magnétique homme",14],
-["Slip magnétique femme",14],["Eau alcaline",14],["Thé vert",15],["Thé marron",15],
-["Thé minceur",15],["Thé détox",15],["Thé tension artérielle",15],["Bain de bouche",15],
-["Crème visage SOD",15],["Gel douche au thé blanc",15],["Huile essentielle",15],
-["Parfum",16],["Lait corporel éclaircissant",16],["Déodorant anti-transpirant",16],
-["Crème anti-âge",18],["Crème anti-acné",18],["Fond de teint",18],["Poudre compacte",18],
-["Mascara",18],["Crayon à sourcils",18],["Lotion tonique",20],["Sérum visage",20],
-["Crème solaire",20],["Masque facial",20],["Gommage corporel",20],["Huile de coco",22],
-["Savon au bambou",22],["Crème de nuit",25],["Crème de jour",25],["Lait démaquillant",25],
-["Kit de soins visage",30],["Complément alimentaire",30],["Calcium",30],["Vitamine C",30],
-["Oméga 3",35],["Protéine en poudre",35],["Collagène",40],["Boisson santé",40],
-["Café santé",40],["Thé santé premium",45],["Huile de poisson",45],["Spiruline",50],
-["Ginseng",50],["Cordyceps",60],["Arthro SupReviver",60],["Libao",60],["Mengqian",60],
-["Vin santé",70],["Kit détox complet",80],["Appareil de massage",80],["Ceinture magnétique",90],
-["Bracelet magnétique",90],["Collier magnétique",100],["Purificateur d'eau",120],
-["Filtre à eau",150],["Machine à eau alcaline",180],["Marmite Énergie 24cm",200],
-["Marmite Énergie 28cm",250],["Marmite Énergie 32cm",300],["Set de marmites Énergie",300],
-["Cocotte Énergie",180],["Poêle Énergie",120],["Bouilloire Énergie",100],
-["Kit complet Longrich",250],["Pack partenaire Bronze",150],["Pack partenaire Argent",300],
-["Pack partenaire Or",500]];
-let choisi=null;
-function afficher(){const q=document.getElementById('q').value.toLowerCase();
- document.getElementById('liste').innerHTML=P.filter(p=>p[0].toLowerCase().includes(q))
- .map(p=>`<div class="card"><img src="${photo(p[0])}" alt="${p[0]}">
- <h3>${p[0]}</h3><div class="desc">${desc(p[0])}</div>
- <div class="prix">${p[1]}$</div><div class="loc">📍 Annexe, Lubumbashi</div>
- <button onclick="commander('${p[0].replace(/'/g,"\\'")}',${p[1]})">🛒 Commander</button></div>`).join('');}
-function commander(n,p){choisi=[n,p];frais=null;distance=null;gps="";
- document.getElementById('maloc').checked=false;
- document.getElementById('resultat').textContent="Coche la case pour calculer automatiquement les frais de livraison.";
- document.getElementById('titre').textContent=n+" - "+p+"$";
- document.getElementById('ddesc').textContent=desc(n);
- document.getElementById('cmd').style.display='block';}
-function localiser(){const r=document.getElementById('resultat');
- if(!document.getElementById('maloc').checked){frais=null;r.textContent="Coche la case pour calculer automatiquement les frais de livraison.";return;}
- r.textContent="⏳ Recherche de ta position... Autorise le GPS.";
- navigator.geolocation.getCurrentPosition(function(pos){
-  const lat=pos.coords.latitude,lon=pos.coords.longitude;
-  gps="https://www.google.com/maps?q="+lat+","+lon;
-  const R=6371,dLat=(lat-DEPART.lat)*Math.PI/180,dLon=(lon-DEPART.lon)*Math.PI/180;
-  const a=Math.sin(dLat/2)**2+Math.cos(DEPART.lat*Math.PI/180)*Math.cos(lat*Math.PI/180)*Math.sin(dLon/2)**2;
-  distance=R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-  frais=distance<=5?5000:(distance<=10?7500:10000);
-  r.innerHTML="📍 Distance depuis Annexe : <b>"+distance.toFixed(1)+" km</b><br>🚚 Frais de livraison : <b>"+frais.toLocaleString()+" FC</b><br>🧾 Total : <b>"+choisi[1]+"$ + "+frais.toLocaleString()+" FC</b>";
- },function(){r.textContent="❌ Position refusée. Autorise le GPS ou écris ton adresse, les frais seront confirmés sur WhatsApp.";});}
-function envoyer(){const nom=document.getElementById('nom').value,
- tel=document.getElementById('tel').value,adr=document.getElementById('adresse').value,
- h=document.getElementById('heure').value,pay=document.getElementById('paiement').value;
- if(!nom||!tel||!adr||!h){alert("Remplis ton nom, téléphone, adresse et l'heure de livraison.");return;}
- if(frais===null){alert("Coche d'abord la case Ma localisation pour calculer la livraison.");return;}
- const msg=`Bonjour BINTU KaZi, je commande :\n🛍️ ${choisi[0]} - ${choisi[1]}$\n👤 Nom : ${nom}\n📱 Tél : ${tel}\n📍 Adresse : ${adr}\n📏 Distance depuis Annexe : ${distance.toFixed(1)} km\n🚚 Livraison : ${frais.toLocaleString()} FC\n🧾 Total : ${choisi[1]}$ + ${frais.toLocaleString()} FC\n🕐 Livraison à : ${h}\n💰 Paiement : ${pay}\n🗺️ Ma position : ${gps}`;
- window.open("https://wa.me/243987594935?text="+encodeURIComponent(msg));}
-afficher();
-</script></body></html>
+body{font-family:'Segoe UI',Arial;background:#eef2f0;margin:0;padding:15px}
+.header{background:linear-gradient(135deg,#0a7a42,#063d22);color:white;padding:22px;border-radius:20px;text-align:center}
+.card{background:white;padding:15px;border-radius:18px;margin:15px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.card img{width:100%;height:220px;object-fit:cover;border-radius:14px;background:#ddd}
+.prix{color:#0a7a42;font-size:22px;font-weight:bold}
+button{background:#0a7a42;color:white;border:0;padding:14px;width:100%;border-radius:12px;margin:6px 0;font-weight:bold;font-size:16px}
+button.orange{background:#ff7900}button.noir{background:#222}button.rouge{background:#c62828}button.gris{background:#777}
+input,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-family:inherit}
+#adminBox,#formBox{display:none}
+label{font-weight:bold}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🛍️ Boutique BINTU KaZi</h1>
+<p>Produits de qualité, livraison à Lubumbashi</p>
+</div>
+
+<button class="noir" id="btnAdmin" onclick="ouvrirAdmin()">👑 Admin</button>
+
+<div class="card" id="adminBox">
+<h2>👑 Connexion Admin</h2>
+<input id="emailAdmin" type="email" placeholder="Ton email administrateur">
+<input id="passAdmin" type="password" placeholder="Ton mot de passe">
+<button onclick="connecterAdmin()">Se connecter</button>
+<button class="gris" onclick="fermerAdmin()">Fermer</button>
+</div>
+
+<div class="card" id="formBox">
+<h2 id="formTitre">➕ Nouveau produit</h2>
+<input type="hidden" id="prodId">
+<label>Nom du produit</label>
+<input id="prodNom" placeholder="Ex : Savon">
+<label>Prix (FC)</label>
+<input id="prodPrix" type="number" placeholder="Ex : 15000">
+<label>Description</label>
+<textarea id="prodDesc" rows="3" placeholder="Description du produit"></textarea>
+<label>Photo du produit</label>
+<input id="prodPhoto" type="file" accept="image/*">
+<img id="apercu" style="width:100%;height:200px;object-fit:cover;border-radius:14px;display:none">
+<button onclick="enregistrerProduit()">💾 Enregistrer le produit</button>
+<button class="orange" onclick="nouveauProduit()">➕ Nouveau produit</button>
+<button class="gris" onclick="importerDefaut()">📦 Importer les produits de départ</button>
+<button class="rouge" onclick="deconnecterAdmin()">Se déconnecter</button>
+</div>
+
+<p id="chargement" style="text-align:center;font-weight:bold">⏳ Chargement des produits...</p>
+<div id="liste"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",
+  authDomain: "bintu-kazi-eb19e.firebaseapp.com",
+  projectId: "bintu-kazi-eb19e",
+  storageBucket: "bintu-kazi-eb19e.firebasestorage.app",
+  messagingSenderId: "1046998295688",
+  appId: "1:1046998295688:web:61dc1fbd1ae57cc8cdeb3d",
+  measurementId: "G-984X2R0PTR"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const ADMIN = "wotobenjamin20@gmail.com";
+let produits = [], estAdmin = false, photoData = "";
+
+const defaut = [
+ {nom:"Savon", prix:15000, description:"Produit de qualité. Modifie ce texte en mode Admin.", photo:""},
+ {nom:"Dentifrice", prix:12000, description:"Produit de qualité. Modifie ce texte en mode Admin.", photo:""},
+ {nom:"Crème", prix:20000, description:"Produit de qualité. Modifie ce texte en mode Admin.", photo:""}
+];
+
+onSnapshot(collection(db,"produits"), snap => {
+  produits = snap.docs.map(d => ({id:d.id, ...d.data()}));
+  document.getElementById('chargement').style.display = 'none';
+  afficher();
+}, err => {
+  document.getElementById('chargement').innerText = "⚠️ Erreur de chargement : " + err.message;
+});
+
+function afficher(){
+  let liste = document.getElementById('liste');
+  let data = produits.length ? produits : defaut;
+  liste.innerHTML = "";
+  data.forEach((p,i) => {
+    let div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML =
+      (p.photo ? `<img src="${p.photo}">` : "") +
+      `<h2>${p.nom}</h2><p>${p.description||""}</p>` +
+      `<p class="prix">${Number(p.prix).toLocaleString()} FC</p>` +
+      `<button onclick="commander(${i})">🛒 Commander</button>` +
+      (estAdmin && p.id ? `<button class="orange" onclick="modifier('${p.id}')">✏️ Modifier prix / photo / description</button>
+      <button class="rouge" onclick="supprimerProduit('${p.id}')">🗑️ Supprimer</button>` : "");
+    liste.appendChild(div);
+  });
+}
+
+window.commander = function(i){
+  let p = (produits.length ? produits : defaut)[i];
+  let envoyer = (texte) => window.open("https://wa.me/243987594935?text=" + encodeURIComponent(texte), "_blank");
+  let base = `Bonjour BINTU KaZi, je commande : ${p.nom} - ${Number(p.prix).toLocaleString()} FC.`;
+  if(confirm("Partager ma localisation pour calculer la livraison ?")){
+    navigator.geolocation.getCurrentPosition(pos => {
+      let lat = pos.coords.latitude, lon = pos.coords.longitude;
+      let d = distanceKm(lat, lon, -11.6647, 27.4794);
+      let frais = d <= 5 ? 5000 : (d <= 15 ? 8000 : 12000);
+      envoyer(base + `\nDistance : ${d.toFixed(1)} km\nLivraison : ${frais.toLocaleString()} FC\nTotal : ${(Number(p.prix)+frais).toLocaleString()} FC\nLocalisation : https://maps.google.com/?q=${lat},${lon}`);
+    }, () => envoyer(base + "\nLocalisation non partagée."));
+  } else envoyer(base);
+};
+
+function distanceKm(lat1,lon1,lat2,lon2){
+  let R=6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
+  let a=Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+window.ouvrirAdmin = () => document.getElementById('adminBox').style.display='block';
+window.fermerAdmin = () => document.getElementById('adminBox').style.display='none';
+
+window.connecterAdmin = async function(){
+  try{
+    let email = document.getElementById('emailAdmin').value.trim();
+    let pass = document.getElementById('passAdmin').value;
+    await signInWithEmailAndPassword(auth, email, pass);
+    alert("✅ Bienvenue Administrateur");
+  }catch(e){ alert("🔴 Connexion refusée : " + e.message); }
+};
+window.deconnecterAdmin = () => signOut(auth);
+
+onAuthStateChanged(auth, user => {
+  estAdmin = !!(user && user.email === ADMIN);
+  document.getElementById('formBox').style.display = estAdmin ? 'block' : 'none';
+  document.getElementById('adminBox').style.display = 'none';
+  document.getElementById('btnAdmin').style.display = estAdmin ? 'none' : 'block';
+  afficher();
+});
+
+document.getElementById('prodPhoto').addEventListener('change', e => {
+  let f = e.target.files[0]; if(!f) return;
+  let img = new Image();
+  img.onload = () => {
+    let c = document.createElement('canvas');
+    let ratio = Math.min(700/img.width, 700/img.height, 1);
+    c.width = img.width*ratio; c.height = img.height*ratio;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    photoData = c.toDataURL('image/jpeg',0.75);
+    let ap = document.getElementById('apercu');
+    ap.src = photoData; ap.style.display='block';
+  };
+  img.src = URL.createObjectURL(f);
+});
+
+window.nouveauProduit = function(){
+  document.getElementById('formTitre').innerText = "➕ Nouveau produit";
+  ['prodId','prodNom','prodPrix','prodDesc'].forEach(id => document.getElementById(id).value="");
+  photoData=""; document.getElementById('apercu').style.display='none';
+  window.scrollTo(0,0);
+};
+
+window.modifier = function(id){
+  let p = produits.find(x => x.id === id); if(!p) return;
+  document.getElementById('formTitre').innerText = "✏️ Modifier : " + p.nom;
+  document.getElementById('prodId').value = p.id;
+  document.getElementById('prodNom').value = p.nom;
+  document.getElementById('prodPrix').value = p.prix;
+  document.getElementById('prodDesc').value = p.description || "";
+  photoData = p.photo || "";
+  let ap = document.getElementById('apercu');
+  if(photoData){ ap.src = photoData; ap.style.display='block'; } else ap.style.display='none';
+  window.scrollTo(0,0);
+};
+
+window.enregistrerProduit = async function(){
+  let id = document.getElementById('prodId').value;
+  let data = {
+    nom: document.getElementById('prodNom').value.trim(),
+    prix: Number(document.getElementById('prodPrix').value),
+    description: document.getElementById('prodDesc').value.trim(),
+    photo: photoData
+  };
+  if(!data.nom || !data.prix){ alert("⚠️ Nom et prix obligatoires"); return; }
+  try{
+    if(id) await setDoc(doc(db,"produits",id), data);
+    else await addDoc(collection(db,"produits"), data);
+    alert("✅ Produit enregistré, tous les clients le voient maintenant");
+    nouveauProduit();
+  }catch(e){ alert("🔴 Erreur : " + e.message); }
+};
+
+window.supprimerProduit = async function(id){
+  if(!confirm("Supprimer ce produit définitivement ?")) return;
+  try{ await deleteDoc(doc(db,"produits",id)); alert("🗑️ Produit supprimé"); }
+  catch(e){ alert("🔴 Erreur : " + e.message); }
+};
+
+window.importerDefaut = async function(){
+  if(produits.length){ alert("Les produits existent déjà dans Firebase"); return; }
+  try{
+    for(let p of defaut) await addDoc(collection(db,"produits"), p);
+    alert("✅ Produits de départ importés. Modifie-les un par un.");
+  }catch(e){ alert("🔴 Erreur : " + e.message); }
+};
+</script>
+</body>
+</html>
