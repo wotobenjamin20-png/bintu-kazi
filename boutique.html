@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BINTU KaZi - Boutique Longrich</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f4;color:#222}
+header{background:#0a7a42;color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:5px 0 0}
+.bar{padding:12px;position:sticky;top:0;background:#f4f6f4}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;margin:5px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 20px}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 6px #0002}
+.card h3{font-size:15px;margin:0 0 8px;min-height:36px}
+.prix{color:#0a7a42;font-size:20px;font-weight:bold}
+.loc{color:#666;font-size:13px;margin:4px 0 10px}
+button{background:#0a7a42;color:#fff;border:0;padding:11px;border-radius:10px;width:100%;font-size:15px;font-weight:bold}
+#cmd{display:none;position:fixed;inset:0;background:#000a;overflow:auto}
+.box{background:#fff;margin:20px 12px;border-radius:16px;padding:18px}
+.pay{background:#eef7f0;border-radius:10px;padding:12px;font-size:14px;line-height:1.6}
+.fermer{background:#c0392b;margin-top:8px}
+</style></head><body>
+<header><h1>🛍️ BINTU KaZi</h1><p>Boutique Longrich - Lubumbashi</p></header>
+<div class="bar"><input id="q" placeholder="🔍 Chercher un produit..." oninput="afficher()"></div>
+<div class="grid" id="liste"></div>
+<div id="cmd"><div class="box">
+<h2 id="titre"></h2>
+<input id="nom" placeholder="Ton nom complet">
+<input id="tel" placeholder="Ton numéro de téléphone" type="tel">
+<input id="adresse" placeholder="Adresse de livraison (quartier, avenue, n°)">
+<label>🕐 Heure de livraison souhaitée</label>
+<input id="heure" type="time">
+<label>💰 Moyen de paiement</label>
+<select id="paiement">
+<option>Airtel Money</option><option>M-Pesa</option><option>Paiement à la livraison</option>
+</select>
+<div class="pay"><b>Paie ici :</b><br>
+📱 Airtel Money : <b>0987594935</b> - Woto Benjamin<br>
+📱 M-Pesa : <b>0833087123</b> - Marinha Batuambi<br>
+Envoie la preuve de paiement sur WhatsApp après la commande.</div>
+<br><button onclick="envoyer()">✅ Envoyer ma commande sur WhatsApp</button>
+<button class="fermer" onclick="document.getElementById('cmd').style.display='none'">Fermer</button>
+</div></div>
+<script>
+const P=[
+["Rouge à lèvres hydratant",8],["Baume à lèvres",8],["Mousse nettoyante au thé blanc",9],
+["Crème mains anti-âge",9],["Crème mains hydratante",9],["Lait corporel SOD",9],
+["Dentifrice 100g",9],["Shampoing anti-pelliculaire 2 en 1",10],["Gel douche hydratant",10],
+["Shampoing à l'huile de serpent",11],["Poudre pour la santé",11],["Dentifrice 200g",12],
+["Crème anti-vergetures",12],["Gel de rasage",12],["Crème éclaircissante",12],
+["Huile de serpent",12],["Serviette hygiénique",12],["Slip magnétique homme",14],
+["Slip magnétique femme",14],["Eau alcaline",14],["Thé vert",15],["Thé marron",15],
+["Thé minceur",15],["Thé détox",15],["Thé tension artérielle",15],["Bain de bouche",15],
+["Crème visage SOD",15],["Gel douche au thé blanc",15],["Huile essentielle",15],
+["Parfum",16],["Lait corporel éclaircissant",16],["Déodorant anti-transpirant",16],
+["Crème anti-âge",18],["Crème anti-acné",18],["Fond de teint",18],["Poudre compacte",18],
+["Mascara",18],["Crayon à sourcils",18],["Lotion tonique",20],["Sérum visage",20],
+["Crème solaire",20],["Masque facial",20],["Gommage corporel",20],["Huile de coco",22],
+["Savon au bambou",22],["Crème de nuit",25],["Crème de jour",25],["Lait démaquillant",25],
+["Kit de soins visage",30],["Complément alimentaire",30],["Calcium",30],["Vitamine C",30],
+["Oméga 3",35],["Protéine en poudre",35],["Collagène",40],["Boisson santé",40],
+["Café santé",40],["Thé santé premium",45],["Huile de poisson",45],["Spiruline",50],
+["Ginseng",50],["Cordyceps",60],["Arthro SupReviver",60],["Libao",60],["Mengqian",60],
+["Vin santé",70],["Kit détox complet",80],["Appareil de massage",80],["Ceinture magnétique",90],
+["Bracelet magnétique",90],["Collier magnétique",100],["Purificateur d'eau",120],
+["Filtre à eau",150],["Machine à eau alcaline",180],["Marmite Énergie 24cm",200],
+["Marmite Énergie 28cm",250],["Marmite Énergie 32cm",300],["Set de marmites Énergie",300],
+["Cocotte Énergie",180],["Poêle Énergie",120],["Bouilloire Énergie",100],
+["Kit complet Longrich",250],["Pack partenaire Bronze",150],["Pack partenaire Argent",300],
+["Pack partenaire Or",500]];
+let choisi=null;
+function afficher(){
+ const q=document.getElementById('q').value.toLowerCase();
+ document.getElementById('liste').innerHTML=P
+ .filter(p=>p[0].toLowerCase().includes(q))
+ .map(p=>`<div class="card"><h3>${p[0]}</h3><div class="prix">${p[1]}$</div>
+ <div class="loc">📍 Lubumbashi</div>
+ <button onclick="commander('${p[0].replace(/'/g,"\\'")}',${p[1]})">🛒 Commander</button></div>`).join('');
+}
+function commander(n,p){choisi=[n,p];
+ document.getElementById('titre').textContent=n+" - "+p+"$";
+ document.getElementById('cmd').style.display='block';}
+function envoyer(){
+ const nom=document.getElementById('nom').value,tel=document.getElementById('tel').value,
+ adr=document.getElementById('adresse').value,h=document.getElementById('heure').value,
+ pay=document.getElementById('paiement').value;
+ if(!nom||!tel||!adr||!h){alert("Remplis ton nom, téléphone, adresse et l'heure de livraison.");return;}
+ const msg=`Bonjour BINTU KaZi, je commande :\n🛍️ ${choisi[0]} - ${choisi[1]}$\n👤 Nom : ${nom}\n📱 Tél : ${tel}\n📍 Adresse : ${adr}\n🕐 Livraison à : ${h}\n💰 Paiement : ${pay}`;
+ window.open("https://wa.me/243987594935?text="+encodeURIComponent(msg));
+}
+afficher();
+</script></body></html>
