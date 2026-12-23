@@ -11,13 +11,14 @@ body{font-family:'Segoe UI',Arial;background:#eef2f0;margin:0;padding:0 0 90px 0
 .card{background:white;padding:18px;border-radius:18px;margin:20px auto;box-shadow:0 4px 14px rgba(0,0,0,.08);line-height:1.6;display:none;max-width:700px;width:calc(100% - 30px);box-sizing:border-box}
 .card.active{display:block}
 button{background:#0a7a42;color:white;border:0;padding:15px;width:100%;border-radius:12px;margin:6px 0;font-weight:bold;cursor:pointer}
-button.orange{background:#ff7900}button.gris{background:#777}button.rouge{background:#c62828}button.noir{background:#222}
+button.orange{background:#ff7900}button.gris{background:#777}button.rouge{background:#c62828}button.noir{background:#222}button.bleu{background:#1565c0}
 button:disabled{background:#aaa}
-input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-family:inherit}
 input[type=checkbox]{width:auto}
 .alerte{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px;margin:10px 0}
 .succes{background:#e8f5e9;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:10px 0}
 .danger{background:#ffebee;border-left:5px solid #c62828;padding:12px;border-radius:10px;margin:10px 0}
+.annonce{background:#fff8e1;border:2px solid #ff7900;padding:14px;border-radius:12px;margin:10px 0;display:none}
 .resultat{background:#e8f5e9;border-radius:14px;padding:16px;margin:14px 0}
 .whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:99}
 #chargement{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;flex-direction:column;color:white;font-weight:bold;font-size:18px}
@@ -26,6 +27,7 @@ input[type=checkbox]{width:auto}
 .badge{background:#c62828;color:white;border-radius:50%;padding:2px 8px;font-size:13px}
 #menuNotifications{display:none}
 .notif{background:#eef2f0;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:8px 0}
+.notif.perso{border-left:5px solid #1565c0;background:#e3f2fd}
 </style>
 </head>
 <body>
@@ -81,11 +83,15 @@ input[type=checkbox]{width:auto}
 </div>
 
 <div class="card" id="pageUser">
+<div class="annonce" id="annonceGenerale"></div>
 <div class="succes" id="messageBienvenue"></div>
 <h2>Bonjour <span id="nomUser"></span> ✅</h2>
 <h3>Solde : <span id="solde">0</span> CDF</h3>
 <button class="orange" onclick="ouvrirNotifications()">🔔 Notifications <span class="badge" id="badgeNotif">3</span></button>
 <div id="menuNotifications"></div>
+
+<h2>📜 Mes investissements</h2>
+<div id="historique"><p>Chargement...</p></div>
 
 <h2>💰 Calcule ton investissement</h2>
 <select id="categorie" onchange="calculer()">
@@ -137,6 +143,11 @@ input[type=checkbox]{width:auto}
 
 <div class="card" id="pageAdmin">
 <h2>👑 Menu Administrateur</h2>
+<h3>📢 Message important pour tous les utilisateurs</h3>
+<textarea id="texteAnnonce" rows="3" placeholder="Ex : ⚠️ Demain maintenance de 8h à 10h, ne déposez pas d'argent"></textarea>
+<button class="orange" onclick="publierAnnonce()">📢 Publier pour tout le monde</button>
+<button class="gris" onclick="effacerAnnonce()">🗑️ Effacer le message général</button>
+<hr>
 <button onclick="chargerAdmin()">🔄 Charger les utilisateurs, demandes et opérations</button>
 <div id="listeAdmin"></div>
 <button class="rouge" onclick="deconnecter()">Se déconnecter</button>
@@ -147,7 +158,7 @@ input[type=checkbox]{width:auto}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",
@@ -165,7 +176,12 @@ const EMAIL_ADMIN = "wotobenjamin20@gmail.com";
 const NUMERO_ADMIN = "243987594935";
 const TAUX = {"Commerce rapide":30,"Alimentation":15,"Artisans":10,"Agriculture":20};
 let profil = null;
+let annonceTexte = "";
+let messagesPerso = [];
 
+function echapper(t){
+  return String(t ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
 function montrerChargement(){ document.getElementById('chargement').style.display='flex'; }
 function cacherChargement(){ document.getElementById('chargement').style.display='none'; }
 
@@ -265,29 +281,110 @@ window.deconnecter = async function(){ montrerChargement(); await signOut(auth);
 
 onAuthStateChanged(auth, async function(user){
   if(!user){ cacherChargement(); return; }
-  if(user.email === EMAIL_ADMIN){ cacherChargement(); afficher('pageAdmin'); return; }
+  if(user.email === EMAIL_ADMIN){
+    try{
+      let a = await getDoc(doc(db,"annonces","general"));
+      if(a.exists()) document.getElementById('texteAnnonce').value = a.data().texte || "";
+    }catch(e){}
+    cacherChargement(); afficher('pageAdmin'); return;
+  }
   let snap = await getDoc(doc(db,"utilisateurs",user.uid));
-  cacherChargement();
-  if(!snap.exists()){ afficher('pageAttente'); return; }
+  if(!snap.exists()){ cacherChargement(); afficher('pageAttente'); return; }
   profil = snap.data();
-  if(profil.statut === "bloque"){ afficher('pageBloque'); return; }
-  if(profil.statut !== "verifie"){ afficher('pageAttente'); return; }
+  if(profil.statut === "bloque"){ cacherChargement(); afficher('pageBloque'); return; }
+  if(profil.statut !== "verifie"){ cacherChargement(); afficher('pageAttente'); return; }
+
+  try{
+    let a = await getDoc(doc(db,"annonces","general"));
+    if(a.exists() && a.data().texte){
+      annonceTexte = a.data().texte;
+      let div = document.getElementById('annonceGenerale');
+      div.innerHTML = "📢 <b>Message important de l'administration</b><br>" + echapper(annonceTexte);
+      div.style.display = 'block';
+    }
+    let q = query(collection(db,"messages"), where("uid","==",user.uid));
+    let msgs = await getDocs(q);
+    messagesPerso = [];
+    msgs.forEach(d=>messagesPerso.push(d.data().texte));
+
+    let qo = query(collection(db,"operations"), where("uid","==",user.uid));
+    let ops = await getDocs(qo);
+    let histo = "";
+    if(ops.empty) histo = "<p>Aucun investissement pour le moment.</p>";
+    ops.forEach(d=>{ let x=d.data();
+      let taux = TAUX[x.typeInvestisseur] || 0;
+      let part = x.montant * taux / 100 / 2;
+      let dateTxt = "-";
+      if(x.dateOperation && x.dateOperation.toDate){
+        let debut = x.dateOperation.toDate();
+        let echeance = new Date(debut); echeance.setDate(echeance.getDate() + (x.duree||0));
+        dateTxt = debut.toLocaleDateString('fr-FR') + " → échéance " + echeance.toLocaleDateString('fr-FR');
+      }
+      histo += "<div class='succes'><b>" + echapper(x.typeInvestisseur) + "</b> : " + x.montant.toLocaleString() + " CDF / " + x.duree + " jours<br>"
+        + "Ta part d'intérêt : " + part.toLocaleString() + " CDF<br>"
+        + "Tu recevras : <b>" + (x.montant+part).toLocaleString() + " CDF</b><br>"
+        + dateTxt + "<br>Statut : <b>" + echapper(x.statut) + "</b></div>";
+    });
+    document.getElementById('historique').innerHTML = histo;
+  }catch(e){}
+
   document.getElementById('nomUser').innerText = profil.nom;
   document.getElementById('solde').innerText = (profil.solde||0).toLocaleString();
+  document.getElementById('badgeNotif').innerText = 3 + messagesPerso.length + (annonceTexte ? 1 : 0);
   document.getElementById('messageBienvenue').innerHTML =
-    "🎉 <b>Bienvenue " + profil.nom + " !</b><br>Ton compte BINTU KaZi est vérifié et actif. Bonne journée !";
+    "🎉 <b>Bienvenue " + echapper(profil.nom) + " !</b><br>Ton compte BINTU KaZi est vérifié et actif. Bonne journée !";
+  cacherChargement();
   afficher('pageUser');
 });
 
 window.ouvrirNotifications = function(){
   let menu = document.getElementById('menuNotifications');
   if(menu.style.display === 'block'){ menu.style.display='none'; return; }
-  menu.innerHTML =
-    "<div class='notif'>🎉 <b>Bienvenue chez BINTU KaZi</b><br>Ton compte est vérifié et actif.</div>" +
-    "<div class='notif'>💰 <b>Ton solde actuel</b><br>" + (profil.solde||0).toLocaleString() + " CDF</div>" +
-    "<div class='notif'>🔐 <b>Sécurité</b><br>Ne partage jamais ton PIN, même avec un agent.</div>";
+  let html = "";
+  if(annonceTexte) html += "<div class='notif'>📢 <b>Message important</b><br>" + echapper(annonceTexte) + "</div>";
+  messagesPerso.forEach(t=>{
+    html += "<div class='notif perso'>✉️ <b>Message de l'administration pour toi</b><br>" + echapper(t) + "</div>";
+  });
+  html += "<div class='notif'>🎉 <b>Bienvenue chez BINTU KaZi</b><br>Ton compte est vérifié et actif.</div>"
+    + "<div class='notif'>💰 <b>Ton solde actuel</b><br>" + (profil.solde||0).toLocaleString() + " CDF</div>"
+    + "<div class='notif'>🔐 <b>Sécurité</b><br>Ne partage jamais ton PIN, même avec un agent.</div>";
+  menu.innerHTML = html;
   menu.style.display = 'block';
   document.getElementById('badgeNotif').style.display = 'none';
+};
+
+window.publierAnnonce = async function(){
+  let texte = document.getElementById('texteAnnonce').value.trim();
+  if(texte.length<3){ alert("Écris d'abord ton message"); return; }
+  montrerChargement();
+  try{
+    await setDoc(doc(db,"annonces","general"),{texte:texte, date:serverTimestamp()});
+    cacherChargement();
+    alert("📢 Message publié. Tous les utilisateurs vérifiés le verront à leur prochaine connexion.");
+  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
+};
+
+window.effacerAnnonce = async function(){
+  montrerChargement();
+  try{
+    await setDoc(doc(db,"annonces","general"),{texte:"", date:serverTimestamp()});
+    document.getElementById('texteAnnonce').value = "";
+    cacherChargement();
+    alert("🗑️ Message général effacé.");
+  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
+};
+
+window.envoyerMessagePerso = async function(uid, nom){
+  let texte = prompt("✉️ Message pour " + nom + " uniquement :");
+  if(!texte || texte.trim().length<2) return;
+  montrerChargement();
+  try{
+    await addDoc(collection(db,"messages"),{
+      uid:uid, nom:nom, texte:texte.trim(), date:serverTimestamp()
+    });
+    cacherChargement();
+    alert("✉️ Message envoyé à " + nom + ". Il le verra dans ses notifications.");
+  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
 };
 
 window.calculer = function(){
@@ -328,6 +425,7 @@ window.investir = async function(){
     });
     cacherChargement();
     alert("Investissement enregistré. L'administrateur va te contacter pour le paiement.");
+    location.reload();
   }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
 };
 
@@ -371,13 +469,54 @@ window.changerStatut = async function(uid, statut){
   }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
 };
 
+window.paiementRecu = async function(operationId){
+  if(!confirm("Confirmer que tu as bien reçu l'argent de cet investissement ?")) return;
+  montrerChargement();
+  try{
+    let opSnap = await getDoc(doc(db,"operations",operationId));
+    let op = opSnap.data();
+    if(op.statut === "paiement_recu") throw new Error("Déjà validé");
+    let userSnap = await getDoc(doc(db,"utilisateurs",op.uid));
+    let nouveauSolde = (userSnap.data().solde||0) + op.montant;
+    await updateDoc(doc(db,"operations",operationId),{statut:"paiement_recu", dateValidation:serverTimestamp()});
+    await updateDoc(doc(db,"utilisateurs",op.uid),{solde:nouveauSolde});
+    let taux = TAUX[op.typeInvestisseur] || 0;
+    let part = op.montant * taux / 100 / 2;
+    await addDoc(collection(db,"messages"),{
+      uid:op.uid, nom:op.nomInvestisseur,
+      texte:"✅ Ton paiement de " + op.montant.toLocaleString() + " CDF (" + op.typeInvestisseur + ") est bien reçu. À l'échéance de " + op.duree + " jours, tu recevras " + (op.montant+part).toLocaleString() + " CDF. Ton nouveau solde : " + nouveauSolde.toLocaleString() + " CDF.",
+      date:serverTimestamp()
+    });
+    cacherChargement();
+    alert("✅ Paiement validé, solde mis à jour et message envoyé à " + op.nomInvestisseur);
+    chargerAdmin();
+  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
+};
+
+window.envoyerRecuWhatsApp = function(tel, nom, categorie, montant, duree){
+  let numero = String(tel).replace(/[^0-9]/g,"");
+  let taux = TAUX[categorie] || 0;
+  let part = montant * taux / 100 / 2;
+  let texte = "🧾 *REÇU BINTU KaZi*\n"
+    + "Nom : " + nom + "\n"
+    + "Investissement : " + categorie + "\n"
+    + "Montant reçu : " + Number(montant).toLocaleString() + " CDF\n"
+    + "Durée : " + duree + " jours\n"
+    + "Ta part d'intérêt : " + part.toLocaleString() + " CDF\n"
+    + "Total à recevoir à l'échéance : " + (Number(montant)+part).toLocaleString() + " CDF\n"
+    + "Date : " + new Date().toLocaleDateString('fr-FR') + "\n"
+    + "Merci pour ta confiance. Ne partage jamais ton PIN.";
+  window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(texte), "_blank");
+};
+
 window.chargerAdmin = async function(){
   montrerChargement();
   try{
     let html = "<h3>👥 Utilisateurs</h3>";
     let utilisateurs = await getDocs(collection(db,"utilisateurs"));
     utilisateurs.forEach(d=>{ let x=d.data();
-      html += "<div class='alerte'><b>"+x.nom+"</b> - "+x.telephone+"<br>"+x.email+"<br>Statut : <b>"+x.statut+"</b> | Solde : "+(x.solde||0)+" CDF";
+      html += "<div class='alerte'><b>"+echapper(x.nom)+"</b> - "+echapper(x.telephone)+"<br>"+echapper(x.email)+"<br>Statut : <b>"+echapper(x.statut)+"</b> | Solde : "+(x.solde||0).toLocaleString()+" CDF";
+      html += "<button class='bleu' onclick=\"envoyerMessagePerso('"+d.id+"','"+echapper(x.nom).replace(/'/g,"")+"')\">✉️ Envoyer un message à cette personne</button>";
       if(x.statut !== "verifie" && x.statut !== "bloque"){
         html += "<button onclick=\"changerStatut('"+d.id+"','verifie')\">✅ Valider cet utilisateur</button>";
       }
@@ -395,12 +534,12 @@ window.chargerAdmin = async function(){
       let taux = TAUX[x.categorie] || 0;
       let interetTotal = x.montantDemande * taux / 100;
       let totalRembourser = x.montantDemande + interetTotal;
-      html += "<div class='alerte'><b>"+x.nom+"</b> - "+x.telephone+"<br>"
-        + x.province+", "+x.chefferie+", "+x.localite+"<br>"
-        + x.categorie+" : "+x.montantDemande.toLocaleString()+" CDF<br>"
+      html += "<div class='alerte'><b>"+echapper(x.nom)+"</b> - "+echapper(x.telephone)+"<br>"
+        + echapper(x.province)+", "+echapper(x.chefferie)+", "+echapper(x.localite)+"<br>"
+        + echapper(x.categorie)+" : "+x.montantDemande.toLocaleString()+" CDF<br>"
         + "Intérêt ("+taux+"%) : "+interetTotal.toLocaleString()+" CDF<br>"
         + "💵 <b>Total à rembourser par le demandeur : "+totalRembourser.toLocaleString()+" CDF</b><br>"
-        + "Statut : "+x.statut+" | Pièces vérifiées : "+x.piecesVerifiees+"</div>";
+        + "Statut : "+echapper(x.statut)+" | Pièces vérifiées : "+x.piecesVerifiees+"</div>";
     });
 
     html += "<h3>💰 Opérations des investisseurs</h3>";
@@ -411,13 +550,18 @@ window.chargerAdmin = async function(){
       let partInvestisseur = interetTotal / 2;
       let partEntreprise = interetTotal / 2;
       let totalRembourser = x.montant + interetTotal;
-      html += "<div class='succes'><b>"+x.nomInvestisseur+"</b> - "+x.telephoneInvestisseur+"<br>"
-        + x.typeInvestisseur+" : "+x.montant.toLocaleString()+" CDF / "+x.duree+" jours<br>"
+      html += "<div class='succes'><b>"+echapper(x.nomInvestisseur)+"</b> - "+echapper(x.telephoneInvestisseur)+"<br>"
+        + echapper(x.typeInvestisseur)+" : "+x.montant.toLocaleString()+" CDF / "+x.duree+" jours<br>"
         + "Intérêt total ("+taux+"%) : "+interetTotal.toLocaleString()+" CDF<br>"
         + "👤 Part investisseur (50%) : "+partInvestisseur.toLocaleString()+" CDF<br>"
         + "🏢 Part entreprise PDG (50%) : "+partEntreprise.toLocaleString()+" CDF<br>"
         + "💵 <b>Total à rembourser par le demandeur : "+totalRembourser.toLocaleString()+" CDF</b><br>"
-        + "Statut : "+x.statut+"</div>";
+        + "Statut : <b>"+echapper(x.statut)+"</b>";
+      if(x.statut !== "paiement_recu"){
+        html += "<button onclick=\"paiementRecu('"+d.id+"')\">💵 Paiement reçu - Valider</button>";
+      }
+      html += "<button class='orange' onclick=\"envoyerRecuWhatsApp('"+echapper(x.telephoneInvestisseur)+"','"+echapper(x.nomInvestisseur).replace(/'/g,"")+"','"+echapper(x.typeInvestisseur)+"',"+x.montant+","+x.duree+")\">🧾 Envoyer le reçu sur WhatsApp</button>";
+      html += "</div>";
     });
 
     document.getElementById('listeAdmin').innerHTML = html;
