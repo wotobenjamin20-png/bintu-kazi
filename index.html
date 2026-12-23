@@ -308,7 +308,7 @@ window.addEventListener('load',function(){
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",
@@ -639,6 +639,19 @@ window.changerStatut = async function(uid, statut){
   }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
 };
 
+window.supprimerUtilisateur = async function(uid, nom, telephone){
+  if(!confirm("🗑️ Supprimer définitivement l'utilisateur " + nom + " ?")) return;
+  if(!confirm("⚠️ Dernière confirmation : cette action est irréversible. Continuer ?")) return;
+  montrerChargement();
+  try{
+    await deleteDoc(doc(db,"utilisateurs",uid));
+    if(telephone) await deleteDoc(doc(db,"annuaire",telephone));
+    cacherChargement();
+    alert("🗑️ Utilisateur " + nom + " supprimé.");
+    chargerAdmin();
+  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
+};
+
 window.chargerAdmin = async function(){
   montrerChargement();
   try{
@@ -655,6 +668,7 @@ window.chargerAdmin = async function(){
         html += "<button class='rouge' onclick=\"changerStatut('"+d.id+"','bloque')\">🚫 Bloquer cet utilisateur</button>";
       }
       html += "<button class='bleu' onclick=\"envoyerMessagePerso('"+d.id+"','"+echapper(x.nom).replace(/'/g,"")+"')\">✉️ Message personnel</button>";
+      html += "<button class='rouge' onclick=\"supprimerUtilisateur('"+d.id+"','"+echapper(x.nom).replace(/'/g,"")+"','"+echapper(x.telephone).replace(/'/g,"")+"')\">🗑️ Supprimer cet utilisateur</button>";
       html += "</div>";
     });
 
