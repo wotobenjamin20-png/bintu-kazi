@@ -88,7 +88,8 @@ input[type=checkbox]{width:auto}
 <input id="montantInvesti" type="number" placeholder="Montant à investir (CDF)" oninput="calculer()">
 <div class="resultat">
 <p>Tu investis : <b id="afficheMontant">0 CDF</b></p>
-<p>Bénéfice prévu : <b id="afficheBenefice">0 CDF</b></p>
+<p>Ta part d'intérêt (50%) : <b id="afficheBenefice">0 CDF</b></p>
+<p>Part entreprise (50%) : <b id="afficheEntreprise">0 CDF</b></p>
 <p>Tu recevras à l'échéance : <b id="afficheTotal">0 CDF</b></p>
 <p>Date d'échéance : <b id="afficheDate">-</b></p>
 </div>
@@ -152,6 +153,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const EMAIL_ADMIN = "wotobenjamin20@gmail.com";
 const NUMERO_ADMIN = "243987594935";
+const TAUX = {"Commerce rapide":30,"Alimentation":15,"Artisans":10,"Agriculture":20};
 let profil = null;
 
 function montrerChargement(){ document.getElementById('chargement').style.display='flex'; }
@@ -238,11 +240,14 @@ window.ouvrirNotifications = function(){
 window.calculer = function(){
   let [taux,jours] = document.getElementById('categorie').value.split('|').map(Number);
   let montant = Number(document.getElementById('montantInvesti').value)||0;
-  let benefice = montant*taux/100;
+  let interetTotal = montant*taux/100;
+  let partInvestisseur = interetTotal/2;
+  let partEntreprise = interetTotal/2;
   let date = new Date(); date.setDate(date.getDate()+jours);
   document.getElementById('afficheMontant').textContent = montant.toLocaleString()+" CDF";
-  document.getElementById('afficheBenefice').textContent = benefice.toLocaleString()+" CDF ("+taux+"%)";
-  document.getElementById('afficheTotal').textContent = (montant+benefice).toLocaleString()+" CDF";
+  document.getElementById('afficheBenefice').textContent = partInvestisseur.toLocaleString()+" CDF (ta part 50%)";
+  document.getElementById('afficheEntreprise').textContent = partEntreprise.toLocaleString()+" CDF (part BINTU KaZi 50%)";
+  document.getElementById('afficheTotal').textContent = (montant+partInvestisseur).toLocaleString()+" CDF";
   document.getElementById('afficheDate').textContent = date.toLocaleDateString('fr-FR');
 };
 
@@ -325,16 +330,38 @@ window.chargerAdmin = async function(){
       }
       html += "</div>";
     });
-    html += "<h3>📝 Demandes</h3>";
+
+    html += "<h3>📝 Demandes de financement</h3>";
     let demandes = await getDocs(collection(db,"demandes"));
     demandes.forEach(d=>{ let x=d.data();
-      html += "<div class='alerte'><b>"+x.nom+"</b> - "+x.telephone+"<br>"+x.province+", "+x.chefferie+", "+x.localite+"<br>"+x.categorie+" : "+x.montantDemande+" CDF<br>Statut : "+x.statut+" | Pièces vérifiées : "+x.piecesVerifiees+"</div>";
+      let taux = TAUX[x.categorie] || 0;
+      let interetTotal = x.montantDemande * taux / 100;
+      let totalRembourser = x.montantDemande + interetTotal;
+      html += "<div class='alerte'><b>"+x.nom+"</b> - "+x.telephone+"<br>"
+        + x.province+", "+x.chefferie+", "+x.localite+"<br>"
+        + x.categorie+" : "+x.montantDemande.toLocaleString()+" CDF<br>"
+        + "Intérêt ("+taux+"%) : "+interetTotal.toLocaleString()+" CDF<br>"
+        + "💵 <b>Total à rembourser par le demandeur : "+totalRembourser.toLocaleString()+" CDF</b><br>"
+        + "Statut : "+x.statut+" | Pièces vérifiées : "+x.piecesVerifiees+"</div>";
     });
-    html += "<h3>💰 Opérations</h3>";
+
+    html += "<h3>💰 Opérations des investisseurs</h3>";
     let operations = await getDocs(collection(db,"operations"));
     operations.forEach(d=>{ let x=d.data();
-      html += "<div class='succes'><b>"+x.nomInvestisseur+"</b> - "+x.telephoneInvestisseur+"<br>"+x.typeInvestisseur+" : "+x.montant+" CDF / "+x.duree+" jours<br>Statut : "+x.statut+"</div>";
+      let taux = TAUX[x.typeInvestisseur] || 0;
+      let interetTotal = x.montant * taux / 100;
+      let partInvestisseur = interetTotal / 2;
+      let partEntreprise = interetTotal / 2;
+      let totalRembourser = x.montant + interetTotal;
+      html += "<div class='succes'><b>"+x.nomInvestisseur+"</b> - "+x.telephoneInvestisseur+"<br>"
+        + x.typeInvestisseur+" : "+x.montant.toLocaleString()+" CDF / "+x.duree+" jours<br>"
+        + "Intérêt total ("+taux+"%) : "+interetTotal.toLocaleString()+" CDF<br>"
+        + "👤 Part investisseur (50%) : "+partInvestisseur.toLocaleString()+" CDF<br>"
+        + "🏢 Part entreprise PDG (50%) : "+partEntreprise.toLocaleString()+" CDF<br>"
+        + "💵 <b>Total à rembourser par le demandeur : "+totalRembourser.toLocaleString()+" CDF</b><br>"
+        + "Statut : "+x.statut+"</div>";
     });
+
     document.getElementById('listeAdmin').innerHTML = html;
     cacherChargement();
   }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
