@@ -17,6 +17,7 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-r
 .alerte{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px;margin:10px 0}
 .succes{background:#e8f5e9;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:10px 0}
 .danger{background:#ffebee;border-left:5px solid #c62828;padding:12px;border-radius:10px;margin:10px 0}
+.resultat{background:#e8f5e9;border-radius:14px;padding:16px;margin:14px 0}
 .ticker{background:#c62828;color:white;padding:10px;border-radius:10px;overflow:hidden;white-space:nowrap;font-weight:bold;margin-bottom:12px}
 .ticker span{display:inline-block;animation:defile 15s linear infinite}
 @keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
@@ -69,11 +70,43 @@ td,th{border:1px solid #ccc;padding:7px;text-align:left}
 <details><summary id="tAppel">🤝 Appel aux investisseurs</summary>
 <p>Visitez, posez vos questions, vérifiez, commencez petit. Investir comporte toujours un risque, aucun gain n'est garanti.</p></details>
 <div class="alerte" id="tSecurite"><b>⚠️ Sécurité :</b> Ne partage jamais ton PIN, même avec un agent.</div>
+<button onclick="afficher('pageEpargne','Épargne')">💰 Épargne Ouverte / Fermée - Calcul automatique</button>
 <button class="bleu" id="tBtnVisite" onclick="allerVisite()">👀 Menu Visite - Demander un code</button>
 <button id="tBtnInscrire" onclick="aller(2)">🆕 Je suis nouveau - M'inscrire</button>
 <button class="orange" id="tBtnConnexion" onclick="afficher('pageConnexion','Utilisateur existant')">👤 J'ai déjà un compte - Me connecter</button>
 <button class="rouge" onclick="afficher('pageSecurite','Sécurité')">🛡️ Sécurité - Reconnaître les arnaques</button>
 <button class="noir" id="tBtnAdmin" onclick="afficher('pageAdminLogin','Espace administrateur')">👑 Espace Administrateur</button>
+</div>
+
+<div class="card" id="pageEpargne">
+<h2>💰 Les 2 types d'épargne</h2>
+<p>🟢 <b>Épargne Ouverte :</b> retrait flexible. Partage de l'intérêt : <b>50% investisseur / 50% société</b>.</p>
+<p>🔒 <b>Épargne Fermée :</b> argent bloqué, retrait <b>après 1 année</b>. Taux plus élevé. Partage de l'intérêt : <b>55% investisseur / 45% société</b>.</p>
+<label><b>Type d'épargne</b></label>
+<select id="typeEpargne" onchange="calculerEpargne()">
+<option value="ouverte">🟢 Épargne Ouverte - retrait flexible - 50% / 50%</option>
+<option value="fermee">🔒 Épargne Fermée - retrait après 1 an - 55% / 45%</option>
+</select>
+<label><b>Activité financée</b></label>
+<select id="categorieEpargne" onchange="calculerEpargne()">
+<option value="30">Commerce rapide - intérêt total 30%</option>
+<option value="15">Alimentation - intérêt total 15%</option>
+<option value="10">Artisans - intérêt total 10%</option>
+<option value="20">Agriculture - intérêt total 20%</option>
+</select>
+<label><b>Montant à épargner (CDF)</b></label>
+<input id="montantEpargne" type="number" placeholder="Ex : 100000" oninput="calculerEpargne()">
+<div class="resultat">
+<p>Type choisi : <b id="afficheType">🟢 Épargne Ouverte</b></p>
+<p>Tu déposes : <b id="afficheDepot">0 CDF</b></p>
+<p>Intérêt total : <b id="afficheInteret">0 CDF</b></p>
+<p>👤 Ta part investisseur : <b id="affichePartInvestisseur">0 CDF</b></p>
+<p>🏢 Part société BINTU KaZi : <b id="affichePartSociete">0 CDF</b></p>
+<p>💵 Tu recevras : <b id="afficheTotalEpargne">0 CDF</b></p>
+<p>📅 Retrait : <b id="afficheRetrait">Flexible</b></p>
+</div>
+<div class="alerte">⚠️ Calcul à titre d'exemple. Investir comporte un risque, aucun gain n'est garanti. Pour l'Épargne Fermée, le retrait se fait après 1 année, à la date d'échéance.</div>
+<button class="gris" onclick="aller(1)">⬅ Retour à l'accueil</button>
 </div>
 
 <div class="card" id="pageSecurite">
@@ -99,8 +132,10 @@ td,th{border:1px solid #ccc;padding:7px;text-align:left}
 
 <div class="card" id="pageAdminLogin">
 <h2>👑 Administrateur</h2>
-<input id="pinAdmin" type="password" inputmode="numeric" placeholder="Code administrateur" maxlength="6">
+<input id="emailAdmin" type="email" placeholder="Email administrateur">
+<input id="mdpAdmin" type="password" placeholder="Mot de passe">
 <button class="noir" onclick="connecterAdmin()">Entrer</button>
+<button class="gris" onclick="mdpAdminOublie()">🔑 Mot de passe oublié ?</button>
 <button class="gris tRetour" onclick="aller(1)">⬅ Retour à l'accueil</button>
 </div>
 
@@ -115,7 +150,7 @@ td,th{border:1px solid #ccc;padding:7px;text-align:left}
 <tr><td>Exemple</td><td>RDC</td><td>099***4567</td><td>10.000 CDF</td><td>En attente</td></tr>
 </table>
 <button class="bleu" onclick="window.print()">🖨️ Rapport PDF</button>
-<button class="rouge" onclick="location.reload()">Se déconnecter</button>
+<button class="rouge" onclick="deconnecterAdmin()">Se déconnecter</button>
 </div>
 
 <div class="card" id="pageVisite">
@@ -200,7 +235,7 @@ td,th{border:1px solid #ccc;padding:7px;text-align:left}
 
 <script>
 let essais=0,solde=0,monPin="",photoData="";
-let codeVisiteTest="202612",codeAdminTest="2026";
+let codeVisiteTest="202612";
 const traductions={
 fr:{slogan:"Nos valeurs, notre force. Confiance, Travail, Transparence.",bienvenue:"👋 Bienvenue chez BINTU KaZi",intro:"BINTU KaZi signifie le travail du peuple. Ses fonctionnalités sont nationales, pour toutes les provinces de la RDC, et internationales, pour les Congolais de la diaspora. Dès 10.000 CDF, ton épargne peut financer de vrais commerçants.",mission:"🎯 Notre mission",besoins:"📋 Notre état des besoins",difficultes:"⚠️ Nos difficultés",appel:"🤝 Appel aux investisseurs",securite:"⚠️ Sécurité : Ne partage jamais ton PIN, même avec un agent.",visite:"👀 Menu Visite - Demander un code",inscrire:"🆕 Je suis nouveau - M'inscrire",connexion:"👤 J'ai déjà un compte - Me connecter",admin:"👑 Espace Administrateur",retour:"⬅ Retour à l'accueil",photo:"📸 Ta photo (obligatoire)",creer:"Créer mon compte",deposer:"Déposer",retirer:"Retirer"},
 en:{slogan:"Our values, our strength. Trust, Work, Transparency.",bienvenue:"👋 Welcome to BINTU KaZi",intro:"BINTU KaZi means the work of the people. Its features are national, for all provinces of the DRC, and international, for Congolese in the diaspora. From 10,000 CDF, your savings can fund real traders.",mission:"🎯 Our mission",besoins:"📋 Our needs",difficultes:"⚠️ Our difficulties",appel:"🤝 Call to investors",securite:"⚠️ Security: Never share your PIN, even with an agent.",visite:"👀 Visit Menu - Request a code",inscrire:"🆕 I am new - Register",connexion:"👤 I already have an account - Log in",admin:"👑 Administrator Area",retour:"⬅ Back to home",photo:"📸 Your photo (required)",creer:"Create my account",deposer:"Deposit",retirer:"Withdraw"},
@@ -230,7 +265,33 @@ function changerLangue(){
  document.querySelectorAll('.tRetour').forEach(b=>b.innerText=t.retour);
  localStorage.setItem('langueBintu',l);
 }
-window.onload=function(){let l=localStorage.getItem('langueBintu');if(l){document.getElementById('langue').value=l;changerLangue();}};
+window.onload=function(){let l=localStorage.getItem('langueBintu');if(l){document.getElementById('langue').value=l;changerLangue();} calculerEpargne();};
+function calculerEpargne(){
+ let type=document.getElementById('typeEpargne').value;
+ let taux=Number(document.getElementById('categorieEpargne').value);
+ let montant=Number(document.getElementById('montantEpargne').value)||0;
+ let interet=montant*taux/100;
+ let partInvestisseur,partSociete,retrait,nomType;
+ if(type=="fermee"){
+   partInvestisseur=interet*55/100;
+   partSociete=interet*45/100;
+   nomType="🔒 Épargne Fermée - 55% / 45%";
+   let date=new Date();date.setFullYear(date.getFullYear()+1);
+   retrait="Après 1 an, le "+date.toLocaleDateString('fr-FR');
+ }else{
+   partInvestisseur=interet*50/100;
+   partSociete=interet*50/100;
+   nomType="🟢 Épargne Ouverte - 50% / 50%";
+   retrait="Flexible";
+ }
+ document.getElementById('afficheType').innerText=nomType;
+ document.getElementById('afficheDepot').innerText=montant.toLocaleString()+" CDF";
+ document.getElementById('afficheInteret').innerText=interet.toLocaleString()+" CDF ("+taux+"%)";
+ document.getElementById('affichePartInvestisseur').innerText=partInvestisseur.toLocaleString()+" CDF";
+ document.getElementById('affichePartSociete').innerText=partSociete.toLocaleString()+" CDF";
+ document.getElementById('afficheTotalEpargne').innerText=(montant+partInvestisseur).toLocaleString()+" CDF";
+ document.getElementById('afficheRetrait').innerText=retrait;
+}
 function cacherTout(){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'))}
 function afficher(id,titre){cacherTout();document.getElementById(id).classList.add('active');document.getElementById('etapeTexte').innerText=titre;window.scrollTo(0,0)}
 function aller(n){afficher('page'+n,n==1?"Accueil":"Étape "+n+" sur 7")}
@@ -241,10 +302,6 @@ function connecter(){
  if(tel.length<9||pin.length<4){alert("⚠️ Numéro / PIN");return;}
  monPin=pin;document.getElementById('nomUser').innerText="Utilisateur";document.getElementById('paysUser').innerText="-";
  document.getElementById('telMasque').innerText=tel.substring(0,4)+"***"+tel.substring(tel.length-4);aller(7);
-}
-function connecterAdmin(){
- if(document.getElementById('pinAdmin').value!==codeAdminTest){alert("🔴 Code incorrect");return;}
- afficher('pageAdmin',"Administrateur");
 }
 function genererCodeVisite(){
  let code=Math.floor(100000+Math.random()*900000);
@@ -285,6 +342,52 @@ function actionSecu(type){
  if(type=="Dépôt"&&m>=10000){solde+=m;document.getElementById('solde').innerText=solde.toLocaleString();}
  alert(type+" : "+m+" CDF");
 }
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",
+  authDomain: "bintu-kazi-eb19e.firebaseapp.com",
+  projectId: "bintu-kazi-eb19e",
+  storageBucket: "bintu-kazi-eb19e.firebasestorage.app",
+  messagingSenderId: "1046998295688",
+  appId: "1:1046998295688:web:61dc1fbd1ae57cc8cdeb3d",
+  measurementId: "G-984X2R0PTR"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const EMAIL_ADMIN = "wotobenjamin20@gmail.com";
+
+window.connecterAdmin = async function(){
+  try{
+    await signInWithEmailAndPassword(auth,
+      document.getElementById('emailAdmin').value.trim(),
+      document.getElementById('mdpAdmin').value);
+  }catch(e){ alert("🔴 Email ou mot de passe incorrect"); }
+};
+
+window.mdpAdminOublie = async function(){
+  let email = document.getElementById('emailAdmin').value.trim();
+  if(!email.includes('@')){ alert("Écris d'abord ton email administrateur"); return; }
+  try{
+    await sendPasswordResetEmail(auth, email);
+    alert("📧 Lien envoyé à " + email + ". Ouvre ta boîte email pour changer ton mot de passe.");
+  }catch(e){ alert("🔴 Erreur : " + e.message); }
+};
+
+window.deconnecterAdmin = async function(){
+  await signOut(auth);
+  location.reload();
+};
+
+onAuthStateChanged(auth, function(user){
+  if(user && user.email === EMAIL_ADMIN){
+    afficher('pageAdmin','Administrateur');
+  }
+});
 </script>
 </body>
 </html>
