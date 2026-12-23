@@ -19,9 +19,17 @@ input[type=checkbox]{width:auto}
 .succes{background:#e8f5e9;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:10px 0}
 .resultat{background:#e8f5e9;border-radius:14px;padding:16px;margin:14px 0}
 .whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:99}
+#chargement{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;flex-direction:column;color:white;font-weight:bold;font-size:18px}
+.roue{width:55px;height:55px;border:6px solid #ffffff55;border-top:6px solid #25D366;border-radius:50%;animation:tourne 0.8s linear infinite;margin-bottom:15px}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.badge{background:#c62828;color:white;border-radius:50%;padding:2px 8px;font-size:13px}
+#menuNotifications{display:none}
+.notif{background:#eef2f0;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:8px 0}
 </style>
 </head>
 <body>
+<div id="chargement"><div class="roue"></div><div>⏳ Veuillez patienter...</div></div>
+
 <div class="header">
 <img src="IMG-20261220-WA8349.jpg" alt="BINTU KaZi">
 <h1>BINTU KaZi</h1>
@@ -64,8 +72,11 @@ input[type=checkbox]{width:auto}
 </div>
 
 <div class="card" id="pageUser">
+<div class="succes" id="messageBienvenue"></div>
 <h2>Bonjour <span id="nomUser"></span> ✅</h2>
 <h3>Solde : <span id="solde">0</span> CDF</h3>
+<button class="orange" onclick="ouvrirNotifications()">🔔 Notifications <span class="badge" id="badgeNotif">3</span></button>
+<div id="menuNotifications"></div>
 
 <h2>💰 Calcule ton investissement</h2>
 <select id="categorie" onchange="calculer()">
@@ -115,7 +126,7 @@ input[type=checkbox]{width:auto}
 
 <div class="card" id="pageAdmin">
 <h2>👑 Menu Administrateur</h2>
-<button onclick="chargerAdmin()">🔄 Charger les demandes et opérations</button>
+<button onclick="chargerAdmin()">🔄 Charger les utilisateurs, demandes et opérations</button>
 <div id="listeAdmin"></div>
 <button class="rouge" onclick="deconnecter()">Se déconnecter</button>
 </div>
@@ -125,7 +136,7 @@ input[type=checkbox]{width:auto}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",
@@ -143,6 +154,9 @@ const EMAIL_ADMIN = "wotobenjamin20@gmail.com";
 const NUMERO_ADMIN = "243987594935";
 let profil = null;
 
+function montrerChargement(){ document.getElementById('chargement').style.display='flex'; }
+function cacherChargement(){ document.getElementById('chargement').style.display='none'; }
+
 window.afficher = function(id){
   document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -158,6 +172,7 @@ window.inscrire = async function(){
     document.getElementById('erreurInscription').innerText = "⚠️ Vérifie le nom, le numéro, l'email et le PIN de 6 chiffres.";
     return;
   }
+  montrerChargement();
   try{
     let cred = await createUserWithEmailAndPassword(auth, email, pin);
     await setDoc(doc(db,"utilisateurs",cred.user.uid),{
@@ -167,41 +182,58 @@ window.inscrire = async function(){
       dateInscription:serverTimestamp()
     });
     await setDoc(doc(db,"annuaire",tel),{email:email});
+    cacherChargement();
     alert("Compte créé. En attente de vérification.");
-  }catch(e){ document.getElementById('erreurInscription').innerText = "⚠️ " + e.message; }
+  }catch(e){ cacherChargement(); document.getElementById('erreurInscription').innerText = "⚠️ " + e.message; }
 };
 
 window.connecter = async function(){
   let tel = document.getElementById('telConnexion').value.trim();
   let pin = document.getElementById('pinConnexion').value.trim();
+  montrerChargement();
   try{
     let annuaire = await getDoc(doc(db,"annuaire",tel));
     if(!annuaire.exists()) throw new Error("Numéro inconnu");
     await signInWithEmailAndPassword(auth, annuaire.data().email, pin);
-  }catch(e){ document.getElementById('erreurConnexion').innerText = "⚠️ Numéro ou PIN incorrect."; }
+  }catch(e){ cacherChargement(); document.getElementById('erreurConnexion').innerText = "⚠️ Numéro ou PIN incorrect."; }
 };
 
 window.connecterAdmin = async function(){
+  montrerChargement();
   try{
     await signInWithEmailAndPassword(auth,
       document.getElementById('emailAdmin').value.trim(),
       document.getElementById('mdpAdmin').value);
-  }catch(e){ alert("🔴 Email ou mot de passe incorrect"); }
+  }catch(e){ cacherChargement(); alert("🔴 Email ou mot de passe incorrect"); }
 };
 
-window.deconnecter = async function(){ await signOut(auth); location.reload(); };
+window.deconnecter = async function(){ montrerChargement(); await signOut(auth); location.reload(); };
 
 onAuthStateChanged(auth, async function(user){
-  if(!user) return;
-  if(user.email === EMAIL_ADMIN){ afficher('pageAdmin'); return; }
+  if(!user){ cacherChargement(); return; }
+  if(user.email === EMAIL_ADMIN){ cacherChargement(); afficher('pageAdmin'); return; }
   let snap = await getDoc(doc(db,"utilisateurs",user.uid));
+  cacherChargement();
   if(!snap.exists()){ afficher('pageAttente'); return; }
   profil = snap.data();
   if(profil.statut !== "verifie"){ afficher('pageAttente'); return; }
   document.getElementById('nomUser').innerText = profil.nom;
   document.getElementById('solde').innerText = (profil.solde||0).toLocaleString();
+  document.getElementById('messageBienvenue').innerHTML =
+    "🎉 <b>Bienvenue " + profil.nom + " !</b><br>Ton compte BINTU KaZi est vérifié et actif. Bonne journée !";
   afficher('pageUser');
 });
+
+window.ouvrirNotifications = function(){
+  let menu = document.getElementById('menuNotifications');
+  if(menu.style.display === 'block'){ menu.style.display='none'; return; }
+  menu.innerHTML =
+    "<div class='notif'>🎉 <b>Bienvenue chez BINTU KaZi</b><br>Ton compte est vérifié et actif.</div>" +
+    "<div class='notif'>💰 <b>Ton solde actuel</b><br>" + (profil.solde||0).toLocaleString() + " CDF</div>" +
+    "<div class='notif'>🔐 <b>Sécurité</b><br>Ne partage jamais ton PIN, même avec un agent.</div>";
+  menu.style.display = 'block';
+  document.getElementById('badgeNotif').style.display = 'none';
+};
 
 window.calculer = function(){
   let [taux,jours] = document.getElementById('categorie').value.split('|').map(Number);
@@ -223,37 +255,45 @@ window.investir = async function(){
   let [taux,jours,nomCategorie] = document.getElementById('categorie').value.split('|');
   let montant = Number(document.getElementById('montantInvesti').value)||0;
   if(montant<10000){ alert("Minimum 10.000 CDF"); return; }
-  await addDoc(collection(db,"operations"),{
-    uid:auth.currentUser.uid,
-    nomInvestisseur:profil.nom,
-    telephoneInvestisseur:profil.telephone,
-    typeOperation:"investissement",
-    typeInvestisseur:nomCategorie,
-    moyenPaiement:"a_definir",
-    montant:montant, devise:"CDF", duree:Number(jours),
-    statut:"en_attente_validation",
-    dateOperation:serverTimestamp()
-  });
-  alert("Investissement enregistré. L'administrateur va te contacter pour le paiement.");
+  montrerChargement();
+  try{
+    await addDoc(collection(db,"operations"),{
+      uid:auth.currentUser.uid,
+      nomInvestisseur:profil.nom,
+      telephoneInvestisseur:profil.telephone,
+      typeOperation:"investissement",
+      typeInvestisseur:nomCategorie,
+      moyenPaiement:"a_definir",
+      montant:montant, devise:"CDF", duree:Number(jours),
+      statut:"en_attente_validation",
+      dateOperation:serverTimestamp()
+    });
+    cacherChargement();
+    alert("Investissement enregistré. L'administrateur va te contacter pour le paiement.");
+  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
 };
 
 window.envoyerDemande = async function(){
   if(!document.getElementById('empreinte').checked){ alert("Coche l'empreinte digitale"); return; }
-  await addDoc(collection(db,"demandes"),{
-    uid:auth.currentUser.uid,
-    nom:document.getElementById('nomDemandeur').value,
-    pays:document.getElementById('paysDemandeur').value,
-    province:document.getElementById('provinceDemandeur').value,
-    chefferie:document.getElementById('chefferieDemandeur').value,
-    localite:document.getElementById('localiteDemandeur').value,
-    telephone:document.getElementById('telDemandeur').value,
-    adressePro:document.getElementById('adressePro').value,
-    categorie:document.getElementById('categorieDemande').value,
-    montantDemande:Number(document.getElementById('montantDemande').value)||0,
-    statut:"en_attente", piecesVerifiees:false,
-    dateDemande:serverTimestamp()
-  });
-  alert("Demande envoyée. Envoie maintenant tes pièces sur WhatsApp.");
+  montrerChargement();
+  try{
+    await addDoc(collection(db,"demandes"),{
+      uid:auth.currentUser.uid,
+      nom:document.getElementById('nomDemandeur').value,
+      pays:document.getElementById('paysDemandeur').value,
+      province:document.getElementById('provinceDemandeur').value,
+      chefferie:document.getElementById('chefferieDemandeur').value,
+      localite:document.getElementById('localiteDemandeur').value,
+      telephone:document.getElementById('telDemandeur').value,
+      adressePro:document.getElementById('adressePro').value,
+      categorie:document.getElementById('categorieDemande').value,
+      montantDemande:Number(document.getElementById('montantDemande').value)||0,
+      statut:"en_attente", piecesVerifiees:false,
+      dateDemande:serverTimestamp()
+    });
+    cacherChargement();
+    alert("Demande envoyée. Envoie maintenant tes pièces sur WhatsApp.");
+  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
 };
 
 window.envoyerPieces = function(){
@@ -263,18 +303,41 @@ window.envoyerPieces = function(){
   window.open("https://wa.me/"+NUMERO_ADMIN+"?text="+texte,"_blank");
 };
 
+window.validerUtilisateur = async function(uid){
+  montrerChargement();
+  try{
+    await updateDoc(doc(db,"utilisateurs",uid),{statut:"verifie"});
+    cacherChargement();
+    alert("✅ Utilisateur validé : statut = verifie dans la base de données");
+    chargerAdmin();
+  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
+};
+
 window.chargerAdmin = async function(){
-  let html = "<h3>📝 Demandes</h3>";
-  let demandes = await getDocs(collection(db,"demandes"));
-  demandes.forEach(d=>{ let x=d.data();
-    html += "<div class='alerte'><b>"+x.nom+"</b> - "+x.telephone+"<br>"+x.province+", "+x.chefferie+", "+x.localite+"<br>"+x.categorie+" : "+x.montantDemande+" CDF<br>Statut : "+x.statut+" | Pièces vérifiées : "+x.piecesVerifiees+"</div>";
-  });
-  html += "<h3>💰 Opérations</h3>";
-  let operations = await getDocs(collection(db,"operations"));
-  operations.forEach(d=>{ let x=d.data();
-    html += "<div class='succes'><b>"+x.nomInvestisseur+"</b> - "+x.telephoneInvestisseur+"<br>"+x.typeInvestisseur+" : "+x.montant+" CDF / "+x.duree+" jours<br>Statut : "+x.statut+"</div>";
-  });
-  document.getElementById('listeAdmin').innerHTML = html;
+  montrerChargement();
+  try{
+    let html = "<h3>👥 Utilisateurs</h3>";
+    let utilisateurs = await getDocs(collection(db,"utilisateurs"));
+    utilisateurs.forEach(d=>{ let x=d.data();
+      html += "<div class='alerte'><b>"+x.nom+"</b> - "+x.telephone+"<br>"+x.email+"<br>Statut : <b>"+x.statut+"</b> | Solde : "+(x.solde||0)+" CDF";
+      if(x.statut !== "verifie"){
+        html += "<button onclick=\"validerUtilisateur('"+d.id+"')\">✅ Valider cet utilisateur</button>";
+      }
+      html += "</div>";
+    });
+    html += "<h3>📝 Demandes</h3>";
+    let demandes = await getDocs(collection(db,"demandes"));
+    demandes.forEach(d=>{ let x=d.data();
+      html += "<div class='alerte'><b>"+x.nom+"</b> - "+x.telephone+"<br>"+x.province+", "+x.chefferie+", "+x.localite+"<br>"+x.categorie+" : "+x.montantDemande+" CDF<br>Statut : "+x.statut+" | Pièces vérifiées : "+x.piecesVerifiees+"</div>";
+    });
+    html += "<h3>💰 Opérations</h3>";
+    let operations = await getDocs(collection(db,"operations"));
+    operations.forEach(d=>{ let x=d.data();
+      html += "<div class='succes'><b>"+x.nomInvestisseur+"</b> - "+x.telephoneInvestisseur+"<br>"+x.typeInvestisseur+" : "+x.montant+" CDF / "+x.duree+" jours<br>Statut : "+x.statut+"</div>";
+    });
+    document.getElementById('listeAdmin').innerHTML = html;
+    cacherChargement();
+  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
 };
 </script>
 </body>
