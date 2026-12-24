@@ -3,180 +3,340 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BINTU KaZi</title>
+<title>BINTU KaZi — Confiance, Travail, Transparence</title>
 <style>
-body{font-family:'Segoe UI',Arial;background:#eef2f0;margin:0;padding:0 0 90px 0}
-.header{background:linear-gradient(135deg,#0a7a42,#063d22);color:white;padding:35px 20px;text-align:center;width:100%;box-sizing:border-box;border-radius:0 0 25px 25px}
-.header img{width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid white}
-.card{background:white;padding:18px;border-radius:18px;margin:20px auto;box-shadow:0 4px 14px rgba(0,0,0,.08);line-height:1.6;display:none;max-width:700px;width:calc(100% - 30px);box-sizing:border-box}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;background:#f7f7f5;margin:0;padding:0 0 150px 0;color:#1a2332}
+.header{background:#0a1f3c;color:white;padding:46px 22px 64px;text-align:center}
+.header img{width:104px;height:104px;object-fit:cover;border-radius:50%;border:2px solid #c9a227}
+.header h1{font-size:40px;letter-spacing:4px;font-weight:normal;margin:16px 0 6px}
+.header h1 span{color:#c9a227}
+.header .ligne{width:70px;height:2px;background:#c9a227;margin:16px auto}
+.header p{font-family:Arial,sans-serif;font-size:14px;letter-spacing:2px;text-transform:uppercase;opacity:.9;margin:4px 0}
+.card{background:white;padding:30px 26px;border-radius:6px;margin:22px auto;box-shadow:0 2px 18px rgba(10,31,60,.08);line-height:1.75;display:none;max-width:780px;width:calc(100% - 28px);font-family:Arial,sans-serif}
 .card.active{display:block}
-button{background:#0a7a42;color:white;border:0;padding:15px;width:100%;border-radius:12px;margin:6px 0;font-weight:bold;cursor:pointer}
-button.orange{background:#ff7900}button.gris{background:#777}button.rouge{background:#c62828}button.noir{background:#222}button.bleu{background:#1565c0}
-button:disabled{background:#aaa}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-family:inherit}
+.card h2{font-family:Georgia,serif;font-weight:normal;color:#0a1f3c;font-size:27px;border-bottom:2px solid #c9a227;padding-bottom:10px;margin-top:0}
+.card h3{color:#0a1f3c}
+.hero{margin-top:-42px;position:relative;z-index:2}
+.surtitre{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#c9a227;font-weight:bold}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #e5e0d5;border-bottom:1px solid #e5e0d5;margin:24px 0}
+.stat{text-align:center;padding:20px 6px}
+.stat b{display:block;font-family:Georgia,serif;font-weight:normal;font-size:26px;color:#0a1f3c}
+.stat span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8a7a4a}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:#0a1f3c;color:white;text-align:left;padding:12px;font-weight:normal;letter-spacing:1px}
+td{padding:12px;border-bottom:1px solid #eee}
+.piliers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:20px 0}
+.pilier{border-top:3px solid #c9a227;padding-top:12px}
+.pilier h3{margin:0 0 6px;font-family:Georgia,serif;font-weight:normal}
+.pilier p{margin:0;font-size:14px;color:#4a5568}
+.reseaux{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.reseaux a{display:block;text-align:center;text-decoration:none;padding:15px 8px;border:1.5px solid #0a1f3c;color:#0a1f3c;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;letter-spacing:.5px;border-radius:4px;background:white}
+.reseaux a:active{background:#0a1f3c;color:white}
+.carte-secteur{border:1px solid #e3e6eb;border-top:3px solid #c9a227;padding:18px;margin:14px 0}
+.carte-secteur h3{margin:0 0 6px;font-family:Georgia,serif;font-weight:normal;font-size:21px}
+button{background:#0a1f3c;color:white;border:0;padding:16px;width:100%;border-radius:4px;margin:7px 0;font-weight:bold;letter-spacing:1px;font-size:14px;cursor:pointer;font-family:Arial,sans-serif}
+button.orange{background:#c9a227;color:#0a1f3c}
+button.gris{background:white;color:#0a1f3c;border:1.5px solid #0a1f3c}
+button.rouge{background:#8b1e1e}
+button.noir{background:#111}
+button.bleu{background:white;color:#0a1f3c;border:1.5px solid #c9a227}
+button:disabled{background:#bbb}
+input,select,textarea{width:100%;padding:14px;margin:6px 0;border:1px solid #d9d9d9;border-radius:4px;font-family:Arial,sans-serif;background:#fcfcfa}
+input:focus,select:focus,textarea:focus{outline:1.5px solid #c9a227}
 input[type=checkbox]{width:auto}
-.alerte{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px;margin:10px 0}
-.succes{background:#e8f5e9;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:10px 0}
-.danger{background:#ffebee;border-left:5px solid #c62828;padding:12px;border-radius:10px;margin:10px 0}
-.annonce{background:#fff8e1;border:2px solid #ff7900;padding:14px;border-radius:12px;margin:10px 0;display:none}
-.resultat{background:#e8f5e9;border-radius:14px;padding:16px;margin:14px 0}
-.whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:99}
-#chargement{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;flex-direction:column;color:white;font-weight:bold;font-size:18px}
-.roue{width:55px;height:55px;border:6px solid #ffffff55;border-top:6px solid #25D366;border-radius:50%;animation:tourne .8s linear infinite;margin-bottom:15px}
+.alerte{background:#fbf7ea;border-left:3px solid #c9a227;padding:14px;margin:12px 0;font-size:14px}
+.succes{background:#f2f7f3;border-left:3px solid #1e6b4a;padding:14px;margin:12px 0;font-size:14px}
+.danger{background:#fbf0f0;border-left:3px solid #8b1e1e;padding:14px;margin:12px 0}
+.annonce{background:#fbf7ea;border:1px solid #c9a227;padding:14px;margin:10px 0;display:none}
+.resultat{background:#f7f8fa;border:1px solid #e3e6eb;padding:18px;margin:14px 0}
+.resultat h2{border:0;font-size:32px;letter-spacing:2px}
+.footer-pro{text-align:center;color:#7a828e;font-size:12.5px;padding:16px 22px;line-height:1.9;font-family:Arial,sans-serif;letter-spacing:.5px}
+.whatsapp{position:fixed;bottom:92px;right:18px;background:#1e6b4a;color:white;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;text-decoration:none;z-index:99}
+.barre-bas{position:fixed;bottom:0;left:0;width:100%;background:white;border-top:1px solid #e3e6eb;display:grid;grid-template-columns:repeat(5,1fr);z-index:998;box-shadow:0 -3px 16px rgba(10,31,60,.10)}
+.barre-bas button{background:white;color:#8a919c;box-shadow:none;border:0;border-top:3px solid transparent;border-radius:0;margin:0;padding:9px 2px 11px;font-size:11px;letter-spacing:0;font-weight:bold}
+.barre-bas button span{display:block;font-size:21px;margin-bottom:3px}
+.barre-bas button.actif{color:#0a1f3c;border-top:3px solid #c9a227}
+#chargement{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,31,60,.85);z-index:999;align-items:center;justify-content:center;flex-direction:column;color:white;font-family:Arial,sans-serif;letter-spacing:1px}
+.roue{width:52px;height:52px;border:3px solid #ffffff33;border-top:3px solid #c9a227;border-radius:50%;animation:tourne .9s linear infinite;margin-bottom:16px}
 @keyframes tourne{to{transform:rotate(360deg)}}
-.badge{background:#c62828;color:white;border-radius:50%;padding:2px 8px;font-size:13px}
+.badge{background:#8b1e1e;color:white;border-radius:50%;padding:2px 8px;font-size:13px}
 #menuNotifications{display:none}
-.notif{background:#eef2f0;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:8px 0}
-.notif.perso{border-left:5px solid #1565c0;background:#e3f2fd}
+.notif{background:#f7f8fa;border-left:3px solid #0a1f3c;padding:12px;margin:8px 0}
+.notif.perso{border-left:3px solid #c9a227}
+@media(max-width:600px){.piliers{grid-template-columns:1fr}.header h1{font-size:31px}}
 </style>
 </head>
 <body>
-<div id="chargement"><div class="roue"></div><div>⏳ Veuillez patienter...</div></div>
+<div id="chargement"><div class="roue"></div><div>Veuillez patienter...</div></div>
+
 <div class="header">
 <img src="IMG-20261220-WA8349.jpg" alt="BINTU KaZi">
-<h1>BINTU KaZi</h1>
-<p>Nos valeurs, notre force : Confiance, Travail, Transparence.</p>
-<p>Le travail du peuple, par le peuple, pour le peuple.</p>
+<h1>BINTU <span>KaZi</span></h1>
+<div class="ligne"></div>
+<p>Confiance &nbsp;·&nbsp; Travail &nbsp;·&nbsp; Transparence</p>
+<p style="text-transform:none;letter-spacing:.5px;font-size:13px;opacity:.75">République Démocratique du Congo et Diaspora</p>
 </div>
 
-<div class="card active" id="pageAccueil">
-<h2>👋 Bienvenue chez BINTU KaZi</h2>
-<p>Dès 10.000 CDF, ton épargne peut financer de vrais commerçants en RDC et depuis la diaspora. Taux visés, non garantis. Investir comporte un risque.</p>
-<div class="alerte"><b>⚠️ Sécurité :</b> Ne partage jamais ton mot de passe, même avec un agent.</div>
-<button onclick="afficher('pageInscription')">🆕 Je suis nouveau - M'inscrire</button>
-<button class="orange" onclick="afficher('pageConnexion')">👤 J'ai déjà un compte - Me connecter</button>
-<button class="bleu" onclick="afficher('pageApropos')">ℹ️ À propos de BINTU KaZi</button>
-<button class="noir" onclick="afficher('pageAdminLogin')">👑 Espace Administrateur</button>
+<div class="card active hero" id="pageAccueil">
+<div class="surtitre">Plateforme d'investissement participatif</div>
+<h2>Financer le travail réel, en toute transparence</h2>
+<p>BINTU KaZi relie les épargnants, en République Démocratique du Congo et dans la diaspora, aux commerçants, artisans et agriculteurs porteurs d'activités économiques. Chaque investissement finance une activité identifiée, suit un cycle défini et fait l'objet d'une comptabilité vérifiable.</p>
+<div class="stats">
+<div class="stat"><b>10.000</b><span>CDF minimum</span></div>
+<div class="stat"><b>30 à 90</b><span>Jours par cycle</span></div>
+<div class="stat"><b>4</b><span>Secteurs financés</span></div>
+</div>
+<h3>Secteurs d'investissement</h3>
+<table>
+<tr><th>Secteur</th><th>Durée du cycle</th><th>Bénéfice brut visé</th></tr>
+<tr><td>Commerce rapide</td><td>30 jours</td><td>20 %</td></tr>
+<tr><td>Alimentation</td><td>30 jours</td><td>12 %</td></tr>
+<tr><td>Artisans</td><td>45 jours</td><td>10 %</td></tr>
+<tr><td>Agriculture</td><td>90 jours</td><td>18 %</td></tr>
+</table>
+<div class="piliers">
+<div class="pilier"><h3>Confiance</h3><p>Comptes vérifiés, dépôts confirmés uniquement après réception effective des fonds.</p></div>
+<div class="pilier"><h3>Travail</h3><p>Des activités économiques réelles, suivies sur le terrain, secteur par secteur.</p></div>
+<div class="pilier"><h3>Transparence</h3><p>Écritures comptables, résultats validés avant distribution, références de paiement conservées.</p></div>
+</div>
+<div class="alerte"><b>Notre engagement :</b> nous travaillons pour atteindre les taux visés et protéger le capital de nos investisseurs. Le résultat final dépend de l'activité réelle financée, il est vérifié en comptabilité et communiqué en toute transparence. BINTU KaZi est une société en cours de création.</div>
+<h3>Suivez BINTU KaZi officiel</h3>
+<p style="font-size:14px">Retrouvez nos actualités, nos activités financées et nos annonces officielles :</p>
+<div class="reseaux">
+<a href="#" onclick="alert('Page Facebook BINTU KaZi officiel : bientôt disponible');return false;">f&nbsp;&nbsp;Facebook</a>
+<a href="#" onclick="alert('Page TikTok BINTU KaZi officiel : bientôt disponible');return false;">♪&nbsp;&nbsp;TikTok</a>
+<a href="#" onclick="alert('Page Instagram BINTU KaZi officiel : bientôt disponible');return false;">◎&nbsp;&nbsp;Instagram</a>
+<a href="#" onclick="alert('Page X BINTU KaZi officiel : bientôt disponible');return false;">𝕏&nbsp;&nbsp;X</a>
+</div>
+<p style="font-size:13px;color:#666">Vérifiez toujours que vous êtes sur nos pages officielles avant tout paiement. BINTU KaZi ne demande jamais votre mot de passe sur les réseaux sociaux.</p>
+<button onclick="afficher('pageInscription')">Ouvrir un compte investisseur</button>
+<button class="orange" onclick="afficher('pageConnexion')">Accéder à mon espace</button>
+<button class="bleu" onclick="afficher('pageApropos')">À propos de nous</button>
+<button class="gris" onclick="afficher('pageAdminLogin')">Espace administration</button>
 </div>
 
 <div class="card" id="pageApropos">
-<h2>ℹ️ À propos de BINTU KaZi</h2>
-<p><b>Fondateur :</b> WOTO WOTO Benjamin</p>
-<p><b>Slogan :</b> Nos valeurs, notre force. Confiance, Travail, Transparence.</p>
-<p><b>Statut :</b> Société en cours de création.</p>
-<p><b>Vision :</b> Relier les épargnants aux commerçants et porteurs d'activités économiques en RDC et dans la diaspora.</p>
-<p><b>Valeurs :</b> Confiance, Travail, Transparence, Responsabilité.</p>
-<p><b>Fonctionnement :</b> Demande d'investissement, paiement Mobile Money au numéro de l'entreprise, confirmation réelle du dépôt, cycle, vérification comptable de 5 jours ouvrables, bénéfice validé, retrait approuvé puis payé avec référence.</p>
-<p><b>Numéros officiels de l'entreprise :</b><br>Vodacom M-Pesa : 0833087123<br>Airtel Money : 0987594935</p>
-<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
+<div class="surtitre">À propos de nous</div>
+<h2>Qui sommes-nous ?</h2>
+<p><b>BINTU KaZi</b> est une plateforme congolaise d'investissement participatif, fondée par <b>WOTO WOTO Benjamin</b>.</p>
+<p>Notre mission est simple : permettre à toute personne, en République Démocratique du Congo et dans la diaspora, d'investir dès <b>10.000 CDF</b> dans des activités économiques réelles : commerce, alimentation, artisanat et agriculture.</p>
+<p>En face, nous finançons des commerçants, artisans et agriculteurs qui travaillent chaque jour, mais qui manquent de moyens pour développer leur activité.</p>
+<h3>Comment nous travaillons</h3>
+<p>
+1. L'investisseur crée son compte et le fait vérifier.<br>
+2. Il choisit un secteur et un montant.<br>
+3. Il paie par Mobile Money au numéro officiel de l'entreprise.<br>
+4. Nous confirmons le dépôt uniquement après réception réelle des fonds.<br>
+5. L'activité suit son cycle, de 30 à 90 jours.<br>
+6. Le résultat est vérifié en comptabilité avant toute distribution.<br>
+7. L'investisseur demande son retrait, payé avec référence.
+</p>
+<h3>Nos engagements</h3>
+<div class="piliers">
+<div class="pilier"><h3>Confiance</h3><p>Aucun dépôt confirmé sans argent réellement reçu.</p></div>
+<div class="pilier"><h3>Travail</h3><p>Nous finançons des activités réelles, suivies sur le terrain.</p></div>
+<div class="pilier"><h3>Transparence</h3><p>Comptabilité claire, résultats validés, références conservées.</p></div>
+</div>
+<div class="alerte"><b>Notre engagement :</b> nous travaillons pour atteindre les taux visés et protéger le capital de nos investisseurs. Le résultat final dépend de l'activité réelle financée, il est vérifié en comptabilité et communiqué en toute transparence.</div>
+<p><b>Notre vision :</b> bâtir une économie où l'épargne du peuple finance le travail du peuple.</p>
+<p><i>Le travail du peuple, par le peuple, pour le peuple.</i></p>
+<div class="succes">
+<b>Fondateur :</b> WOTO WOTO Benjamin<br>
+<b>Statut :</b> Société en cours de création<br>
+<b>Numéros officiels :</b> Vodacom M-Pesa 0833087123 · Airtel Money 0987594935<br>
+<b>Contact WhatsApp :</b> +243 987 594 935
+</div>
+<h3>Suivez BINTU KaZi officiel</h3>
+<p style="font-size:14px">Retrouvez nos actualités, nos activités financées et nos annonces officielles :</p>
+<div class="reseaux">
+<a href="#" onclick="alert('Page Facebook BINTU KaZi officiel : bientôt disponible');return false;">f&nbsp;&nbsp;Facebook</a>
+<a href="#" onclick="alert('Page TikTok BINTU KaZi officiel : bientôt disponible');return false;">♪&nbsp;&nbsp;TikTok</a>
+<a href="#" onclick="alert('Page Instagram BINTU KaZi officiel : bientôt disponible');return false;">◎&nbsp;&nbsp;Instagram</a>
+<a href="#" onclick="alert('Page X BINTU KaZi officiel : bientôt disponible');return false;">𝕏&nbsp;&nbsp;X</a>
+</div>
+<p style="font-size:13px;color:#666">Vérifiez toujours que vous êtes sur nos pages officielles avant tout paiement. BINTU KaZi ne demande jamais votre mot de passe sur les réseaux sociaux.</p>
+<button onclick="afficher('pageInscription')">Ouvrir un compte investisseur</button>
+<button class="gris" onclick="afficher('pageAccueil')">Retour à l'accueil</button>
 </div>
 
 <div class="card" id="pageInscription">
-<h2>🔐 Inscription sécurisée</h2>
+<div class="surtitre">Ouverture de compte</div>
+<h2>Inscription</h2>
 <input id="nom" placeholder="Nom complet">
 <input id="tel" placeholder="WhatsApp +243...">
-<input id="email" type="email" placeholder="Email">
+<input id="email" type="email" placeholder="Adresse email">
 <input id="pin" type="password" placeholder="Mot de passe : lettres + chiffres + point, ex KaZi.2026">
 <button onclick="inscrire()">Créer mon compte</button>
-<p id="erreurInscription" style="color:red;font-weight:bold"></p>
-<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
+<p id="erreurInscription" style="color:#8b1e1e;font-weight:bold"></p>
+<button class="gris" onclick="afficher('pageAccueil')">Retour</button>
 </div>
 
 <div class="card" id="pageConnexion">
-<h2>👤 Me connecter</h2>
+<div class="surtitre">Espace investisseur</div>
+<h2>Connexion</h2>
 <input id="telConnexion" placeholder="+243991234567">
 <input id="pinConnexion" type="password" placeholder="Mot de passe">
 <button onclick="connecter()">Se connecter</button>
-<button class="gris" onclick="pinOublie()">🔑 Mot de passe oublié ?</button>
-<p id="erreurConnexion" style="color:red;font-weight:bold"></p>
-<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
+<button class="gris" onclick="pinOublie()">Mot de passe oublié ?</button>
+<p id="erreurConnexion" style="color:#8b1e1e;font-weight:bold"></p>
+<button class="gris" onclick="afficher('pageAccueil')">Retour</button>
 </div>
 
-<div class="card" id="pageAttente"><h2>⏳ Vérification</h2><div class="alerte">Ton compte est en attente de vérification. Ne dépose pas encore d'argent.</div><button class="rouge" onclick="deconnecter()">Se déconnecter</button></div>
-<div class="card" id="pageBloque"><h2>🚫 Accès bloqué</h2><div class="danger">Ton compte a été bloqué par l'administration. Contacte l'administration sur WhatsApp.</div><button class="orange" onclick="window.open('https://wa.me/243987594935','_blank')">📲 Contacter l'administration</button><button class="rouge" onclick="deconnecter()">Se déconnecter</button></div>
+<div class="card" id="pageAttente"><h2>Vérification en cours</h2><div class="alerte">Votre compte est en attente de vérification par l'administration. Merci de ne pas encore déposer de fonds.</div><button class="rouge" onclick="deconnecter()">Se déconnecter</button></div>
+<div class="card" id="pageBloque"><h2>Accès suspendu</h2><div class="danger">Votre compte a été suspendu par l'administration. Veuillez contacter l'administration.</div><button class="orange" onclick="window.open('https://wa.me/243987594935','_blank')">Contacter l'administration</button><button class="rouge" onclick="deconnecter()">Se déconnecter</button></div>
 
 <div class="card" id="pageUser">
 <div class="annonce" id="annonceGenerale"></div>
 <div class="succes" id="messageBienvenue"></div>
-<h2>Bonjour <span id="nomUser"></span> ✅</h2>
-<div class="resultat" id="resumeComptable">Chargement de ton solde comptable...</div>
-<button class="orange" onclick="ouvrirNotifications()">🔔 Notifications <span class="badge" id="badgeNotif">3</span></button>
+<div class="surtitre">Espace investisseur</div>
+<h2>Bonjour <span id="nomUser"></span></h2>
+<div class="resultat" id="resumeComptable">Chargement de votre situation comptable...</div>
+<button class="bleu" onclick="ouvrirNotifications()">Notifications <span class="badge" id="badgeNotif">3</span></button>
 <div id="menuNotifications"></div>
-
-<h2>💰 Calcule ton investissement</h2>
+<h3>Nouvel investissement</h3>
 <select id="categorie" onchange="calculer()">
-<option value="20|30|Commerce rapide">Commerce rapide - 30 jours - bénéfice brut visé 20%</option>
-<option value="12|30|Alimentation">Alimentation - 30 jours - bénéfice brut visé 12%</option>
-<option value="10|45|Artisans">Artisans - 45 jours - bénéfice brut visé 10%</option>
-<option value="18|90|Agriculture">Agriculture - 90 jours - bénéfice brut visé 18%</option>
+<option value="20|30|Commerce rapide">Commerce rapide — 30 jours — bénéfice brut visé 20 %</option>
+<option value="12|30|Alimentation">Alimentation — 30 jours — bénéfice brut visé 12 %</option>
+<option value="10|45|Artisans">Artisans — 45 jours — bénéfice brut visé 10 %</option>
+<option value="18|90|Agriculture">Agriculture — 90 jours — bénéfice brut visé 18 %</option>
 </select>
 <select id="typeEpargne" onchange="calculer()">
-<option value="ouverte">Épargne ouverte : investisseur 50% / société 50%</option>
-<option value="fermee">Épargne fermée : investisseur 55% / société 45%</option>
+<option value="ouverte">Épargne ouverte : investisseur 50 % / société 50 %</option>
+<option value="fermee">Épargne fermée : investisseur 55 % / société 45 %</option>
 </select>
 <input id="montantInvesti" type="number" placeholder="Montant à investir (CDF)" oninput="calculer()">
 <div class="resultat">
-<p>Tu investis : <b id="afficheMontant">0 CDF</b></p>
+<p>Montant investi : <b id="afficheMontant">0 CDF</b></p>
 <p>Bénéfice brut prévisionnel : <b id="afficheBrut">0 CDF</b></p>
-<p>Ta part prévisionnelle : <b id="afficheBenefice">0 CDF</b></p>
-<p>Part entreprise prévisionnelle : <b id="afficheEntreprise">0 CDF</b></p>
-<p>Capital + ta part, si résultat validé : <b id="afficheTotal">0 CDF</b></p>
+<p>Votre part prévisionnelle : <b id="afficheBenefice">0 CDF</b></p>
+<p>Part de la société prévisionnelle : <b id="afficheEntreprise">0 CDF</b></p>
+<p>Capital et part, si résultat validé : <b id="afficheTotal">0 CDF</b></p>
 <p>Fin de cycle estimée : <b id="afficheDate">-</b></p>
-<p>⚠️ Prévisionnel seulement, non garanti, non retirable avant validation comptable.</p>
+<p style="font-size:13px;color:#666">Montants prévisionnels, dépendant de l'activité réelle financée, non retirables avant validation comptable.</p>
 </div>
 <label><input type="checkbox" id="cgu" onchange="verifier()"> J'accepte les Conditions Générales d'Utilisation</label><br>
 <label><input type="checkbox" id="confidentialite" onchange="verifier()"> J'accepte la Politique de Confidentialité</label><br>
 <button id="btnInvestir" disabled onclick="investir()">Confirmer ma demande de dépôt</button>
-
 <div class="resultat" id="blocPaiement" style="display:none">
-<h3>📲 Payer ton dépôt</h3>
-<p>Choisis l'opérateur de la SIM qui va payer, ce téléphone ou un autre téléphone :</p>
+<h3>Paiement de votre dépôt</h3>
+<p>Choisissez l'opérateur de la SIM qui va payer, depuis ce téléphone ou un autre téléphone :</p>
 <select id="operateurPaiement" onchange="afficherNumeroEntreprise()">
 <option value="0833087123|Vodacom M-Pesa">Vodacom M-Pesa</option>
 <option value="0987594935|Airtel Money">Airtel Money</option>
 </select>
-<p>Envoie <b id="montantAPayer">0 CDF</b> au numéro de l'entreprise :</p>
+<p>Veuillez envoyer <b id="montantAPayer">0 CDF</b> au numéro officiel de l'entreprise :</p>
 <h2 id="numeroEntreprise">0833087123</h2>
-<button onclick="copierNumeroEntreprise()">📋 Copier le numéro de l'entreprise</button>
-<button class="bleu" onclick="appelerNumeroEntreprise()">📞 Ouvrir le composeur du téléphone</button>
-<p>Termine le paiement dans ton application Mobile Money ou avec le code de ton opérateur, depuis ce téléphone ou un autre. Ensuite reviens ici :</p>
+<button onclick="copierNumeroEntreprise()">Copier le numéro officiel</button>
+<button class="bleu" onclick="appelerNumeroEntreprise()">Ouvrir le composeur du téléphone</button>
+<p>Terminez le paiement dans votre application Mobile Money ou avec le code de votre opérateur, puis revenez ici :</p>
 <input id="referencePaiementUser" placeholder="Référence de la transaction reçue par SMS">
-<button class="orange" onclick="envoyerReferencePaiement()">✅ J'ai payé, envoyer la référence</button>
+<button class="orange" onclick="envoyerReferencePaiement()">J'ai payé, envoyer la référence</button>
 </div>
-
-<h2>💸 EFFECTUER UN RETRAIT</h2>
+<h3>Demande de retrait</h3>
 <input id="montantRetrait" type="number" placeholder="Montant à retirer (CDF)">
 <select id="moyenRetrait"><option>Vodacom M-Pesa</option><option>Airtel Money</option><option>Espèces au bureau</option></select>
-<input id="numeroRetrait" placeholder="Numéro qui va recevoir l'argent">
+<input id="numeroRetrait" placeholder="Numéro qui va recevoir les fonds">
 <button class="orange" onclick="demanderRetrait()">Enregistrer ma demande de retrait</button>
-<button class="gris" onclick="chargerResume()">🔄 Actualiser mon montant retirable</button>
+<button class="gris" onclick="chargerResume()">Actualiser mon montant retirable</button>
 <div id="historiqueUser"></div>
-
-<h2>📝 Demande de financement</h2>
+<h3>Demande de financement</h3>
 <input id="nomDemandeur" placeholder="Nom complet"><input id="paysDemandeur" placeholder="Pays">
 <input id="provinceDemandeur" placeholder="Province"><input id="chefferieDemandeur" placeholder="Chefferie / Commune">
 <input id="localiteDemandeur" placeholder="Localité / Quartier"><input id="telDemandeur" placeholder="Numéro WhatsApp">
 <input id="adressePro" placeholder="Adresse professionnelle">
 <select id="categorieDemande"><option>Commerce rapide</option><option>Alimentation</option><option>Artisans</option><option>Agriculture</option></select>
 <input id="montantDemande" type="number" placeholder="Montant demandé (CDF)">
-<p>Prépare tes pièces : carte d'électeur, passeport, photo passeport, photo de ta boutique. Envoie-les sur WhatsApp, jamais sur le site.</p>
-<label><input type="checkbox" id="empreinte"> 👆 Je m'engage à donner mon empreinte digitale chez l'agent BINTU KaZi</label><br>
+<p style="font-size:14px">Préparez vos pièces : carte d'électeur, passeport, photo passeport, photo de votre activité. Transmettez-les par WhatsApp, jamais sur le site.</p>
+<label><input type="checkbox" id="empreinte"> Je m'engage à donner mon empreinte digitale auprès de l'agent BINTU KaZi</label><br>
 <button onclick="envoyerDemande()">Envoyer ma demande</button>
-<button class="orange" onclick="envoyerPieces()">📲 Envoyer mes pièces sur WhatsApp</button>
+<button class="bleu" onclick="envoyerPieces()">Transmettre mes pièces par WhatsApp</button>
 <button class="rouge" onclick="deconnecter()">Se déconnecter</button>
 </div>
 
 <div class="card" id="pageAdminLogin">
-<h2>👑 Administrateur</h2>
+<div class="surtitre">Accès réservé</div>
+<h2>Administration</h2>
 <input id="emailAdmin" type="email" placeholder="Email administrateur">
 <input id="mdpAdmin" type="password" placeholder="Mot de passe">
-<button class="noir" onclick="connecterAdmin()">Entrer</button>
-<button class="gris" onclick="mdpAdminOublie()">🔑 Mot de passe oublié ?</button>
-<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
+<button onclick="connecterAdmin()">Entrer</button>
+<button class="gris" onclick="mdpAdminOublie()">Mot de passe oublié ?</button>
+<button class="gris" onclick="afficher('pageAccueil')">Retour</button>
 </div>
 
 <div class="card" id="pageAdmin">
-<h2>👑 Menu Administrateur</h2>
-<h3>📢 Message pour tous</h3>
+<div class="surtitre">Gestion</div>
+<h2>Administration BINTU KaZi</h2>
+<h3>Message à tous les utilisateurs</h3>
 <textarea id="texteAnnonce" rows="3"></textarea>
-<button class="orange" onclick="publierAnnonce()">📢 Publier</button>
-<button class="gris" onclick="effacerAnnonce()">🗑️ Effacer</button>
+<button class="orange" onclick="publierAnnonce()">Publier</button>
+<button class="gris" onclick="effacerAnnonce()">Effacer</button>
 <hr>
-<button onclick="chargerAdmin()">🔄 Charger utilisateurs, cycles, retraits, demandes</button>
+<button onclick="chargerAdmin()">Charger utilisateurs, cycles, retraits, demandes</button>
 <div id="listeAdmin"></div>
 <button class="rouge" onclick="deconnecter()">Se déconnecter</button>
 </div>
 
+<div class="card" id="pageSecteurs">
+<div class="surtitre">Catalogue</div>
+<h2>Nos secteurs d'investissement</h2>
+<div class="carte-secteur"><h3>Commerce rapide</h3><p>Cycle de 30 jours. Bénéfice brut visé : <b>20 %</b>.</p><button onclick="allerSimulateur('20|30|Commerce rapide')">Simuler ce secteur</button></div>
+<div class="carte-secteur"><h3>Alimentation</h3><p>Cycle de 30 jours. Bénéfice brut visé : <b>12 %</b>.</p><button onclick="allerSimulateur('12|30|Alimentation')">Simuler ce secteur</button></div>
+<div class="carte-secteur"><h3>Artisans</h3><p>Cycle de 45 jours. Bénéfice brut visé : <b>10 %</b>.</p><button onclick="allerSimulateur('10|45|Artisans')">Simuler ce secteur</button></div>
+<div class="carte-secteur"><h3>Agriculture</h3><p>Cycle de 90 jours. Bénéfice brut visé : <b>18 %</b>.</p><button onclick="allerSimulateur('18|90|Agriculture')">Simuler ce secteur</button></div>
+<div class="alerte">Notre engagement : nous travaillons pour atteindre les taux visés et protéger le capital de nos investisseurs. Le résultat final dépend de l'activité réelle financée.</div>
+</div>
+
+<div class="card" id="pageSimulateur">
+<div class="surtitre">Simulateur</div>
+<h2>Estimez votre investissement</h2>
+<select id="simCategorie" onchange="calculerSimulateur()">
+<option value="20|30|Commerce rapide">Commerce rapide — 30 jours — 20 % visés</option>
+<option value="12|30|Alimentation">Alimentation — 30 jours — 12 % visés</option>
+<option value="10|45|Artisans">Artisans — 45 jours — 10 % visés</option>
+<option value="18|90|Agriculture">Agriculture — 90 jours — 18 % visés</option>
+</select>
+<select id="simType" onchange="calculerSimulateur()">
+<option value="ouverte">Épargne ouverte : investisseur 50 % / société 50 %</option>
+<option value="fermee">Épargne fermée : investisseur 55 % / société 45 %</option>
+</select>
+<input id="simMontant" type="number" placeholder="Montant (CDF), minimum 10.000" oninput="calculerSimulateur()">
+<div class="resultat">
+<p>Vous investissez : <b id="simAfficheMontant">0 CDF</b></p>
+<p>Bénéfice brut prévisionnel : <b id="simBrut">0 CDF</b></p>
+<p>Votre part prévisionnelle : <b id="simPart">0 CDF</b></p>
+<p>Capital et part, si résultat validé : <b id="simTotal">0 CDF</b></p>
+<p>Fin de cycle estimée : <b id="simDate">-</b></p>
+<p style="font-size:13px;color:#666">Simulation indicative, dépendant de l'activité réelle financée.</p>
+</div>
+<button class="orange" onclick="afficher('pageInscription')">Ouvrir un compte pour investir</button>
+</div>
+
+<div class="card" id="pageCommunaute">
+<div class="surtitre">Communauté</div>
+<h2>La communauté BINTU KaZi</h2>
+<p>Épargnants de la RDC et de la diaspora, commerçants, artisans et agriculteurs : une même communauté, un même travail.</p>
+<h3>Suivez BINTU KaZi officiel</h3>
+<div class="reseaux">
+<a href="#" onclick="alert('Page Facebook BINTU KaZi officiel : bientôt disponible');return false;">f&nbsp;&nbsp;Facebook</a>
+<a href="#" onclick="alert('Page TikTok BINTU KaZi officiel : bientôt disponible');return false;">♪&nbsp;&nbsp;TikTok</a>
+<a href="#" onclick="alert('Page Instagram BINTU KaZi officiel : bientôt disponible');return false;">◎&nbsp;&nbsp;Instagram</a>
+<a href="#" onclick="alert('Page X BINTU KaZi officiel : bientôt disponible');return false;">𝕏&nbsp;&nbsp;X</a>
+</div>
+<button onclick="window.open('https://wa.me/243987594935?text=Bonjour%20BINTU%20KaZi','_blank')">Nous écrire sur WhatsApp</button>
+<button class="bleu" onclick="afficher('pageApropos')">À propos de nous</button>
+<p style="font-size:13px;color:#666">Vérifiez toujours que vous êtes sur nos pages officielles avant tout paiement. BINTU KaZi ne demande jamais votre mot de passe sur les réseaux sociaux.</p>
+</div>
+
+<div class="footer-pro">BINTU KaZi — Société en cours de création<br>Fondateur : WOTO WOTO Benjamin<br>Numéros officiels : Vodacom M-Pesa 0833087123 · Airtel Money 0987594935<br>© 2026 BINTU KaZi. Tous droits réservés.</div>
+
+<nav class="barre-bas">
+<button id="navAccueil" class="actif" onclick="naviguer('pageAccueil','navAccueil')"><span>🏠</span>Accueil</button>
+<button id="navSecteurs" onclick="naviguer('pageSecteurs','navSecteurs')"><span>▦</span>Secteurs</button>
+<button id="navSimulateur" onclick="naviguer('pageSimulateur','navSimulateur')"><span>🧮</span>Simulateur</button>
+<button id="navCommunaute" onclick="naviguer('pageCommunaute','navCommunaute')"><span>👥</span>Communauté</button>
+<button id="navProfil" onclick="allerProfil()"><span>👤</span>Profil</button>
+</nav>
 <a class="whatsapp" href="https://wa.me/243987594935?text=Bonjour%20BINTU%20KaZi" target="_blank">💬</a>
 
 <script type="module">
@@ -200,6 +360,36 @@ function ref(p){return p+"-"+Date.now()+"-"+Math.floor(Math.random()*9000+1000);
 function plusJoursOuvrables(date,n){let d=new Date(date),a=0;while(a<n){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)a++;}return d;}
 
 window.afficher=id=>{document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0);};
+window.naviguer=(page,nav)=>{
+  afficher(page);
+  document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));
+  $(nav).classList.add("actif");
+};
+window.allerProfil=()=>{
+  document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));
+  $("navProfil").classList.add("actif");
+  if(!auth.currentUser){afficher("pageConnexion");return;}
+  if(auth.currentUser.email===EMAIL_ADMIN){afficher("pageAdmin");return;}
+  if(profil&&profil.statut==="verifie")afficher("pageUser");
+  else if(profil&&profil.statut==="bloque")afficher("pageBloque");
+  else afficher("pageAttente");
+};
+window.allerSimulateur=valeur=>{
+  $("simCategorie").value=valeur;
+  naviguer("pageSimulateur","navSimulateur");
+  calculerSimulateur();
+};
+window.calculerSimulateur=()=>{
+  const [taux,jours]=$("simCategorie").value.split("|").map(Number);
+  const montant=Number($("simMontant").value)||0, brut=montant*taux/100;
+  const part=brut*partInv($("simType").value);
+  const date=new Date();date.setDate(date.getDate()+jours);
+  $("simAfficheMontant").textContent=montant.toLocaleString()+" CDF";
+  $("simBrut").textContent=brut.toLocaleString()+" CDF";
+  $("simPart").textContent=part.toLocaleString()+" CDF";
+  $("simTotal").textContent=(montant+part).toLocaleString()+" CDF";
+  $("simDate").textContent=date.toLocaleDateString("fr-FR");
+};
 
 async function ecriture(reference,libelle,lignes,uid){
   const debit=lignes.reduce((s,l)=>s+(l.debit||0),0), credit=lignes.reduce((s,l)=>s+(l.credit||0),0);
@@ -209,20 +399,20 @@ async function ecriture(reference,libelle,lignes,uid){
 
 window.inscrire=async()=>{
   const nom=$("nom").value.trim(),tel=$("tel").value.trim(),email=$("email").value.trim(),mdp=$("pin").value;
-  if(nom.length<2||tel.length<9||!email.includes("@")){$("erreurInscription").innerText="⚠️ Vérifie nom, numéro et email.";return;}
-  if(!motDePasseValide(mdp)){$("erreurInscription").innerText="⚠️ Mot de passe refusé : 8 caractères minimum, lettres + chiffres + point. Exemple : KaZi.2026";return;}
+  if(nom.length<2||tel.length<9||!email.includes("@")){$("erreurInscription").innerText="Veuillez vérifier le nom, le numéro et l'email.";return;}
+  if(!motDePasseValide(mdp)){$("erreurInscription").innerText="Mot de passe refusé : 8 caractères minimum, lettres + chiffres + point. Exemple : KaZi.2026";return;}
   montrer();
   try{
     const cred=await createUserWithEmailAndPassword(auth,email,mdp);
     await setDoc(doc(db,"utilisateurs",cred.user.uid),{nom,telephone:tel,email,latitude:null,longitude:null,statut:"en_attente_verification",solde:0,dateInscription:serverTimestamp()});
     await setDoc(doc(db,"annuaire",tel),{email,uid:cred.user.uid});
-    cacher();alert("Compte créé. En attente de vérification.");
-  }catch(e){cacher();$("erreurInscription").innerText="⚠️ "+e.message;}
+    cacher();alert("Compte créé. Il est en attente de vérification.");
+  }catch(e){cacher();$("erreurInscription").innerText=e.message;}
 };
 
 window.connecter=async()=>{
   const bloque=Number(localStorage.getItem("blocageConnexion")||0);
-  if(Date.now()<bloque){alert("🚫 Connexion bloquée encore "+Math.ceil((bloque-Date.now())/60000)+" minute(s).");return;}
+  if(Date.now()<bloque){alert("Connexion bloquée encore "+Math.ceil((bloque-Date.now())/60000)+" minute(s).");return;}
   montrer();
   try{
     const ann=await getDoc(doc(db,"annuaire",$("telConnexion").value.trim()));
@@ -231,22 +421,22 @@ window.connecter=async()=>{
     localStorage.removeItem("tentativesPin");
   }catch(e){
     cacher();let t=Number(localStorage.getItem("tentativesPin")||0)+1;localStorage.setItem("tentativesPin",t);
-    if(t>=5){localStorage.setItem("blocageConnexion",Date.now()+15*60000);localStorage.removeItem("tentativesPin");$("erreurConnexion").innerText="🚫 5 erreurs. Bloqué 15 minutes.";}
-    else $("erreurConnexion").innerText="⚠️ Numéro ou mot de passe incorrect. Tentative "+t+"/5.";
+    if(t>=5){localStorage.setItem("blocageConnexion",Date.now()+15*60000);localStorage.removeItem("tentativesPin");$("erreurConnexion").innerText="5 erreurs. Connexion bloquée 15 minutes.";}
+    else $("erreurConnexion").innerText="Numéro ou mot de passe incorrect. Tentative "+t+"/5.";
   }
 };
 
 window.pinOublie=async()=>{
-  const tel=$("telConnexion").value.trim();if(tel.length<9){alert("Écris d'abord ton numéro.");return;}
+  const tel=$("telConnexion").value.trim();if(tel.length<9){alert("Écrivez d'abord votre numéro.");return;}
   montrer();
   try{const ann=await getDoc(doc(db,"annuaire",tel));if(!ann.exists())throw new Error("Numéro inconnu");
   await sendPasswordResetEmail(auth,ann.data().email);cacher();
-  alert("📧 Lien envoyé par email. Choisis un mot de passe lettres + chiffres + point, ex KaZi.2026");
-  }catch(e){cacher();alert("🔴 "+e.message);}
+  alert("Lien envoyé par email. Choisissez un mot de passe lettres + chiffres + point, ex KaZi.2026");
+  }catch(e){cacher();alert(e.message);}
 };
 
-window.connecterAdmin=async()=>{montrer();try{await signInWithEmailAndPassword(auth,$("emailAdmin").value.trim(),$("mdpAdmin").value);}catch(e){cacher();alert("🔴 Email ou mot de passe incorrect");}};
-window.mdpAdminOublie=async()=>{const email=$("emailAdmin").value.trim();if(!email.includes("@")){alert("Écris ton email admin");return;}montrer();try{await sendPasswordResetEmail(auth,email);cacher();alert("📧 Lien envoyé à "+email);}catch(e){cacher();alert("🔴 "+e.message);}};
+window.connecterAdmin=async()=>{montrer();try{await signInWithEmailAndPassword(auth,$("emailAdmin").value.trim(),$("mdpAdmin").value);}catch(e){cacher();alert("Email ou mot de passe incorrect");}};
+window.mdpAdminOublie=async()=>{const email=$("emailAdmin").value.trim();if(!email.includes("@")){alert("Écrivez votre email administrateur");return;}montrer();try{await sendPasswordResetEmail(auth,email);cacher();alert("Lien envoyé à "+email);}catch(e){cacher();alert(e.message);}};
 window.deconnecter=async()=>{montrer();await signOut(auth);location.reload();};
 
 onAuthStateChanged(auth,async user=>{
@@ -262,28 +452,28 @@ onAuthStateChanged(auth,async user=>{
   if(profil.statut!=="verifie"){cacher();afficher("pageAttente");return;}
   try{
     const a=await getDoc(doc(db,"annonces","general"));
-    if(a.exists()&&a.data().texte){annonceTexte=a.data().texte;$("annonceGenerale").innerHTML="📢 <b>Message important</b><br>"+propre(annonceTexte);$("annonceGenerale").style.display="block";}
+    if(a.exists()&&a.data().texte){annonceTexte=a.data().texte;$("annonceGenerale").innerHTML="<b>Message de l'administration</b><br>"+propre(annonceTexte);$("annonceGenerale").style.display="block";}
     const msgs=await getDocs(query(collection(db,"messages"),where("uid","==",user.uid)));
     messagesPerso=[];msgs.forEach(d=>messagesPerso.push(d.data().texte));
   }catch(e){}
   $("nomUser").innerText=profil.nom;
-  $("badgeNotif").innerText=3+messagesPerso.length+(annonceTexte?1:0);
-  $("messageBienvenue").innerHTML="🎉 <b>Bienvenue "+propre(profil.nom)+" !</b><br>Ton compte est vérifié et actif.";
+  $("badgeNotif").innerText=1+messagesPerso.length+(annonceTexte?1:0);
+  $("messageBienvenue").innerHTML="<b>Bienvenue "+propre(profil.nom)+".</b><br>Votre compte est vérifié et actif.";
   cacher();afficher("pageUser");chargerResume();
 });
 
 window.ouvrirNotifications=()=>{
   const menu=$("menuNotifications");
   if(menu.style.display==="block"){menu.style.display="none";return;}
-  let html=annonceTexte?"<div class='notif'>📢 "+propre(annonceTexte)+"</div>":"";
-  messagesPerso.forEach(t=>html+="<div class='notif perso'>✉️ "+propre(t)+"</div>");
-  html+="<div class='notif'>🔐 Ne partage jamais ton mot de passe.</div>";
+  let html=annonceTexte?"<div class='notif'>"+propre(annonceTexte)+"</div>":"";
+  messagesPerso.forEach(t=>html+="<div class='notif perso'>"+propre(t)+"</div>");
+  html+="<div class='notif'>Sécurité : ne partagez jamais votre mot de passe, même avec un agent.</div>";
   menu.innerHTML=html;menu.style.display="block";$("badgeNotif").style.display="none";
 };
 
-window.publierAnnonce=async()=>{const texte=$("texteAnnonce").value.trim();if(texte.length<3){alert("Écris ton message");return;}montrer();try{await setDoc(doc(db,"annonces","general"),{texte,date:serverTimestamp()});cacher();alert("📢 Message publié");}catch(e){cacher();alert("🔴 "+e.message);}};
-window.effacerAnnonce=async()=>{montrer();try{await setDoc(doc(db,"annonces","general"),{texte:"",date:serverTimestamp()});$("texteAnnonce").value="";cacher();alert("🗑️ Message effacé");}catch(e){cacher();alert("🔴 "+e.message);}};
-window.envoyerMessagePerso=async(uid,nom)=>{const texte=prompt("✉️ Message pour "+nom);if(!texte)return;montrer();try{await addDoc(collection(db,"messages"),{uid,nom,texte:texte.trim(),date:serverTimestamp()});cacher();alert("✉️ Message envoyé");}catch(e){cacher();alert("🔴 "+e.message);}};
+window.publierAnnonce=async()=>{const texte=$("texteAnnonce").value.trim();if(texte.length<3){alert("Écrivez votre message");return;}montrer();try{await setDoc(doc(db,"annonces","general"),{texte,date:serverTimestamp()});cacher();alert("Message publié");}catch(e){cacher();alert(e.message);}};
+window.effacerAnnonce=async()=>{montrer();try{await setDoc(doc(db,"annonces","general"),{texte:"",date:serverTimestamp()});$("texteAnnonce").value="";cacher();alert("Message effacé");}catch(e){cacher();alert(e.message);}};
+window.envoyerMessagePerso=async(uid,nom)=>{const texte=prompt("Message pour "+nom);if(!texte)return;montrer();try{await addDoc(collection(db,"messages"),{uid,nom,texte:texte.trim(),date:serverTimestamp()});cacher();alert("Message envoyé");}catch(e){cacher();alert(e.message);}};
 
 window.calculer=()=>{
   const [taux,jours]=$("categorie").value.split("|").map(Number);
@@ -302,7 +492,7 @@ window.verifier=()=>{$("btnInvestir").disabled=!($("cgu").checked&&$("confidenti
 window.investir=async()=>{
   const [taux,jours,nomCategorie]=$("categorie").value.split("|");
   const montant=Number($("montantInvesti").value)||0,type=$("typeEpargne").value;
-  if(montant<10000){alert("Minimum 10.000 CDF");return;}
+  if(montant<10000){alert("Montant minimum : 10.000 CDF");return;}
   montrer();
   try{
     const brut=montant*Number(taux)/100;
@@ -312,34 +502,25 @@ window.investir=async()=>{
     $("montantAPayer").innerText=montant.toLocaleString()+" CDF";
     $("blocPaiement").style.display="block";
     cacher();
-    alert("Demande enregistrée. Paie maintenant au numéro de l'entreprise affiché ci-dessous.");
+    alert("Demande enregistrée. Veuillez effectuer le paiement au numéro officiel affiché ci-dessous.");
     $("blocPaiement").scrollIntoView({behavior:"smooth"});
-  }catch(e){cacher();alert("🔴 "+e.message);}
+  }catch(e){cacher();alert(e.message);}
 };
 
-window.afficherNumeroEntreprise=()=>{
-  const [numero]=$("operateurPaiement").value.split("|");
-  $("numeroEntreprise").innerText=numero;
-};
-window.copierNumeroEntreprise=async()=>{
-  const numero=$("numeroEntreprise").innerText;
-  try{await navigator.clipboard.writeText(numero);alert("📋 Numéro copié : "+numero);}
-  catch(e){alert("Numéro de l'entreprise : "+numero);}
-};
-window.appelerNumeroEntreprise=()=>{
-  window.location.href="tel:"+$("numeroEntreprise").innerText;
-};
+window.afficherNumeroEntreprise=()=>{const [numero]=$("operateurPaiement").value.split("|");$("numeroEntreprise").innerText=numero;};
+window.copierNumeroEntreprise=async()=>{const numero=$("numeroEntreprise").innerText;try{await navigator.clipboard.writeText(numero);alert("Numéro copié : "+numero);}catch(e){alert("Numéro officiel : "+numero);}};
+window.appelerNumeroEntreprise=()=>{window.location.href="tel:"+$("numeroEntreprise").innerText;};
 window.envoyerReferencePaiement=async()=>{
   const reference=$("referencePaiementUser").value.trim();
   const [numero,operateur]=$("operateurPaiement").value.split("|");
-  if(!dernierCycleId){alert("Fais d'abord une demande de dépôt");return;}
-  if(reference.length<4){alert("Entre la référence reçue par SMS");return;}
+  if(!dernierCycleId){alert("Faites d'abord une demande de dépôt");return;}
+  if(reference.length<4){alert("Entrez la référence reçue par SMS");return;}
   montrer();
   try{
     await updateDoc(doc(db,"cycles",dernierCycleId),{statut:"paiement_a_verifier",referencePaiementUser:reference,operateurPaiement:operateur,numeroEntreprise:numero});
-    cacher();alert("✅ Référence envoyée. L'administration va vérifier l'argent reçu avant de confirmer ton dépôt.");
+    cacher();alert("Référence envoyée. L'administration vérifiera la réception des fonds avant de confirmer votre dépôt.");
     chargerResume();
-  }catch(e){cacher();alert("🔴 "+e.message);}
+  }catch(e){cacher();alert(e.message);}
 };
 
 async function calculerRetirable(uid){
@@ -359,39 +540,39 @@ window.chargerResume=async()=>{
   if(!auth.currentUser)return;
   try{
     const s=await calculerRetirable(auth.currentUser.uid);
-    $("resumeComptable").innerHTML="Capital confirmé : <b>"+s.capital.toLocaleString()+" CDF</b><br>Bénéfices validés : <b>"+s.benefices.toLocaleString()+" CDF</b><br>Retraits payés : <b>"+s.payes.toLocaleString()+" CDF</b><br>Réservés : <b>"+s.reserves.toLocaleString()+" CDF</b><br>✅ Montant retirable : <b>"+s.retirable.toLocaleString()+" CDF</b>";
-    let html="<h3>📜 Mes cycles et retraits</h3>";
+    $("resumeComptable").innerHTML="Capital confirmé : <b>"+s.capital.toLocaleString()+" CDF</b><br>Bénéfices validés : <b>"+s.benefices.toLocaleString()+" CDF</b><br>Retraits payés : <b>"+s.payes.toLocaleString()+" CDF</b><br>Montants réservés : <b>"+s.reserves.toLocaleString()+" CDF</b><br>Montant retirable : <b>"+s.retirable.toLocaleString()+" CDF</b>";
+    let html="<h3>Mes cycles et retraits</h3>";
     const cycles=await getDocs(query(collection(db,"cycles"),where("uid","==",auth.currentUser.uid)));
     cycles.forEach(d=>{const c=d.data();html+="<div class='alerte'>"+propre(c.activite)+" : "+(c.capital||0).toLocaleString()+" CDF<br>Statut : <b>"+propre(c.statut)+"</b><br>Bénéfice prévisionnel : "+(c.beneficePrevisionnel||0).toLocaleString()+" CDF</div>";});
     const retraits=await getDocs(query(collection(db,"retraits"),where("uid","==",auth.currentUser.uid)));
     retraits.forEach(d=>{const r=d.data();html+="<div class='succes'>Retrait : "+(r.montant||0).toLocaleString()+" CDF<br>Statut : <b>"+propre(r.statut)+"</b></div>";});
     $("historiqueUser").innerHTML=html;
-  }catch(e){$("resumeComptable").innerHTML="⚠️ Solde comptable indisponible : "+propre(e.message);}
+  }catch(e){$("resumeComptable").innerHTML="Situation comptable indisponible : "+propre(e.message);}
 };
 
 window.demanderRetrait=async()=>{
   const montant=Number($("montantRetrait").value)||0;
   const numero=$("numeroRetrait").value.trim();
-  if(numero.length<9){alert("Entre le numéro qui va recevoir l'argent");return;}
+  if(numero.length<9){alert("Entrez le numéro qui va recevoir les fonds");return;}
   montrer();
   try{
     const s=await calculerRetirable(auth.currentUser.uid);
     if(montant<=0)throw new Error("Montant invalide");
     if(montant>s.retirable)throw new Error("Maximum retirable : "+s.retirable.toLocaleString()+" CDF");
     const docRetrait=await addDoc(collection(db,"retraits"),{uid:auth.currentUser.uid,nom:profil.nom,telephone:profil.telephone,numeroReception:numero,montant,moyen:$("moyenRetrait").value,statut:"en_attente",dateDemande:serverTimestamp()});
-    cacher();alert("Demande enregistrée, montant réservé. ID : "+docRetrait.id);chargerResume();
-  }catch(e){cacher();alert("🔴 "+e.message);}
+    cacher();alert("Demande enregistrée, montant réservé. Référence : "+docRetrait.id);chargerResume();
+  }catch(e){cacher();alert(e.message);}
 };
 
 window.envoyerDemande=async()=>{
-  if(!$("empreinte").checked){alert("Coche l'engagement empreinte");return;}
+  if(!$("empreinte").checked){alert("Veuillez cocher l'engagement relatif à l'empreinte");return;}
   montrer();
   try{await addDoc(collection(db,"demandes"),{uid:auth.currentUser.uid,nom:$("nomDemandeur").value,pays:$("paysDemandeur").value,province:$("provinceDemandeur").value,chefferie:$("chefferieDemandeur").value,localite:$("localiteDemandeur").value,telephone:$("telDemandeur").value,adressePro:$("adressePro").value,categorie:$("categorieDemande").value,montantDemande:Number($("montantDemande").value)||0,statut:"en_attente",piecesVerifiees:false,dateDemande:serverTimestamp()});
-  cacher();alert("Demande envoyée. Envoie tes pièces sur WhatsApp.");}catch(e){cacher();alert("🔴 "+e.message);}
+  cacher();alert("Demande envoyée. Veuillez transmettre vos pièces par WhatsApp.");}catch(e){cacher();alert(e.message);}
 };
 window.envoyerPieces=()=>{const texte=encodeURIComponent("Bonjour BINTU KaZi, je suis "+$("nomDemandeur").value+" ("+$("telDemandeur").value+"). Voici mes pièces.");window.open("https://wa.me/"+NUMERO_ADMIN+"?text="+texte,"_blank");};
 
-window.changerStatut=async(uid,statut)=>{montrer();try{await updateDoc(doc(db,"utilisateurs",uid),{statut});cacher();alert("✅ Statut : "+statut);chargerAdmin();}catch(e){cacher();alert("🔴 "+e.message);}};
+window.changerStatut=async(uid,statut)=>{montrer();try{await updateDoc(doc(db,"utilisateurs",uid),{statut});cacher();alert("Statut : "+statut);chargerAdmin();}catch(e){cacher();alert(e.message);}};
 
 window.confirmerDepot=async cycleId=>{
   const snap0=await getDoc(doc(db,"cycles",cycleId));
@@ -405,8 +586,8 @@ window.confirmerDepot=async cycleId=>{
     await updateDoc(doc(db,"cycles",cycleId),{statut:"cycle_en_cours",referenceDepot:reference,dateReceptionEffective:debut,dateDebut:debut,dateCloturePrevue:cloture,dateFinVerification:plusJoursOuvrables(cloture,5)});
     await addDoc(collection(db,"depots"),{uid:c.uid,cycleId,montant:c.capital,reference,operateur:c.operateurPaiement||"",numeroEntreprise:c.numeroEntreprise||"",statut:"confirme",date:serverTimestamp()});
     await ecriture(ref("DEP"),"Depot confirme cycle "+cycleId,[{compte:"Tresorerie",debit:c.capital,credit:0},{compte:"Capital du a l utilisateur",debit:0,credit:c.capital}],c.uid);
-    cacher();alert("✅ Dépôt confirmé, cycle démarré");chargerAdmin();
-  }catch(e){cacher();alert("🔴 "+e.message);}
+    cacher();alert("Dépôt confirmé, cycle démarré");chargerAdmin();
+  }catch(e){cacher();alert(e.message);}
 };
 
 window.validerResultat=async cycleId=>{
@@ -423,61 +604,57 @@ window.validerResultat=async cycleId=>{
     if(reel>0){await ecriture(ref("BEN"),"Benefice valide cycle "+cycleId,[{compte:"Benefices a distribuer",debit:reel,credit:0},{compte:"Part investisseur",debit:0,credit:part},{compte:"Part societe",debit:0,credit:societe}],c.uid);
       if(fonds>0)await addDoc(collection(db,"fonds_protection"),{cycleId,montant:fonds,source:"30% part societe",date:serverTimestamp()});}
     if(perte>0)await ecriture(ref("PERTE"),"Perte societe cycle "+cycleId,[{compte:"Fonds de protection",debit:perte,credit:0},{compte:"Investissements en cours",debit:0,credit:perte}],c.uid);
-    cacher();alert("✅ Résultat validé. Part investisseur : "+part.toLocaleString()+" CDF");chargerAdmin();
-  }catch(e){cacher();alert("🔴 "+e.message);}
+    cacher();alert("Résultat validé. Part investisseur : "+part.toLocaleString()+" CDF");chargerAdmin();
+  }catch(e){cacher();alert(e.message);}
 };
 
-window.approuverRetrait=async id=>{montrer();try{await updateDoc(doc(db,"retraits",id),{statut:"approuve",dateApprobation:serverTimestamp()});cacher();alert("✅ Approuvé et réservé, pas encore payé");chargerAdmin();}catch(e){cacher();alert("🔴 "+e.message);}};
+window.approuverRetrait=async id=>{montrer();try{await updateDoc(doc(db,"retraits",id),{statut:"approuve",dateApprobation:serverTimestamp()});cacher();alert("Approuvé et réservé, pas encore payé");chargerAdmin();}catch(e){cacher();alert(e.message);}};
 window.payerRetrait=async id=>{
   const reference=prompt("Référence du paiement réellement effectué :");if(!reference)return;montrer();
   try{const snap=await getDoc(doc(db,"retraits",id));const r=snap.data();
     if(r.statut==="paye")throw new Error("Déjà payé, double paiement bloqué");
-    if(!["approuve","en_paiement"].includes(r.statut))throw new Error("Approuve d'abord");
+    if(!["approuve","en_paiement"].includes(r.statut))throw new Error("Approuvez d'abord");
     await updateDoc(doc(db,"retraits",id),{statut:"paye",referencePaiement:reference,datePaiement:serverTimestamp()});
     await addDoc(collection(db,"paiements"),{retraitId:id,uid:r.uid,montant:r.montant,reference,date:serverTimestamp()});
     await ecriture(ref("RET"),"Retrait paye "+id,[{compte:"Capital et benefices dus",debit:r.montant,credit:0},{compte:"Tresorerie",debit:0,credit:r.montant}],r.uid);
-    cacher();alert("✅ Paiement confirmé");chargerAdmin();
-  }catch(e){cacher();alert("🔴 "+e.message);}
+    cacher();alert("Paiement confirmé");chargerAdmin();
+  }catch(e){cacher();alert(e.message);}
 };
-window.refuserRetrait=async id=>{const motif=prompt("Motif du refus obligatoire :");if(!motif)return;montrer();try{await updateDoc(doc(db,"retraits",id),{statut:"refuse",motifRefus:motif});cacher();alert("Retrait refusé, réservation libérée");chargerAdmin();}catch(e){cacher();alert("🔴 "+e.message);}};
+window.refuserRetrait=async id=>{const motif=prompt("Motif du refus obligatoire :");if(!motif)return;montrer();try{await updateDoc(doc(db,"retraits",id),{statut:"refuse",motifRefus:motif});cacher();alert("Retrait refusé, réservation libérée");chargerAdmin();}catch(e){cacher();alert(e.message);}};
 
 window.chargerAdmin=async()=>{
   montrer();
   try{
-    let html="<h3>👥 Utilisateurs</h3>";
+    let html="<h3>Utilisateurs</h3>";
     const utilisateurs=await getDocs(collection(db,"utilisateurs"));
     utilisateurs.forEach(d=>{const x=d.data();
-      html+="<div class='alerte'><b>"+propre(x.nom)+"</b> - "+propre(x.telephone)+"<br>"+propre(x.email)+"<br>Statut : <b>"+propre(x.statut)+"</b>";
-      html+="<button class='bleu' onclick=\"envoyerMessagePerso('"+d.id+"','"+propre(x.nom)+"')\">✉️ Message</button>";
-      if(x.statut!=="verifie")html+="<button onclick=\"changerStatut('"+d.id+"','verifie')\">✅ Valider / Débloquer</button>";
-      if(x.statut!=="bloque")html+="<button class='rouge' onclick=\"changerStatut('"+d.id+"','bloque')\">🚫 Bloquer</button>";
+      html+="<div class='alerte'><b>"+propre(x.nom)+"</b> — "+propre(x.telephone)+"<br>"+propre(x.email)+"<br>Statut : <b>"+propre(x.statut)+"</b>";
+      html+="<button class='bleu' onclick=\"envoyerMessagePerso('"+d.id+"','"+propre(x.nom)+"')\">Envoyer un message</button>";
+      if(x.statut!=="verifie")html+="<button onclick=\"changerStatut('"+d.id+"','verifie')\">Valider / Débloquer</button>";
+      if(x.statut!=="bloque")html+="<button class='rouge' onclick=\"changerStatut('"+d.id+"','bloque')\">Bloquer</button>";
       html+="</div>";});
-
-    html+="<h3>🔄 Cycles et dépôts</h3>";
+    html+="<h3>Cycles et dépôts</h3>";
     const cycles=await getDocs(collection(db,"cycles"));
     cycles.forEach(d=>{const c=d.data();
-      html+="<div class='succes'><b>"+propre(c.nomInvestisseur)+"</b> - "+propre(c.activite)+"<br>Capital : "+(c.capital||0).toLocaleString()+" CDF | "+propre(c.typeEpargne)+"<br>Statut : <b>"+propre(c.statut)+"</b>";
+      html+="<div class='succes'><b>"+propre(c.nomInvestisseur)+"</b> — "+propre(c.activite)+"<br>Capital : "+(c.capital||0).toLocaleString()+" CDF | Épargne "+propre(c.typeEpargne)+"<br>Statut : <b>"+propre(c.statut)+"</b>";
       if(c.operateurPaiement)html+="<br>Paiement annoncé : "+propre(c.operateurPaiement)+" vers "+propre(c.numeroEntreprise)+"<br>Référence utilisateur : <b>"+propre(c.referencePaiementUser)+"</b>";
-      html+="<br>ID : "+d.id;
-      if(c.statut==="en_attente_paiement"||c.statut==="paiement_a_verifier")html+="<button onclick=\"confirmerDepot('"+d.id+"')\">✅ Confirmer dépôt reçu</button>";
-      if(c.statut==="cycle_en_cours")html+="<button class='orange' onclick=\"validerResultat('"+d.id+"')\">🧮 Valider résultat réel</button>";
+      html+="<br>Identifiant : "+d.id;
+      if(c.statut==="en_attente_paiement"||c.statut==="paiement_a_verifier")html+="<button onclick=\"confirmerDepot('"+d.id+"')\">Confirmer le dépôt reçu</button>";
+      if(c.statut==="cycle_en_cours")html+="<button class='orange' onclick=\"validerResultat('"+d.id+"')\">Valider le résultat réel</button>";
       html+="</div>";});
-
-    html+="<h3>💸 Gestion des retraits</h3>";
+    html+="<h3>Gestion des retraits</h3>";
     const retraits=await getDocs(collection(db,"retraits"));
     retraits.forEach(d=>{const r=d.data();
-      html+="<div class='alerte'><b>"+propre(r.nom)+"</b> - "+propre(r.telephone)+"<br>"+(r.montant||0).toLocaleString()+" CDF par "+propre(r.moyen)+"<br>Numéro à payer : <b>"+propre(r.numeroReception||r.telephone)+"</b><br>Statut : <b>"+propre(r.statut)+"</b>";
-      if(r.statut==="en_attente")html+="<button onclick=\"approuverRetrait('"+d.id+"')\">✅ Approuver et réserver</button><button class='rouge' onclick=\"refuserRetrait('"+d.id+"')\">❌ Refuser</button>";
-      if(r.statut==="approuve")html+="<button onclick=\"payerRetrait('"+d.id+"')\">💵 Confirmer paiement effectué</button>";
+      html+="<div class='alerte'><b>"+propre(r.nom)+"</b> — "+propre(r.telephone)+"<br>"+(r.montant||0).toLocaleString()+" CDF par "+propre(r.moyen)+"<br>Numéro à payer : <b>"+propre(r.numeroReception||r.telephone)+"</b><br>Statut : <b>"+propre(r.statut)+"</b>";
+      if(r.statut==="en_attente")html+="<button onclick=\"approuverRetrait('"+d.id+"')\">Approuver et réserver</button><button class='rouge' onclick=\"refuserRetrait('"+d.id+"')\">Refuser</button>";
+      if(r.statut==="approuve")html+="<button onclick=\"payerRetrait('"+d.id+"')\">Confirmer le paiement effectué</button>";
       html+="</div>";});
-
-    html+="<h3>📝 Demandes de financement</h3>";
+    html+="<h3>Demandes de financement</h3>";
     const demandes=await getDocs(collection(db,"demandes"));
     demandes.forEach(d=>{const x=d.data(),taux=TAUX[x.categorie]||0,interet=(x.montantDemande||0)*taux/100;
-      html+="<div class='alerte'><b>"+propre(x.nom)+"</b> - "+propre(x.telephone)+"<br>"+propre(x.categorie)+" : "+(x.montantDemande||0).toLocaleString()+" CDF<br>Bénéfice brut visé "+taux+"% : "+interet.toLocaleString()+" CDF<br>Statut : "+propre(x.statut)+"</div>";});
-
+      html+="<div class='alerte'><b>"+propre(x.nom)+"</b> — "+propre(x.telephone)+"<br>"+propre(x.categorie)+" : "+(x.montantDemande||0).toLocaleString()+" CDF<br>Bénéfice brut visé "+taux+" % : "+interet.toLocaleString()+" CDF<br>Statut : "+propre(x.statut)+"</div>";});
     $("listeAdmin").innerHTML=html;cacher();
-  }catch(e){cacher();alert("🔴 "+e.message);}
+  }catch(e){cacher();alert(e.message);}
 };
 </script>
 </body>
