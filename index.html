@@ -56,7 +56,8 @@ input[type=checkbox]{width:auto}
 <p><b>Statut :</b> Société en cours de création.</p>
 <p><b>Vision :</b> Relier les épargnants aux commerçants et porteurs d'activités économiques en RDC et dans la diaspora.</p>
 <p><b>Valeurs :</b> Confiance, Travail, Transparence, Responsabilité.</p>
-<p><b>Fonctionnement :</b> Demande d'investissement, confirmation réelle du dépôt, cycle, vérification comptable de 5 jours ouvrables, bénéfice validé, retrait approuvé puis payé avec référence.</p>
+<p><b>Fonctionnement :</b> Demande d'investissement, paiement Mobile Money au numéro de l'entreprise, confirmation réelle du dépôt, cycle, vérification comptable de 5 jours ouvrables, bénéfice validé, retrait approuvé puis payé avec référence.</p>
+<p><b>Numéros officiels de l'entreprise :</b><br>Vodacom M-Pesa : 0833087123<br>Airtel Money : 0987594935</p>
 <button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
 </div>
 
@@ -115,11 +116,28 @@ input[type=checkbox]{width:auto}
 </div>
 <label><input type="checkbox" id="cgu" onchange="verifier()"> J'accepte les Conditions Générales d'Utilisation</label><br>
 <label><input type="checkbox" id="confidentialite" onchange="verifier()"> J'accepte la Politique de Confidentialité</label><br>
-<button id="btnInvestir" disabled onclick="investir()">Soumettre ma demande d'investissement</button>
+<button id="btnInvestir" disabled onclick="investir()">Confirmer ma demande de dépôt</button>
+
+<div class="resultat" id="blocPaiement" style="display:none">
+<h3>📲 Payer ton dépôt</h3>
+<p>Choisis l'opérateur de la SIM qui va payer, ce téléphone ou un autre téléphone :</p>
+<select id="operateurPaiement" onchange="afficherNumeroEntreprise()">
+<option value="0833087123|Vodacom M-Pesa">Vodacom M-Pesa</option>
+<option value="0987594935|Airtel Money">Airtel Money</option>
+</select>
+<p>Envoie <b id="montantAPayer">0 CDF</b> au numéro de l'entreprise :</p>
+<h2 id="numeroEntreprise">0833087123</h2>
+<button onclick="copierNumeroEntreprise()">📋 Copier le numéro de l'entreprise</button>
+<button class="bleu" onclick="appelerNumeroEntreprise()">📞 Ouvrir le composeur du téléphone</button>
+<p>Termine le paiement dans ton application Mobile Money ou avec le code de ton opérateur, depuis ce téléphone ou un autre. Ensuite reviens ici :</p>
+<input id="referencePaiementUser" placeholder="Référence de la transaction reçue par SMS">
+<button class="orange" onclick="envoyerReferencePaiement()">✅ J'ai payé, envoyer la référence</button>
+</div>
 
 <h2>💸 EFFECTUER UN RETRAIT</h2>
 <input id="montantRetrait" type="number" placeholder="Montant à retirer (CDF)">
-<select id="moyenRetrait"><option>Mobile Money</option><option>Espèces au bureau</option><option>Virement</option></select>
+<select id="moyenRetrait"><option>Vodacom M-Pesa</option><option>Airtel Money</option><option>Espèces au bureau</option></select>
+<input id="numeroRetrait" placeholder="Numéro qui va recevoir l'argent">
 <button class="orange" onclick="demanderRetrait()">Enregistrer ma demande de retrait</button>
 <button class="gris" onclick="chargerResume()">🔄 Actualiser mon montant retirable</button>
 <div id="historiqueUser"></div>
@@ -170,7 +188,7 @@ const firebaseConfig={apiKey:"AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",authDomai
 const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
 const EMAIL_ADMIN="wotobenjamin20@gmail.com", NUMERO_ADMIN="243987594935";
 const TAUX={"Commerce rapide":20,"Alimentation":12,"Artisans":10,"Agriculture":18};
-let profil=null, annonceTexte="", messagesPerso=[];
+let profil=null, annonceTexte="", messagesPerso=[], dernierCycleId="";
 
 const $=id=>document.getElementById(id);
 const montrer=()=>$("chargement").style.display="flex";
@@ -290,7 +308,37 @@ window.investir=async()=>{
     const brut=montant*Number(taux)/100;
     const cycle=await addDoc(collection(db,"cycles"),{uid:auth.currentUser.uid,nomInvestisseur:profil.nom,telephoneInvestisseur:profil.telephone,activite:nomCategorie,typeEpargne:type,capital:montant,dureeJours:Number(jours),tauxBrutVise:Number(taux),beneficePrevisionnel:brut,partInvestisseurPrevisionnelle:brut*partInv(type),partSocietePrevisionnelle:brut*(1-partInv(type)),statut:"en_attente_paiement",dateDemande:serverTimestamp()});
     await addDoc(collection(db,"operations"),{uid:auth.currentUser.uid,cycleId:cycle.id,nomInvestisseur:profil.nom,telephoneInvestisseur:profil.telephone,typeOperation:"investissement",typeInvestisseur:nomCategorie,typeEpargne:type,moyenPaiement:"a_definir",montant,devise:"CDF",duree:Number(jours),statut:"en_attente_validation",dateOperation:serverTimestamp()});
-    cacher();alert("Demande enregistrée. ID cycle : "+cycle.id+"\nCe n'est pas encore un dépôt confirmé.");
+    dernierCycleId=cycle.id;
+    $("montantAPayer").innerText=montant.toLocaleString()+" CDF";
+    $("blocPaiement").style.display="block";
+    cacher();
+    alert("Demande enregistrée. Paie maintenant au numéro de l'entreprise affiché ci-dessous.");
+    $("blocPaiement").scrollIntoView({behavior:"smooth"});
+  }catch(e){cacher();alert("🔴 "+e.message);}
+};
+
+window.afficherNumeroEntreprise=()=>{
+  const [numero]=$("operateurPaiement").value.split("|");
+  $("numeroEntreprise").innerText=numero;
+};
+window.copierNumeroEntreprise=async()=>{
+  const numero=$("numeroEntreprise").innerText;
+  try{await navigator.clipboard.writeText(numero);alert("📋 Numéro copié : "+numero);}
+  catch(e){alert("Numéro de l'entreprise : "+numero);}
+};
+window.appelerNumeroEntreprise=()=>{
+  window.location.href="tel:"+$("numeroEntreprise").innerText;
+};
+window.envoyerReferencePaiement=async()=>{
+  const reference=$("referencePaiementUser").value.trim();
+  const [numero,operateur]=$("operateurPaiement").value.split("|");
+  if(!dernierCycleId){alert("Fais d'abord une demande de dépôt");return;}
+  if(reference.length<4){alert("Entre la référence reçue par SMS");return;}
+  montrer();
+  try{
+    await updateDoc(doc(db,"cycles",dernierCycleId),{statut:"paiement_a_verifier",referencePaiementUser:reference,operateurPaiement:operateur,numeroEntreprise:numero});
+    cacher();alert("✅ Référence envoyée. L'administration va vérifier l'argent reçu avant de confirmer ton dépôt.");
+    chargerResume();
   }catch(e){cacher();alert("🔴 "+e.message);}
 };
 
@@ -323,12 +371,14 @@ window.chargerResume=async()=>{
 
 window.demanderRetrait=async()=>{
   const montant=Number($("montantRetrait").value)||0;
+  const numero=$("numeroRetrait").value.trim();
+  if(numero.length<9){alert("Entre le numéro qui va recevoir l'argent");return;}
   montrer();
   try{
     const s=await calculerRetirable(auth.currentUser.uid);
     if(montant<=0)throw new Error("Montant invalide");
     if(montant>s.retirable)throw new Error("Maximum retirable : "+s.retirable.toLocaleString()+" CDF");
-    const docRetrait=await addDoc(collection(db,"retraits"),{uid:auth.currentUser.uid,nom:profil.nom,telephone:profil.telephone,montant,moyen:$("moyenRetrait").value,statut:"en_attente",dateDemande:serverTimestamp()});
+    const docRetrait=await addDoc(collection(db,"retraits"),{uid:auth.currentUser.uid,nom:profil.nom,telephone:profil.telephone,numeroReception:numero,montant,moyen:$("moyenRetrait").value,statut:"en_attente",dateDemande:serverTimestamp()});
     cacher();alert("Demande enregistrée, montant réservé. ID : "+docRetrait.id);chargerResume();
   }catch(e){cacher();alert("🔴 "+e.message);}
 };
@@ -344,14 +394,16 @@ window.envoyerPieces=()=>{const texte=encodeURIComponent("Bonjour BINTU KaZi, je
 window.changerStatut=async(uid,statut)=>{montrer();try{await updateDoc(doc(db,"utilisateurs",uid),{statut});cacher();alert("✅ Statut : "+statut);chargerAdmin();}catch(e){cacher();alert("🔴 "+e.message);}};
 
 window.confirmerDepot=async cycleId=>{
-  const reference=prompt("Référence Mobile Money du dépôt réellement reçu :");
+  const snap0=await getDoc(doc(db,"cycles",cycleId));
+  const deja=snap0.exists()?(snap0.data().referencePaiementUser||""):"";
+  const reference=prompt("Référence Mobile Money du dépôt réellement reçu :",deja);
   if(!reference)return;montrer();
   try{
-    const snap=await getDoc(doc(db,"cycles",cycleId));if(!snap.exists())throw new Error("Cycle introuvable");
-    const c=snap.data();if(c.statut!=="en_attente_paiement"&&c.statut!=="paiement_a_verifier")throw new Error("Déjà traité : "+c.statut);
+    const c=snap0.data();
+    if(c.statut!=="en_attente_paiement"&&c.statut!=="paiement_a_verifier")throw new Error("Déjà traité : "+c.statut);
     const debut=new Date(),cloture=new Date(debut);cloture.setDate(cloture.getDate()+c.dureeJours);
     await updateDoc(doc(db,"cycles",cycleId),{statut:"cycle_en_cours",referenceDepot:reference,dateReceptionEffective:debut,dateDebut:debut,dateCloturePrevue:cloture,dateFinVerification:plusJoursOuvrables(cloture,5)});
-    await addDoc(collection(db,"depots"),{uid:c.uid,cycleId,montant:c.capital,reference,statut:"confirme",date:serverTimestamp()});
+    await addDoc(collection(db,"depots"),{uid:c.uid,cycleId,montant:c.capital,reference,operateur:c.operateurPaiement||"",numeroEntreprise:c.numeroEntreprise||"",statut:"confirme",date:serverTimestamp()});
     await ecriture(ref("DEP"),"Depot confirme cycle "+cycleId,[{compte:"Tresorerie",debit:c.capital,credit:0},{compte:"Capital du a l utilisateur",debit:0,credit:c.capital}],c.uid);
     cacher();alert("✅ Dépôt confirmé, cycle démarré");chargerAdmin();
   }catch(e){cacher();alert("🔴 "+e.message);}
@@ -404,15 +456,17 @@ window.chargerAdmin=async()=>{
     html+="<h3>🔄 Cycles et dépôts</h3>";
     const cycles=await getDocs(collection(db,"cycles"));
     cycles.forEach(d=>{const c=d.data();
-      html+="<div class='succes'><b>"+propre(c.nomInvestisseur)+"</b> - "+propre(c.activite)+"<br>Capital : "+(c.capital||0).toLocaleString()+" CDF | "+propre(c.typeEpargne)+"<br>Statut : <b>"+propre(c.statut)+"</b><br>ID : "+d.id;
-      if(c.statut==="en_attente_paiement")html+="<button onclick=\"confirmerDepot('"+d.id+"')\">✅ Confirmer dépôt reçu</button>";
+      html+="<div class='succes'><b>"+propre(c.nomInvestisseur)+"</b> - "+propre(c.activite)+"<br>Capital : "+(c.capital||0).toLocaleString()+" CDF | "+propre(c.typeEpargne)+"<br>Statut : <b>"+propre(c.statut)+"</b>";
+      if(c.operateurPaiement)html+="<br>Paiement annoncé : "+propre(c.operateurPaiement)+" vers "+propre(c.numeroEntreprise)+"<br>Référence utilisateur : <b>"+propre(c.referencePaiementUser)+"</b>";
+      html+="<br>ID : "+d.id;
+      if(c.statut==="en_attente_paiement"||c.statut==="paiement_a_verifier")html+="<button onclick=\"confirmerDepot('"+d.id+"')\">✅ Confirmer dépôt reçu</button>";
       if(c.statut==="cycle_en_cours")html+="<button class='orange' onclick=\"validerResultat('"+d.id+"')\">🧮 Valider résultat réel</button>";
       html+="</div>";});
 
     html+="<h3>💸 Gestion des retraits</h3>";
     const retraits=await getDocs(collection(db,"retraits"));
     retraits.forEach(d=>{const r=d.data();
-      html+="<div class='alerte'><b>"+propre(r.nom)+"</b> - "+propre(r.telephone)+"<br>"+(r.montant||0).toLocaleString()+" CDF par "+propre(r.moyen)+"<br>Statut : <b>"+propre(r.statut)+"</b>";
+      html+="<div class='alerte'><b>"+propre(r.nom)+"</b> - "+propre(r.telephone)+"<br>"+(r.montant||0).toLocaleString()+" CDF par "+propre(r.moyen)+"<br>Numéro à payer : <b>"+propre(r.numeroReception||r.telephone)+"</b><br>Statut : <b>"+propre(r.statut)+"</b>";
       if(r.statut==="en_attente")html+="<button onclick=\"approuverRetrait('"+d.id+"')\">✅ Approuver et réserver</button><button class='rouge' onclick=\"refuserRetrait('"+d.id+"')\">❌ Refuser</button>";
       if(r.statut==="approuve")html+="<button onclick=\"payerRetrait('"+d.id+"')\">💵 Confirmer paiement effectué</button>";
       html+="</div>";});
