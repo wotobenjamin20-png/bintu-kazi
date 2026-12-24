@@ -2,713 +2,275 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BINTU KaZi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092c52">
+
+<title>BINTU KaZi | Présentation institutionnelle</title>
+
 <style>
-body{font-family:'Segoe UI',Arial;background:#eef2f0;margin:0;padding:0 0 90px 0}
-.header{background:linear-gradient(135deg,#0a7a42,#063d22);color:white;padding:35px 20px;text-align:center;width:100%;box-sizing:border-box;border-radius:0 0 25px 25px}
-.header img{width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid white}
-.card{background:white;padding:18px;border-radius:18px;margin:20px auto;box-shadow:0 4px 14px rgba(0,0,0,.08);line-height:1.6;display:none;max-width:700px;width:calc(100% - 30px);box-sizing:border-box}
-.card.active{display:block}
-button{background:#0a7a42;color:white;border:0;padding:15px;width:100%;border-radius:12px;margin:6px 0;font-weight:bold;cursor:pointer}
-button.orange{background:#ff7900}button.gris{background:#777}button.rouge{background:#c62828}button.noir{background:#222}button.bleu{background:#1565c0}
-button:disabled{background:#aaa}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-family:inherit}
-input[type=checkbox]{width:auto}
-#langue{font-weight:bold;font-size:16px;background:white;max-width:700px;width:calc(100% - 30px);display:block;margin:15px auto 0}
-.alerte{background:#fff3e0;border-left:5px solid #ff7900;padding:12px;border-radius:10px;margin:10px 0}
-.succes{background:#e8f5e9;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:10px 0}
-.danger{background:#ffebee;border-left:5px solid #c62828;padding:12px;border-radius:10px;margin:10px 0}
-.annonce{background:#fff8e1;border:2px solid #ff7900;padding:14px;border-radius:12px;margin:10px 0;display:none}
-.resultat{background:#e8f5e9;border-radius:14px;padding:16px;margin:14px 0}
-.ticker{background:#c62828;color:white;padding:10px;overflow:hidden;white-space:nowrap;font-weight:bold}
-.ticker span{display:inline-block;animation:defile 15s linear infinite}
-@keyframes defile{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-details{background:#f7f7f7;border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0}
-summary{font-weight:bold;color:#0a7a42;font-size:17px}
-.whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:99}
-#chargement{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;flex-direction:column;color:white;font-weight:bold;font-size:18px}
-.roue{width:55px;height:55px;border:6px solid #ffffff55;border-top:6px solid #25D366;border-radius:50%;animation:tourne 0.8s linear infinite;margin-bottom:15px}
-@keyframes tourne{to{transform:rotate(360deg)}}
-.badge{background:#c62828;color:white;border-radius:50%;padding:2px 8px;font-size:13px}
-#menuNotifications{display:none}
-.notif{background:#eef2f0;border-left:5px solid #0a7a42;padding:12px;border-radius:10px;margin:8px 0}
-.notif.perso{border-left:5px solid #1565c0;background:#e3f2fd}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #263445;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #092c52, #0878a8);
+    color: white;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+header p {
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 7px 15px;
+    background: #ffffff20;
+    border: 1px solid #ffffff80;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px #0000000d;
+}
+
+h2 {
+    color: #07517d;
+    margin-bottom: 18px;
+    border-left: 5px solid #08a0b5;
+    padding-left: 12px;
+}
+
+h3 {
+    color: #092c52;
+    margin-bottom: 8px;
+}
+
+p {
+    margin-bottom: 14px;
+    text-align: justify;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.founder {
+    background: #eaf4fa;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+footer {
+    background: #092c52;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 40px;
+}
+
+footer strong {
+    color: #4dd8e5;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 29px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
 </style>
 </head>
+
 <body>
-<div id="chargement"><div class="roue"></div><div>⏳ Veuillez patienter...</div></div>
-<div class="ticker"><span>🔒 BINTU KaZi - Ne partage jamais ton PIN - Un agent ne te demandera jamais ton PIN</span></div>
 
-<select id="langue" onchange="changerLangue()">
-<option value="fr">🌐 Traduire / Changer de langue : 🇫🇷 Français</option>
-<option value="en">🌐 Translate : 🇬🇧 English</option>
-<option value="ln">🌐 Lingala</option>
-<option value="sw">🌐 Swahili</option>
-<option value="kg">🌐 Kikongo</option>
-<option value="ts">🌐 Tshiluba</option>
-</select>
+<header>
+    <h1>BINTU KaZi</h1>
 
-<div class="header">
-<img src="IMG-20261220-WA8349.jpg" alt="BINTU KaZi">
-<h1>BINTU KaZi</h1>
-<p id="tSlogan">Nos valeurs, notre force. Confiance, Travail, Transparence.</p>
-</div>
+    <p>L'innovation au service des ambitions économiques.</p>
 
-<div class="card active" id="pageAccueil">
-<h2 id="tBienvenue">👋 Bienvenue chez BINTU KaZi</h2>
-<p id="tIntro">Dès 10.000 CDF, ton épargne peut financer de vrais commerçants en RDC et depuis la diaspora. Investir comporte un risque, aucun gain n'est garanti.</p>
-<details open><summary>🎯 Notre mission</summary>
-<p>Relier les Congolais, en RDC et dans la diaspora, qui veulent faire travailler leur épargne, aux commerçants et travailleurs de nos provinces, dans un système organisé, transparent et suivi. Pas de richesse rapide : du travail réel, de la confiance et de la discipline.</p></details>
-<details open><summary>💎 Nos valeurs</summary>
-<p>🤝 <b>Confiance :</b> la parole donnée est respectée.<br>
-🔍 <b>Transparence :</b> chaque franc est suivi et expliqué.<br>
-💪 <b>Travail :</b> pas de richesse rapide, du travail réel.<br>
-🛡️ <b>Sécurité :</b> protéger l'argent et les informations du peuple.<br>
-⚖️ <b>Équité :</b> petit ou grand épargnant, même respect.<br>
-🇨🇩 <b>Patriotisme :</b> faire avancer le Congo par les Congolais.</p></details>
-<details><summary>📋 Notre état des besoins</summary>
-<p>Local, ordinateurs, internet stable, serveur sécurisé, Mobile Money officiel, fonds de démarrage, agents de terrain, accompagnement juridique et comptable en RDC.</p></details>
-<details><summary>⚠️ Nos difficultés</summary>
-<p>Manque de fonds, méfiance à cause des arnaques, suivi des commerçants, retards possibles, démarches officielles. Nous commençons petit et avec prudence.</p></details>
-<details><summary>🤝 Appel aux investisseurs</summary>
-<p>Visitez, posez vos questions, vérifiez, commencez petit. Investir comporte toujours un risque, aucun gain n'est garanti.</p></details>
-<div class="alerte"><b>⚠️ Sécurité :</b> Ne partage jamais ton PIN, même avec un agent.</div>
-<button onclick="afficher('pageEpargne')">💰 Épargne Ouverte / Fermée - Calcul automatique</button>
-<button class="bleu" onclick="afficher('pageVisite')">👀 Menu Visite - Demander un code</button>
-<button onclick="afficher('pageInscription')">🆕 Je suis nouveau - M'inscrire</button>
-<button class="orange" onclick="afficher('pageConnexion')">👤 J'ai déjà un compte - Me connecter</button>
-<button class="rouge" onclick="afficher('pageSecurite')">🛡️ Sécurité - Reconnaître les arnaques</button>
-<button class="noir" onclick="afficher('pageAdminLogin')">👑 Espace Administrateur</button>
-</div>
+    <span class="badge">
+        Société en cours de création
+    </span>
+</header>
 
-<div class="card" id="pageEpargne">
-<h2>💰 Les 2 types d'épargne</h2>
-<p>🟢 <b>Épargne Ouverte :</b> retrait flexible. Partage de l'intérêt : <b>50% investisseur / 50% société</b>.</p>
-<p>🔒 <b>Épargne Fermée :</b> argent bloqué, retrait <b>après 1 année</b>. Taux plus élevé. Partage de l'intérêt : <b>55% investisseur / 45% société</b>.</p>
-<label><b>Type d'épargne</b></label>
-<select id="typeEpargnePublic" onchange="calculerEpargnePublic()">
-<option value="ouverte">🟢 Épargne Ouverte - retrait flexible - 50% / 50%</option>
-<option value="fermee">🔒 Épargne Fermée - retrait après 1 an - 55% / 45%</option>
-</select>
-<label><b>Activité financée</b></label>
-<select id="categorieEpargnePublic" onchange="calculerEpargnePublic()">
-<option value="30">Commerce rapide - intérêt total 30%</option>
-<option value="15">Alimentation - intérêt total 15%</option>
-<option value="10">Artisans - intérêt total 10%</option>
-<option value="20">Agriculture - intérêt total 20%</option>
-</select>
-<label><b>Montant à épargner (CDF)</b></label>
-<input id="montantEpargnePublic" type="number" placeholder="Ex : 100000" oninput="calculerEpargnePublic()">
-<div class="resultat">
-<p>Type choisi : <b id="afficheTypePublic">🟢 Épargne Ouverte</b></p>
-<p>Tu déposes : <b id="afficheDepotPublic">0 CDF</b></p>
-<p>Intérêt total : <b id="afficheInteretPublic">0 CDF</b></p>
-<p>👤 Ta part investisseur : <b id="affichePartInvestisseurPublic">0 CDF</b></p>
-<p>🏢 Part société BINTU KaZi : <b id="affichePartSocietePublic">0 CDF</b></p>
-<p>💵 Tu recevras : <b id="afficheTotalPublic">0 CDF</b></p>
-<p>📅 Retrait : <b id="afficheRetraitPublic">Flexible</b></p>
-</div>
-<div class="alerte">⚠️ Calcul à titre d'exemple. Investir comporte un risque, aucun gain n'est garanti. Pour l'Épargne Fermée, le retrait se fait après 1 année, à la date d'échéance.</div>
-<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour à l'accueil</button>
-</div>
+<main class="container">
 
-<div class="card" id="pageVisite">
-<h2>👀 Espace Visite</h2>
-<input id="nomVisiteur" placeholder="Nom complet">
-<input id="paysVisiteur" placeholder="Pays / Country">
-<input id="telVisiteur" placeholder="WhatsApp +243...">
-<button class="orange" onclick="demanderCodeVisite()">📩 Demander un code sur WhatsApp</button>
-<div class="succes">✅ Bonne visite chez BINTU KaZi. Fonctionnalités nationales pour toutes les provinces de la RDC, et internationales pour la diaspora.</div>
-<button onclick="afficher('pageInscription')">Inscription / Register ➜</button>
-<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour à l'accueil</button>
-</div>
+    <section class="card">
+        <h2>Qui sommes-nous ?</h2>
 
-<div class="card" id="pageSecurite">
-<h2>🛡️ Sécurité BINTU KaZi</h2>
-<div class="danger"><b>🔴 Règle n°1 :</b> Un vrai agent BINTU KaZi ne te demandera JAMAIS ton PIN, ni un code reçu par SMS.</div>
-<p><b>✅ Le seul lien officiel :</b><br>wotobenjamin20-png.github.io/bintu-kazi</p>
-<p><b>🚨 C'est une arnaque si :</b><br>
-- On te demande ton PIN ou un code<br>
-- On te presse d'envoyer vite l'argent<br>
-- Le numéro n'est pas le numéro officiel affiché ici<br>
-- On te promet un gain garanti et rapide</p>
-<p><b>Que faire ?</b><br>Ne réponds pas, fais une capture d'écran, et signale-le à l'administration sur WhatsApp avec le bouton vert en bas.</p>
-<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour à l'accueil</button>
-</div>
+        <p>
+        BINTU KaZi est une initiative entrepreneuriale portée
+        par une société en cours de création en République
+        démocratique du Congo.
+        </p>
 
-<div class="card" id="pageInscription">
-<h2>🔐 Inscription sécurisée</h2>
-<input id="nom" placeholder="Nom complet">
-<input id="tel" placeholder="WhatsApp +243...">
-<input id="email" type="email" placeholder="Email">
-<input id="pin" type="password" inputmode="numeric" placeholder="PIN 6 chiffres" maxlength="6">
-<button onclick="inscrire()">Créer mon compte</button>
-<p id="erreurInscription" style="color:red;font-weight:bold"></p>
-<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
-</div>
+        <p>
+        Elle est née de la volonté de développer une plateforme
+        numérique orientée vers la promotion de l'épargne,
+        l'accompagnement des initiatives entrepreneuriales et
+        la digitalisation des services économiques.
+        </p>
 
-<div class="card" id="pageConnexion">
-<h2>👤 Me connecter</h2>
-<input id="telConnexion" placeholder="+243991234567">
-<input id="pinConnexion" type="password" inputmode="numeric" placeholder="PIN 6 chiffres" maxlength="6">
-<button onclick="connecter()">Se connecter</button>
-<button class="gris" onclick="pinOublie()">🔑 PIN oublié ?</button>
-<p id="erreurConnexion" style="color:red;font-weight:bold"></p>
-<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
-</div>
+        <p>
+        À travers les technologies numériques, BINTU KaZi
+        ambitionne de proposer des solutions accessibles,
+        transparentes et adaptées aux réalités économiques
+        africaines.
+        </p>
+    </section>
 
-<div class="card" id="pageAttente">
-<h2>⏳ Vérification</h2>
-<div class="alerte">Ton compte est en attente de vérification par l'administration. Ne dépose pas encore d'argent.</div>
-<button class="rouge" onclick="deconnecter()">Se déconnecter</button>
-</div>
+    <section class="card">
+        <h2>Notre fondateur</h2>
 
-<div class="card" id="pageBloque">
-<h2>🚫 Accès bloqué</h2>
-<div class="danger"><b>Ton compte a été bloqué par l'administration</b> pour activité suspecte ou non-respect des règles. Tu ne peux plus te connecter avec ce compte. Contacte l'administration sur WhatsApp pour expliquer ta situation.</div>
-<button class="orange" onclick="window.open('https://wa.me/243987594935?text=Bonjour%20BINTU%20KaZi%2C%20mon%20compte%20est%20bloqu%C3%A9','_blank')">📲 Contacter l'administration</button>
-<button class="rouge" onclick="deconnecter()">Se déconnecter</button>
-</div>
+        <div class="founder">
+            <h3>WOTO WOTO Benjamin</h3>
 
-<div class="card" id="pageUser">
-<div class="annonce" id="annonceGenerale"></div>
-<div class="succes" id="messageBienvenue"></div>
-<h2>Bonjour <span id="nomUser"></span> ✅</h2>
-<h3>Solde : <span id="solde">0</span> CDF</h3>
-<button class="orange" onclick="ouvrirNotifications()">🔔 Notifications <span class="badge" id="badgeNotif">3</span></button>
-<div id="menuNotifications"></div>
+            <strong>Fondateur et initiateur de BINTU KaZi</strong>
 
-<h2>📜 Mes investissements</h2>
-<div id="historique"><p>Chargement...</p></div>
+            <br><br>
 
-<h2>💰 Calcule ton investissement</h2>
-<label><b>Type d'épargne</b></label>
-<select id="typeEpargne" onchange="calculer()">
-<option value="ouverte">🟢 Épargne Ouverte - retrait flexible - 50% / 50%</option>
-<option value="fermee">🔒 Épargne Fermée - retrait après 1 an - 55% / 45%</option>
-</select>
-<select id="categorie" onchange="calculer()">
-<option value="30|30|Commerce rapide">Commerce rapide - 30 jours</option>
-<option value="15|30|Alimentation">Alimentation - 30 jours</option>
-<option value="10|45|Artisans">Artisans - 45 jours</option>
-<option value="20|90|Agriculture">Agriculture - 90 jours</option>
-</select>
-<input id="montantInvesti" type="number" placeholder="Montant à investir (CDF)" oninput="calculer()">
-<div class="resultat">
-<p>Type d'épargne : <b id="afficheType">🟢 Épargne Ouverte</b></p>
-<p>Tu investis : <b id="afficheMontant">0 CDF</b></p>
-<p>Intérêt total : <b id="afficheInteret">0 CDF</b></p>
-<p>Ta part d'intérêt : <b id="afficheBenefice">0 CDF</b></p>
-<p>Part entreprise : <b id="afficheEntreprise">0 CDF</b></p>
-<p>Tu recevras à l'échéance : <b id="afficheTotal">0 CDF</b></p>
-<p>Date d'échéance / retrait : <b id="afficheDate">-</b></p>
-</div>
-<label><input type="checkbox" id="cgu" onchange="verifier()"> J'accepte les Conditions Générales d'Utilisation</label><br>
-<label><input type="checkbox" id="confidentialite" onchange="verifier()"> J'accepte la Politique de Confidentialité</label><br>
-<button id="btnInvestir" disabled onclick="investir()">Investir</button>
+            <p>
+            Benjamin Woto, de son nom complet WOTO WOTO Benjamin,
+            est un entrepreneur et initiateur de projets numériques
+            originaire de la République démocratique du Congo.
+            </p>
 
-<h2>📝 Demande de financement</h2>
-<input id="nomDemandeur" placeholder="Nom complet">
-<input id="paysDemandeur" placeholder="Pays">
-<input id="provinceDemandeur" placeholder="Province">
-<input id="chefferieDemandeur" placeholder="Chefferie / Commune">
-<input id="localiteDemandeur" placeholder="Localité / Quartier">
-<input id="telDemandeur" placeholder="Numéro de téléphone / WhatsApp">
-<input id="adressePro" placeholder="Adresse professionnelle">
-<select id="categorieDemande">
-<option>Commerce rapide</option><option>Alimentation</option>
-<option>Artisans</option><option>Agriculture</option>
-</select>
-<input id="montantDemande" type="number" placeholder="Montant demandé (CDF)">
-<p>Prépare tes pièces : carte d'électeur, passeport, photo passeport, photo de ta boutique. Tu les enverras sur WhatsApp, jamais sur le site.</p>
-<label><input type="checkbox" id="empreinte"> 👆 Je m'engage à donner mon empreinte digitale chez l'agent BINTU KaZi</label><br>
-<button onclick="envoyerDemande()">Envoyer ma demande</button>
-<button class="orange" onclick="envoyerPieces()">📲 Envoyer mes pièces sur WhatsApp</button>
-<button class="rouge" onclick="deconnecter()">Se déconnecter</button>
-</div>
+            <p>
+            Né le 4 avril 1992 à Misumba, dans le territoire de
+            Mweka, province du Kasaï, il est le fils de Woto et
+            de Mbombo Bozi.
+            </p>
 
-<div class="card" id="pageAdminLogin">
-<h2>👑 Administrateur</h2>
-<input id="emailAdmin" type="email" placeholder="Email administrateur">
-<input id="mdpAdmin" type="password" placeholder="Mot de passe">
-<button class="noir" onclick="connecterAdmin()">Entrer</button>
-<button class="gris" onclick="mdpAdminOublie()">🔑 Mot de passe oublié ?</button>
-<button class="gris" onclick="afficher('pageAccueil')">⬅ Retour</button>
-</div>
+            <p>
+            Son parcours est marqué par un intérêt particulier
+            pour l'entrepreneuriat, les technologies numériques,
+            les droits humains et le développement communautaire.
+            </p>
 
-<div class="card" id="pageAdmin">
-<h2>👑 Menu Administrateur</h2>
-<h3>📢 Message important pour tous les utilisateurs</h3>
-<textarea id="texteAnnonce" rows="3" placeholder="Ex : ⚠️ Demain maintenance de 8h à 10h, ne déposez pas d'argent"></textarea>
-<button class="orange" onclick="publierAnnonce()">📢 Publier pour tout le monde</button>
-<button class="gris" onclick="effacerAnnonce()">🗑️ Effacer le message général</button>
-<hr>
-<button onclick="chargerAdmin()">🔄 Charger les utilisateurs, demandes et opérations</button>
-<div id="listeAdmin"></div>
-<button class="rouge" onclick="deconnecter()">Se déconnecter</button>
-</div>
+            <p>
+            Convaincu du potentiel des nouvelles technologies
+            dans la transformation économique de l'Afrique,
+            il développe BINTU KaZi avec l'ambition de contribuer
+            à la modernisation des pratiques d'épargne et à
+            l'accompagnement des initiatives économiques.
+            </p>
+        </div>
+    </section>
 
-<a class="whatsapp" href="https://wa.me/243987594935?text=Bonjour%20BINTU%20KaZi" target="_blank">💬</a>
+    <section class="card">
+        <h2>Notre vision</h2>
 
-<script>
-const traductions={
-fr:{slogan:"Nos valeurs, notre force. Confiance, Travail, Transparence.",bienvenue:"👋 Bienvenue chez BINTU KaZi",intro:"Dès 10.000 CDF, ton épargne peut financer de vrais commerçants en RDC et depuis la diaspora. Investir comporte un risque, aucun gain n'est garanti."},
-en:{slogan:"Our values, our strength. Trust, Work, Transparency.",bienvenue:"👋 Welcome to BINTU KaZi",intro:"From 10,000 CDF, your savings can fund real traders in the DRC and from the diaspora. Investing involves risk, no gain is guaranteed."},
-ln:{slogan:"Bizaleli na biso, nguya na biso. Bondimi, Mosala, Polele.",bienvenue:"👋 Boyei malamu na BINTU KaZi",intro:"Banda 10.000 CDF, mbongo na yo ekoki kosunga ba commerçants ya solo na RDC mpe na diaspora. Investir ezali na risque, gain ezali garanti te."},
-sw:{slogan:"Maadili yetu, nguvu yetu. Uaminifu, Kazi, Uwazi.",bienvenue:"👋 Karibu BINTU KaZi",intro:"Kuanzia 10.000 CDF, akiba yako inaweza kufadhili wafanyabiashara halisi RDC na diaspora. Kuwekeza kuna hatari, hakuna faida iliyohakikishwa."},
-kg:{slogan:"Bizaleli na beto, ngolo na beto. Kwikila, Kisalu, Polele.",bienvenue:"👋 Mbote na BINTU KaZi",intro:"Banda 10.000 CDF, mbongo na nge lenda sadisa ba commerçants ya kieleka na RDC mpi na diaspora. Investir kele na risque, gain kele garanti ve."},
-ts:{slogan:"Bikalilu bietu, bukole buetu. Ditabuja, Mudimu, Polele.",bienvenue:"👋 Ditaba dilenga ku BINTU KaZi",intro:"Tshibangila ku 10.000 CDF, makuta ebe adi mua kukuatshisha ba commerçants ba bushuwa mu RDC ne mu diaspora. Investir udi ne risque, gain kadi garanti to."}
-};
-function changerLangue(){
- let t=traductions[document.getElementById('langue').value];
- document.getElementById('tSlogan').innerText=t.slogan;
- document.getElementById('tBienvenue').innerText=t.bienvenue;
- document.getElementById('tIntro').innerText=t.intro;
- localStorage.setItem('langueBintu',document.getElementById('langue').value);
-}
-function calculerEpargnePublic(){
- let type=document.getElementById('typeEpargnePublic').value;
- let taux=Number(document.getElementById('categorieEpargnePublic').value);
- let montant=Number(document.getElementById('montantEpargnePublic').value)||0;
- let interet=montant*taux/100;
- let partI,partS,retrait,nomType;
- if(type=="fermee"){
-   partI=interet*55/100; partS=interet*45/100;
-   nomType="🔒 Épargne Fermée - 55% / 45%";
-   let d=new Date(); d.setFullYear(d.getFullYear()+1);
-   retrait="Après 1 an, le "+d.toLocaleDateString('fr-FR');
- }else{
-   partI=interet*50/100; partS=interet*50/100;
-   nomType="🟢 Épargne Ouverte - 50% / 50%";
-   retrait="Flexible";
- }
- document.getElementById('afficheTypePublic').innerText=nomType;
- document.getElementById('afficheDepotPublic').innerText=montant.toLocaleString()+" CDF";
- document.getElementById('afficheInteretPublic').innerText=interet.toLocaleString()+" CDF ("+taux+"%)";
- document.getElementById('affichePartInvestisseurPublic').innerText=partI.toLocaleString()+" CDF";
- document.getElementById('affichePartSocietePublic').innerText=partS.toLocaleString()+" CDF";
- document.getElementById('afficheTotalPublic').innerText=(montant+partI).toLocaleString()+" CDF";
- document.getElementById('afficheRetraitPublic').innerText=retrait;
-}
-function demanderCodeVisite(){
- let nom=document.getElementById('nomVisiteur').value;
- let pays=document.getElementById('paysVisiteur').value;
- let tel=document.getElementById('telVisiteur').value;
- if(nom==""||tel.length<9){alert("Nom / WhatsApp");return;}
- window.open("https://wa.me/243987594935?text="+encodeURIComponent("Bonjour BINTU KaZi, je suis "+nom+" ("+pays+"), "+tel+". Je demande un code visite."),"_blank");
-}
-window.addEventListener('load',function(){
- let l=localStorage.getItem('langueBintu');
- if(l){document.getElementById('langue').value=l;changerLangue();}
- calculerEpargnePublic();
-});
-</script>
+        <p>
+        Devenir une plateforme numérique reconnue pour ses
+        solutions d'organisation de l'épargne et
+        d'accompagnement entrepreneurial en République
+        démocratique du Congo et progressivement en Afrique.
+        </p>
+    </section>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    <section class="card">
+        <h2>Notre mission</h2>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",
-  authDomain: "bintu-kazi-eb19e.firebaseapp.com",
-  projectId: "bintu-kazi-eb19e",
-  storageBucket: "bintu-kazi-eb19e.firebasestorage.app",
-  messagingSenderId: "1046998295688",
-  appId: "1:1046998295688:web:61dc1fbd1ae57cc8cdeb3d",
-  measurementId: "G-984X2R0PTR"
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const EMAIL_ADMIN = "wotobenjamin20@gmail.com";
-const NUMERO_ADMIN = "243987594935";
-const TAUX = {"Commerce rapide":30,"Alimentation":15,"Artisans":10,"Agriculture":20};
-let profil = null;
-let annonceTexte = "";
-let messagesPerso = [];
+        <p>
+        Mettre les technologies numériques au service de
+        l'inclusion économique, de l'organisation financière
+        et du développement des initiatives entrepreneuriales.
+        </p>
+    </section>
 
-function echapper(t){
-  return String(t ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-}
-function montrerChargement(){ document.getElementById('chargement').style.display='flex'; }
-function cacherChargement(){ document.getElementById('chargement').style.display='none'; }
-function pourcentageInvestisseur(type){ return type==="fermee" ? 55 : 50; }
-function nomTypeEpargne(type){ return type==="fermee" ? "🔒 Épargne Fermée" : "🟢 Épargne Ouverte"; }
+    <section class="card">
+        <h2>Nos valeurs</h2>
 
-window.afficher = function(id){
-  document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
-};
+        <ul>
+            <li>Transparence</li>
+            <li>Responsabilité</li>
+            <li>Innovation</li>
+            <li>Confiance</li>
+            <li>Accessibilité</li>
+            <li>Engagement entrepreneurial</li>
+        </ul>
+    </section>
 
-window.inscrire = async function(){
-  let nom = document.getElementById('nom').value.trim();
-  let tel = document.getElementById('tel').value.trim();
-  let email = document.getElementById('email').value.trim();
-  let pin = document.getElementById('pin').value.trim();
-  if(nom.length<2 || tel.length<9 || !email.includes('@') || pin.length!==6){
-    document.getElementById('erreurInscription').innerText = "⚠️ Vérifie le nom, le numéro, l'email et le PIN de 6 chiffres.";
-    return;
-  }
-  montrerChargement();
-  try{
-    let cred = await createUserWithEmailAndPassword(auth, email, pin);
-    await setDoc(doc(db,"utilisateurs",cred.user.uid),{
-      nom:nom, telephone:tel, email:email,
-      latitude:null, longitude:null,
-      statut:"en_attente_verification", solde:0,
-      dateInscription:serverTimestamp()
-    });
-    await setDoc(doc(db,"annuaire",tel),{email:email});
-    cacherChargement();
-    alert("Compte créé. En attente de vérification.");
-  }catch(e){ cacherChargement(); document.getElementById('erreurInscription').innerText = "⚠️ " + e.message; }
-};
+    <section class="card">
+        <h2>Nos ambitions</h2>
 
-window.connecter = async function(){
-  let bloqueJusqua = Number(localStorage.getItem('blocageConnexion')||0);
-  if(Date.now() < bloqueJusqua){
-    let minutes = Math.ceil((bloqueJusqua - Date.now())/60000);
-    alert("🚫 Trop de tentatives incorrectes. Connexion bloquée sur cet appareil encore " + minutes + " minute(s).");
-    return;
-  }
-  let tel = document.getElementById('telConnexion').value.trim();
-  let pin = document.getElementById('pinConnexion').value.trim();
-  montrerChargement();
-  try{
-    let annuaire = await getDoc(doc(db,"annuaire",tel));
-    if(!annuaire.exists()) throw new Error("Numéro inconnu");
-    await signInWithEmailAndPassword(auth, annuaire.data().email, pin);
-    localStorage.removeItem('tentativesPin');
-  }catch(e){
-    cacherChargement();
-    let tentatives = Number(localStorage.getItem('tentativesPin')||0) + 1;
-    localStorage.setItem('tentativesPin', tentatives);
-    if(tentatives >= 5){
-      localStorage.setItem('blocageConnexion', Date.now() + 15*60000);
-      localStorage.removeItem('tentativesPin');
-      document.getElementById('erreurConnexion').innerText = "🚫 5 PIN incorrects. Connexion bloquée 15 minutes sur cet appareil.";
-    }else{
-      document.getElementById('erreurConnexion').innerText = "⚠️ Numéro ou PIN incorrect. Tentative " + tentatives + "/5. Après 5 erreurs, la connexion sera bloquée.";
-    }
-  }
-};
+        <ul>
+            <li>Développer des outils numériques de gestion de l'épargne.</li>
+            <li>Proposer des solutions de suivi des opérations financières.</li>
+            <li>Accompagner les initiatives entrepreneuriales.</li>
+            <li>Faciliter l'accès aux outils numériques sur téléphone.</li>
+            <li>Développer des partenariats économiques.</li>
+        </ul>
+    </section>
 
-window.pinOublie = async function(){
-  let tel = document.getElementById('telConnexion').value.trim();
-  if(tel.length<9){ alert("Écris d'abord ton numéro +243..."); return; }
-  montrerChargement();
-  try{
-    let annuaire = await getDoc(doc(db,"annuaire",tel));
-    if(!annuaire.exists()) throw new Error("Numéro inconnu");
-    await sendPasswordResetEmail(auth, annuaire.data().email);
-    cacherChargement();
-    alert("📧 Un lien de réinitialisation a été envoyé à ton email. Ouvre-le pour choisir un nouveau PIN de 6 chiffres.");
-  }catch(e){ cacherChargement(); alert("🔴 Numéro inconnu ou erreur : " + e.message); }
-};
+    <section class="card">
+        <h2>Notre engagement</h2>
 
-window.connecterAdmin = async function(){
-  montrerChargement();
-  try{
-    await signInWithEmailAndPassword(auth,
-      document.getElementById('emailAdmin').value.trim(),
-      document.getElementById('mdpAdmin').value);
-  }catch(e){ cacherChargement(); alert("🔴 Email ou mot de passe incorrect"); }
-};
+        <p>
+        Nous voulons construire une initiative durable,
+        fondée sur la confiance, la transparence et la
+        responsabilité.
+        </p>
 
-window.mdpAdminOublie = async function(){
-  let email = document.getElementById('emailAdmin').value.trim();
-  if(!email.includes('@')){ alert("Écris d'abord ton email administrateur"); return; }
-  montrerChargement();
-  try{
-    await sendPasswordResetEmail(auth, email);
-    cacherChargement();
-    alert("📧 Lien envoyé à " + email + ". Ouvre ta boîte email pour changer ton mot de passe.");
-  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
-};
+        <p>
+        La protection des utilisateurs, la sécurité des données
+        et le respect des obligations légales constituent
+        des priorités dans le développement de notre projet.
+        </p>
+    </section>
 
-window.deconnecter = async function(){ montrerChargement(); await signOut(auth); location.reload(); };
+</main>
 
-onAuthStateChanged(auth, async function(user){
-  if(!user){ cacherChargement(); return; }
-  if(user.email === EMAIL_ADMIN){
-    try{
-      let a = await getDoc(doc(db,"annonces","general"));
-      if(a.exists()) document.getElementById('texteAnnonce').value = a.data().texte || "";
-    }catch(e){}
-    cacherChargement(); afficher('pageAdmin'); return;
-  }
-  let snap = await getDoc(doc(db,"utilisateurs",user.uid));
-  if(!snap.exists()){ cacherChargement(); afficher('pageAttente'); return; }
-  profil = snap.data();
-  if(profil.statut === "bloque"){ cacherChargement(); afficher('pageBloque'); return; }
-  if(profil.statut !== "verifie"){ cacherChargement(); afficher('pageAttente'); return; }
+<footer>
+    <h3>BINTU KaZi</h3>
 
-  try{
-    let a = await getDoc(doc(db,"annonces","general"));
-    if(a.exists() && a.data().texte){
-      annonceTexte = a.data().texte;
-      let div = document.getElementById('annonceGenerale');
-      div.innerHTML = "📢 <b>Message important de l'administration</b><br>" + echapper(annonceTexte);
-      div.style.display = 'block';
-    }
-    let q = query(collection(db,"messages"), where("uid","==",user.uid));
-    let msgs = await getDocs(q);
-    messagesPerso = [];
-    msgs.forEach(d=>messagesPerso.push(d.data().texte));
+    <p>L'innovation au service des ambitions économiques.</p>
 
-    let qo = query(collection(db,"operations"), where("uid","==",user.uid));
-    let ops = await getDocs(qo);
-    let histo = "";
-    if(ops.empty) histo = "<p>Aucun investissement pour le moment.</p>";
-    ops.forEach(d=>{ let x=d.data();
-      let taux = TAUX[x.typeInvestisseur] || 0;
-      let pct = pourcentageInvestisseur(x.typeEpargne);
-      let part = x.montant * taux / 100 * pct / 100;
-      let dateTxt = "-";
-      if(x.dateOperation && x.dateOperation.toDate){
-        let debut = x.dateOperation.toDate();
-        let echeance = new Date(debut);
-        if(x.typeEpargne==="fermee") echeance.setFullYear(echeance.getFullYear()+1);
-        else echeance.setDate(echeance.getDate() + (x.duree||0));
-        dateTxt = debut.toLocaleDateString('fr-FR') + " → échéance / retrait " + echeance.toLocaleDateString('fr-FR');
-      }
-      histo += "<div class='succes'><b>" + nomTypeEpargne(x.typeEpargne) + "</b><br><b>" + echapper(x.typeInvestisseur) + "</b> : " + x.montant.toLocaleString() + " CDF / " + x.duree + " jours<br>"
-        + "Ta part d'intérêt (" + pct + "%) : " + part.toLocaleString() + " CDF<br>"
-        + "Tu recevras : <b>" + (x.montant+part).toLocaleString() + " CDF</b><br>"
-        + dateTxt + "<br>Statut : <b>" + echapper(x.statut) + "</b></div>";
-    });
-    document.getElementById('historique').innerHTML = histo;
-  }catch(e){}
+    <p>
+        Fondateur : <strong>WOTO WOTO Benjamin</strong>
+    </p>
 
-  document.getElementById('nomUser').innerText = profil.nom;
-  document.getElementById('solde').innerText = (profil.solde||0).toLocaleString();
-  document.getElementById('badgeNotif').innerText = 3 + messagesPerso.length + (annonceTexte ? 1 : 0);
-  document.getElementById('messageBienvenue').innerHTML =
-    "🎉 <b>Bienvenue " + echapper(profil.nom) + " !</b><br>Ton compte BINTU KaZi est vérifié et actif. Bonne journée !";
-  cacherChargement();
-  afficher('pageUser');
-});
+    <p>République démocratique du Congo</p>
 
-window.ouvrirNotifications = function(){
-  let menu = document.getElementById('menuNotifications');
-  if(menu.style.display === 'block'){ menu.style.display='none'; return; }
-  let html = "";
-  if(annonceTexte) html += "<div class='notif'>📢 <b>Message important</b><br>" + echapper(annonceTexte) + "</div>";
-  messagesPerso.forEach(t=>{
-    html += "<div class='notif perso'>✉️ <b>Message de l'administration pour toi</b><br>" + echapper(t) + "</div>";
-  });
-  html += "<div class='notif'>🎉 <b>Bienvenue chez BINTU KaZi</b><br>Ton compte est vérifié et actif.</div>"
-    + "<div class='notif'>💰 <b>Ton solde actuel</b><br>" + (profil.solde||0).toLocaleString() + " CDF</div>"
-    + "<div class='notif'>🔐 <b>Sécurité</b><br>Ne partage jamais ton PIN, même avec un agent.</div>";
-  menu.innerHTML = html;
-  menu.style.display = 'block';
-  document.getElementById('badgeNotif').style.display = 'none';
-};
+    <small>Société en cours de création.</small>
+</footer>
 
-window.publierAnnonce = async function(){
-  let texte = document.getElementById('texteAnnonce').value.trim();
-  if(texte.length<3){ alert("Écris d'abord ton message"); return; }
-  montrerChargement();
-  try{
-    await setDoc(doc(db,"annonces","general"),{texte:texte, date:serverTimestamp()});
-    cacherChargement();
-    alert("📢 Message publié. Tous les utilisateurs vérifiés le verront à leur prochaine connexion.");
-  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
-};
-
-window.effacerAnnonce = async function(){
-  montrerChargement();
-  try{
-    await setDoc(doc(db,"annonces","general"),{texte:"", date:serverTimestamp()});
-    document.getElementById('texteAnnonce').value = "";
-    cacherChargement();
-    alert("🗑️ Message général effacé.");
-  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
-};
-
-window.envoyerMessagePerso = async function(uid, nom){
-  let texte = prompt("✉️ Message pour " + nom + " uniquement :");
-  if(!texte || texte.trim().length<2) return;
-  montrerChargement();
-  try{
-    await addDoc(collection(db,"messages"),{
-      uid:uid, nom:nom, texte:texte.trim(), date:serverTimestamp()
-    });
-    cacherChargement();
-    alert("✉️ Message envoyé à " + nom);
-  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
-};
-
-window.calculer = function(){
-  let type = document.getElementById('typeEpargne').value;
-  let [taux,jours] = document.getElementById('categorie').value.split('|').map(Number);
-  let montant = Number(document.getElementById('montantInvesti').value)||0;
-  let interetTotal = montant*taux/100;
-  let pctI = pourcentageInvestisseur(type);
-  let pctS = 100 - pctI;
-  let partInvestisseur = interetTotal*pctI/100;
-  let partEntreprise = interetTotal*pctS/100;
-  let date = new Date();
-  if(type==="fermee") date.setFullYear(date.getFullYear()+1);
-  else date.setDate(date.getDate()+jours);
-  document.getElementById('afficheType').textContent = nomTypeEpargne(type) + " - " + pctI + "% / " + pctS + "%";
-  document.getElementById('afficheMontant').textContent = montant.toLocaleString()+" CDF";
-  document.getElementById('afficheInteret').textContent = interetTotal.toLocaleString()+" CDF ("+taux+"%)";
-  document.getElementById('afficheBenefice').textContent = partInvestisseur.toLocaleString()+" CDF ("+pctI+"%)";
-  document.getElementById('afficheEntreprise').textContent = partEntreprise.toLocaleString()+" CDF ("+pctS+"%)";
-  document.getElementById('afficheTotal').textContent = (montant+partInvestisseur).toLocaleString()+" CDF";
-  document.getElementById('afficheDate').textContent = type==="fermee"
-    ? "Après 1 an, le " + date.toLocaleDateString('fr-FR')
-    : date.toLocaleDateString('fr-FR') + " (retrait flexible)";
-};
-
-window.verifier = function(){
-  document.getElementById('btnInvestir').disabled =
-    !(document.getElementById('cgu').checked && document.getElementById('confidentialite').checked);
-};
-
-window.investir = async function(){
-  let type = document.getElementById('typeEpargne').value;
-  let [taux,jours,nomCategorie] = document.getElementById('categorie').value.split('|');
-  let montant = Number(document.getElementById('montantInvesti').value)||0;
-  if(montant<10000){ alert("Minimum 10.000 CDF"); return; }
-  let duree = type==="fermee" ? 365 : Number(jours);
-  montrerChargement();
-  try{
-    await addDoc(collection(db,"operations"),{
-      uid:auth.currentUser.uid,
-      nomInvestisseur:profil.nom,
-      telephoneInvestisseur:profil.telephone,
-      typeOperation:"investissement",
-      typeEpargne:type,
-      pourcentageInvestisseur:pourcentageInvestisseur(type),
-      pourcentageSociete:100-pourcentageInvestisseur(type),
-      typeInvestisseur:nomCategorie,
-      moyenPaiement:"a_definir",
-      montant:montant, devise:"CDF", duree:duree,
-      statut:"en_attente_validation",
-      dateOperation:serverTimestamp()
-    });
-    cacherChargement();
-    alert(type==="fermee"
-      ? "🔒 Épargne Fermée enregistrée. Retrait après 1 année. L'administrateur va te contacter pour le paiement."
-      : "🟢 Épargne Ouverte enregistrée. L'administrateur va te contacter pour le paiement.");
-  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
-};
-
-window.envoyerDemande = async function(){
-  if(!document.getElementById('empreinte').checked){ alert("Coche l'empreinte digitale"); return; }
-  montrerChargement();
-  try{
-    await addDoc(collection(db,"demandes"),{
-      uid:auth.currentUser.uid,
-      nom:document.getElementById('nomDemandeur').value,
-      pays:document.getElementById('paysDemandeur').value,
-      province:document.getElementById('provinceDemandeur').value,
-      chefferie:document.getElementById('chefferieDemandeur').value,
-      localite:document.getElementById('localiteDemandeur').value,
-      telephone:document.getElementById('telDemandeur').value,
-      adressePro:document.getElementById('adressePro').value,
-      categorie:document.getElementById('categorieDemande').value,
-      montantDemande:Number(document.getElementById('montantDemande').value)||0,
-      statut:"en_attente", piecesVerifiees:false,
-      dateDemande:serverTimestamp()
-    });
-    cacherChargement();
-    alert("Demande envoyée. Envoie maintenant tes pièces sur WhatsApp.");
-  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
-};
-
-window.envoyerPieces = function(){
-  let nom = document.getElementById('nomDemandeur').value;
-  let tel = document.getElementById('telDemandeur').value;
-  let texte = encodeURIComponent("Bonjour BINTU KaZi, je suis "+nom+" ("+tel+"). Voici mes pièces : carte d'électeur, passeport, photo passeport et photo de ma boutique.");
-  window.open("https://wa.me/"+NUMERO_ADMIN+"?text="+texte,"_blank");
-};
-
-window.changerStatut = async function(uid, statut){
-  montrerChargement();
-  try{
-    await updateDoc(doc(db,"utilisateurs",uid),{statut:statut});
-    cacherChargement();
-    alert("✅ Statut changé : " + statut);
-    chargerAdmin();
-  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
-};
-
-window.supprimerUtilisateur = async function(uid, nom, telephone){
-  if(!confirm("🗑️ Supprimer définitivement l'utilisateur " + nom + " ?")) return;
-  if(!confirm("⚠️ Dernière confirmation : cette action est irréversible. Continuer ?")) return;
-  montrerChargement();
-  try{
-    await deleteDoc(doc(db,"utilisateurs",uid));
-    if(telephone) await deleteDoc(doc(db,"annuaire",telephone));
-    cacherChargement();
-    alert("🗑️ Utilisateur " + nom + " supprimé.");
-    chargerAdmin();
-  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
-};
-
-window.chargerAdmin = async function(){
-  montrerChargement();
-  try{
-    let html = "<h3>👥 Utilisateurs</h3>";
-    let utilisateurs = await getDocs(collection(db,"utilisateurs"));
-    utilisateurs.forEach(d=>{ let x=d.data();
-      html += "<div class='alerte'><b>"+echapper(x.nom)+"</b> - "+echapper(x.telephone)+"<br>"+echapper(x.email)+"<br>Statut : <b>"+echapper(x.statut)+"</b> | Solde : "+(x.solde||0)+" CDF";
-      if(x.statut !== "verifie" && x.statut !== "bloque"){
-        html += "<button onclick=\"changerStatut('"+d.id+"','verifie')\">✅ Valider cet utilisateur</button>";
-      }
-      if(x.statut === "bloque"){
-        html += "<button onclick=\"changerStatut('"+d.id+"','verifie')\">🔓 Débloquer cet utilisateur</button>";
-      }else{
-        html += "<button class='rouge' onclick=\"changerStatut('"+d.id+"','bloque')\">🚫 Bloquer cet utilisateur</button>";
-      }
-      html += "<button class='bleu' onclick=\"envoyerMessagePerso('"+d.id+"','"+echapper(x.nom).replace(/'/g,"")+"')\">✉️ Message personnel</button>";
-      html += "<button class='rouge' onclick=\"supprimerUtilisateur('"+d.id+"','"+echapper(x.nom).replace(/'/g,"")+"','"+echapper(x.telephone).replace(/'/g,"")+"')\">🗑️ Supprimer cet utilisateur</button>";
-      html += "</div>";
-    });
-
-    html += "<h3>📝 Demandes de financement</h3>";
-    let demandes = await getDocs(collection(db,"demandes"));
-    demandes.forEach(d=>{ let x=d.data();
-      let taux = TAUX[x.categorie] || 0;
-      let interetTotal = x.montantDemande * taux / 100;
-      let totalRembourser = x.montantDemande + interetTotal;
-      html += "<div class='alerte'><b>"+echapper(x.nom)+"</b> - "+echapper(x.telephone)+"<br>"
-        + echapper(x.province)+", "+echapper(x.chefferie)+", "+echapper(x.localite)+"<br>"
-        + echapper(x.categorie)+" : "+x.montantDemande.toLocaleString()+" CDF<br>"
-        + "Intérêt ("+taux+"%) : "+interetTotal.toLocaleString()+" CDF<br>"
-        + "💵 <b>Total à rembourser par le demandeur : "+totalRembourser.toLocaleString()+" CDF</b><br>"
-        + "Statut : "+echapper(x.statut)+" | Pièces vérifiées : "+x.piecesVerifiees+"</div>";
-    });
-
-    html += "<h3>💰 Opérations des investisseurs</h3>";
-    let operations = await getDocs(collection(db,"operations"));
-    operations.forEach(d=>{ let x=d.data();
-      let taux = TAUX[x.typeInvestisseur] || 0;
-      let pctI = pourcentageInvestisseur(x.typeEpargne);
-      let pctS = 100 - pctI;
-      let interetTotal = x.montant * taux / 100;
-      let partInvestisseur = interetTotal * pctI / 100;
-      let partEntreprise = interetTotal * pctS / 100;
-      let totalRembourser = x.montant + interetTotal;
-      html += "<div class='succes'><b>"+nomTypeEpargne(x.typeEpargne)+"</b><br><b>"+echapper(x.nomInvestisseur)+"</b> - "+echapper(x.telephoneInvestisseur)+"<br>"
-        + echapper(x.typeInvestisseur)+" : "+x.montant.toLocaleString()+" CDF / "+x.duree+" jours<br>"
-        + "Intérêt total ("+taux+"%) : "+interetTotal.toLocaleString()+" CDF<br>"
-        + "👤 Part investisseur ("+pctI+"%) : "+partInvestisseur.toLocaleString()+" CDF<br>"
-        + "🏢 Part entreprise PDG ("+pctS+"%) : "+partEntreprise.toLocaleString()+" CDF<br>"
-        + "💵 <b>Total à rembourser par le demandeur : "+totalRembourser.toLocaleString()+" CDF</b><br>"
-        + "Statut : "+echapper(x.statut)+"</div>";
-    });
-
-    document.getElementById('listeAdmin').innerHTML = html;
-    cacherChargement();
-  }catch(e){ cacherChargement(); alert("🔴 Erreur : " + e.message); }
-};
-</script>
 </body>
 </html>
