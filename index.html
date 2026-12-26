@@ -22,12 +22,15 @@ body{font-family:Georgia,'Times New Roman',serif;background:#f7f7f5;margin:0;pad
 .stats-pro{background:#0a1f3c;border:2px solid #c9a227;border-radius:14px;padding:22px 14px;margin:24px 0;text-align:center}
 .stats-pro h3{color:white;font-family:Georgia,serif;font-weight:normal;letter-spacing:2px;margin:0 0 4px}
 .stats-pro .sous{color:#c9a227;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;margin-bottom:18px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.stat{background:white;border-radius:12px;padding:16px 4px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.stat .symbole{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 8px;background:#c9a227;border:2px solid #0a1f3c;border-radius:50%;font-size:26px}
-.stat b{display:block;font-family:Georgia,serif;font-size:21px;color:#0a1f3c;line-height:1.2}
-.stat span{display:block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#4a5568;font-weight:bold;margin-top:5px;line-height:1.45}
 .stats-pro .pied{color:white;font-style:italic;font-size:13.5px;margin-top:18px}
+.ecran-tv{background:white;border-radius:14px;padding:30px 22px 22px;margin:6px 0 4px;min-height:320px;transition:opacity .5s}
+.tv-symbole{display:flex;align-items:center;justify-content:center;width:96px;height:96px;margin:0 auto 14px;background:#c9a227;border:3px solid #0a1f3c;border-radius:50%;font-size:48px}
+.tv-valeur{font-family:Georgia,serif;font-size:42px;color:#0a1f3c;line-height:1.1}
+.tv-titre{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#c9a227;font-weight:bold;margin:8px 0 14px}
+.tv-utilite{font-size:15.5px;color:#4a5568;line-height:1.75;margin:0 auto;max-width:520px;min-height:82px}
+.tv-points{display:flex;justify-content:center;gap:7px;margin-top:18px}
+.tv-points span{width:9px;height:9px;border-radius:50%;background:#d9d9d9}
+.tv-points span.actif{background:#c9a227;width:26px;border-radius:6px}
 .chrono{background:#8b1e1e;color:white;text-align:center;border-radius:10px;padding:20px 10px;margin:18px 0}
 .chrono .temps{font-family:Georgia,serif;font-size:34px;letter-spacing:2px}
 .chrono .libelle{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.9}
@@ -92,7 +95,40 @@ body *{visibility:hidden}
 .rapport{border:0;margin:0}
 .rapport-pied{position:fixed;bottom:0;left:0;width:100%}
 }
-@media(max-width:600px){.piliers{grid-template-columns:1fr}.header h1{font-size:31px}.stat b{font-size:18px}}
+@media(max-width:600px){.piliers{grid-template-columns:1fr}.header h1{font-size:31px}}
+/* ===== VERSION PC PROFESSIONNELLE ===== */
+@media(min-width:900px){
+body{background:linear-gradient(180deg,#eef1f6 0%,#f7f7f5 420px)}
+.header{padding:64px 22px 84px}
+.header img{width:128px;height:128px}
+.header h1{font-size:54px;letter-spacing:6px}
+.header p{font-size:15px}
+.card{max-width:1080px;padding:44px 52px;border-radius:10px}
+.card h2{font-size:34px}
+.hero{margin-top:-56px}
+.ecran-tv{min-height:380px;padding:42px 40px 30px}
+.tv-symbole{width:118px;height:118px;font-size:58px}
+.tv-valeur{font-size:58px}
+.tv-utilite{font-size:17px;max-width:680px}
+table{font-size:15.5px}
+th,td{padding:15px 16px}
+.piliers{gap:28px}
+.pilier p{font-size:15px}
+.reseaux{grid-template-columns:repeat(4,1fr)}
+#pageSecteurs .carte-secteur{display:inline-block;width:48.5%;vertical-align:top;margin:10px .6%}
+#pageAccueil>button{display:inline-block;width:32.5%;vertical-align:top;margin:7px .3%}
+.footer-pro{max-width:1080px;margin:0 auto;font-size:13.5px}
+.barre-bas{left:50%;transform:translateX(-50%);max-width:1080px;border-radius:14px 14px 0 0;border-left:1px solid #e3e6eb;border-right:1px solid #e3e6eb}
+.barre-bas button{font-size:12.5px;padding:12px 2px 13px}
+.whatsapp{right:calc(50% - 520px);bottom:104px}
+.rapport{padding:40px 48px}
+input,select,textarea{padding:16px}
+}
+@media(min-width:1400px){
+.card{max-width:1180px}
+.footer-pro,.barre-bas{max-width:1180px}
+.whatsapp{right:calc(50% - 570px)}
+}
 </style>
 </head>
 <body>
@@ -121,16 +157,12 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <p>BINTU KaZi relie les épargnants, en République Démocratique du Congo et dans la diaspora, aux commerçants, artisans et agriculteurs porteurs d'activités économiques. Chaque investissement finance une activité identifiée, suit un cycle défini et fait l'objet d'une comptabilité vérifiable.</p>
 <div class="stats-pro">
 <h3>BINTU KaZi EN CHIFFRES</h3><div class="sous">Confiance · Travail · Transparence</div>
-<div class="stats">
-<div class="stat"><div class="symbole">💰</div><b class="compteur" data-valeur="10000" data-format="milliers">0</b><span>CDF minimum pour investir</span></div>
-<div class="stat"><div class="symbole">🏪</div><b class="compteur" data-valeur="4">0</b><span>Secteurs financés</span></div>
-<div class="stat"><div class="symbole">📅</div><b><i class="compteur" data-valeur="30" style="font-style:normal">0</i> à <i class="compteur" data-valeur="90" style="font-style:normal">0</i></b><span>Jours par cycle</span></div>
-<div class="stat"><div class="symbole">📈</div><b><i class="compteur" data-valeur="20" style="font-style:normal">0</i> %</b><span>Bénéfice brut visé maximal</span></div>
-<div class="stat"><div class="symbole">🤝</div><b><i class="compteur" data-valeur="55" style="font-style:normal">0</i> %</b><span>Part maximale investisseur</span></div>
-<div class="stat"><div class="symbole">🛡️</div><b><i class="compteur" data-valeur="30" style="font-style:normal">0</i> %</b><span>Fonds de protection</span></div>
-<div class="stat"><div class="symbole">✅</div><b class="compteur" data-valeur="5">0</b><span>Jours de vérification comptable</span></div>
-<div class="stat"><div class="symbole">📱</div><b class="compteur" data-valeur="2">0</b><span>Opérateurs Mobile Money officiels</span></div>
-<div class="stat"><div class="symbole">🔒</div><b><i class="compteur" data-valeur="100" style="font-style:normal">0</i> %</b><span>Dépôts confirmés après réception</span></div>
+<div class="ecran-tv" id="ecranTv">
+<div class="tv-symbole" id="tvSymbole">💰</div>
+<div class="tv-valeur" id="tvValeur">10.000 CDF</div>
+<div class="tv-titre" id="tvTitre">Minimum pour investir</div>
+<p class="tv-utilite" id="tvUtilite"></p>
+<div class="tv-points" id="tvPoints"></div>
 </div>
 <div class="pied">Investir dès 10.000 CDF dans le travail réel</div>
 </div>
@@ -327,7 +359,7 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <button class="bleu" onclick="ouvrirManuel('confidentialite')">🔒 Politique de confidentialité</button>
 <hr>
 <h3>📄 Rapport administratif</h3>
-<input id="rapportCharge" placeholder="Chargé de fournir le rapport : nom et fonction">
+<input id="rapportCharge" value="Service Comptabilité et Contrôle Interne" placeholder="Chargé de fournir le rapport : nom et fonction">
 <select id="rapportType">
 <option value="general">Rapport général de l'activité</option>
 <option value="utilisateurs">Rapport des utilisateurs</option>
@@ -415,16 +447,6 @@ Numéros officiels : Vodacom M-Pesa 0833087123 · Airtel Money 0987594935<br>
 <a class="whatsapp" href="https://wa.me/243987594935?text=Bonjour%20BINTU%20KaZi" target="_blank">💬</a>
 
 <script>
-function animerCompteurs(){
-  document.querySelectorAll('.compteur').forEach(el=>{
-    const cible=Number(el.dataset.valeur),debut=performance.now(),duree=1800;
-    function pas(t){const p=Math.min((t-debut)/duree,1),v=Math.round(cible*(1-Math.pow(1-p,3)));
-      el.textContent=el.dataset.format==='milliers'?v.toLocaleString('fr-FR').replace(/\s/g,'.'):v;
-      if(p<1)requestAnimationFrame(pas);}
-    requestAnimationFrame(pas);
-  });
-}
-window.addEventListener('load',animerCompteurs);
 setInterval(()=>{
   document.querySelectorAll('.compte-rebours').forEach(el=>{
     const fin=Number(el.dataset.fin||0);if(!fin)return;
@@ -435,6 +457,39 @@ setInterval(()=>{
     el.textContent=(j>0?j+"j ":"")+String(h).padStart(2,'0')+":"+String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');
   });
 },1000);
+
+const ECRANS_TV=[
+["💰","10.000 CDF","Minimum pour investir","Pas besoin d'être riche pour commencer. Avec 10.000 CDF seulement, vous entrez dans l'investissement et votre argent finance une activité réelle."],
+["🏪","4","Secteurs financés","Commerce rapide, alimentation, artisans et agriculture. Vous choisissez le secteur qui correspond à votre objectif et à votre durée."],
+["📅","30 à 90 jours","Durée par cycle","Chaque investissement a une durée claire dès le départ : 30 jours en commerce et alimentation, 45 jours chez les artisans, 90 jours en agriculture."],
+["📈","20 %","Bénéfice brut visé maximal","C'est le taux visé en commerce rapide. Les autres secteurs visent 12 %, 10 % et 18 %. Le résultat final dépend de l'activité réelle financée."],
+["🤝","55 %","Part maximale de l'investisseur","En épargne fermée, vous recevez 55 % du bénéfice réel validé, la société 45 %. En épargne ouverte, le partage est de 50 % / 50 %."],
+["🛡️","30 %","Fonds de protection","30 % de la part de la société alimentent un fonds de protection. C'est notre réserve pour protéger le capital de nos investisseurs."],
+["✅","5 jours","Vérification comptable","Après la fin du cycle, nous prenons jusqu'à 5 jours ouvrables pour vérifier les comptes avant de valider le résultat. Aucune distribution sans vérification."],
+["📱","2","Opérateurs Mobile Money officiels","Vodacom M-Pesa 0833087123 et Airtel Money 0987594935. Ce sont les seuls numéros officiels de l'entreprise, aucun agent ne reçoit sur son numéro personnel."],
+["🔒","100 %","Dépôts confirmés après réception","Votre dépôt n'est confirmé que lorsque l'argent est réellement reçu par l'entreprise. Pas de confirmation fictive, pas de solde inventé."]
+];
+let tvIndex=0;
+function tvAfficher(){
+  const e=ECRANS_TV[tvIndex],ecran=document.getElementById('ecranTv');
+  if(!ecran)return;
+  ecran.style.opacity=0;
+  setTimeout(()=>{
+    document.getElementById('tvSymbole').textContent=e[0];
+    document.getElementById('tvValeur').textContent=e[1];
+    document.getElementById('tvTitre').textContent=e[2];
+    document.getElementById('tvUtilite').textContent=e[3];
+    document.querySelectorAll('#tvPoints span').forEach((p,i)=>p.classList.toggle('actif',i===tvIndex));
+    ecran.style.opacity=1;
+  },350);
+}
+window.addEventListener('load',()=>{
+  const points=document.getElementById('tvPoints');
+  if(!points)return;
+  ECRANS_TV.forEach(()=>points.appendChild(document.createElement('span')));
+  tvAfficher();
+  setInterval(()=>{tvIndex=(tvIndex+1)%ECRANS_TV.length;tvAfficher();},4500);
+});
 
 const MANUELS={
 reglement:{nom:"📖 Règlement intérieur",pages:[
@@ -507,7 +562,7 @@ function ref(p){return p+"-"+Date.now()+"-"+Math.floor(Math.random()*9000+1000);
 function plusJoursOuvrables(d,n){let x=new Date(d),a=0;while(a<n){x.setDate(x.getDate()+1);if(x.getDay()!==0&&x.getDay()!==6)a++;}return x;}
 function dateFr(ms){return new Date(ms).toLocaleString("fr-FR");}
 
-window.afficher=id=>{document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0);if(id==="pageAccueil")animerCompteurs();};
+window.afficher=id=>{document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0);};
 window.naviguer=(page,nav)=>{afficher(page);document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));$(nav).classList.add("actif");};
 window.allerProfil=()=>{
   document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));$("navProfil").classList.add("actif");
