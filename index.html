@@ -28,6 +28,14 @@ body{font-family:Georgia,'Times New Roman',serif;background:#f7f7f5;margin:0;pad
 .stat b{display:block;font-family:Georgia,serif;font-size:21px;color:#0a1f3c;line-height:1.2}
 .stat span{display:block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#4a5568;font-weight:bold;margin-top:5px;line-height:1.45}
 .stats-pro .pied{color:white;font-style:italic;font-size:13.5px;margin-top:18px}
+.chrono{background:#8b1e1e;color:white;text-align:center;border-radius:10px;padding:20px 10px;margin:18px 0}
+.chrono .temps{font-family:Georgia,serif;font-size:34px;letter-spacing:2px}
+.chrono .libelle{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+.lettre{border:1px solid #e3e6eb;border-top:4px solid #c9a227;padding:26px 22px;background:#fffdf7;line-height:1.9;font-family:Georgia,serif;white-space:pre-line}
+.manuel-entete{background:#0a1f3c;color:white;border-radius:10px 10px 0 0;padding:14px;text-align:center}
+.manuel-entete .numero{color:#c9a227;font-size:13px;font-weight:bold;letter-spacing:1px}
+.manuel-page{border:1px solid #e3e6eb;border-top:4px solid #c9a227;background:#fffdf7;padding:24px 20px;min-height:420px;line-height:1.85;font-family:Georgia,serif;white-space:pre-line}
+.manuel-pied{text-align:center;color:#7a828e;font-size:13px;padding:10px}
 table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
 th{background:#0a1f3c;color:white;text-align:left;padding:12px;font-weight:normal;letter-spacing:1px}
 td{padding:12px;border-bottom:1px solid #eee}
@@ -36,8 +44,7 @@ td{padding:12px;border-bottom:1px solid #eee}
 .pilier h3{margin:0 0 6px;font-family:Georgia,serif;font-weight:normal}
 .pilier p{margin:0;font-size:14px;color:#4a5568}
 .reseaux{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-.reseaux a{display:block;text-align:center;text-decoration:none;padding:15px 8px;border:1.5px solid #0a1f3c;color:#0a1f3c;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;letter-spacing:.5px;border-radius:4px;background:white}
-.reseaux a:active{background:#0a1f3c;color:white}
+.reseaux a{display:block;text-align:center;text-decoration:none;padding:15px 8px;border:1.5px solid #0a1f3c;color:#0a1f3c;font-weight:bold;font-size:14px;border-radius:4px;background:white}
 .carte-secteur{border:1px solid #e3e6eb;border-top:3px solid #c9a227;padding:18px;margin:14px 0}
 .carte-secteur h3{margin:0 0 6px;font-family:Georgia,serif;font-weight:normal;font-size:21px}
 button{background:#0a1f3c;color:white;border:0;padding:16px;width:100%;border-radius:4px;margin:7px 0;font-weight:bold;letter-spacing:1px;font-size:14px;cursor:pointer;font-family:Arial,sans-serif}
@@ -48,7 +55,6 @@ button.noir{background:#111}
 button.bleu{background:white;color:#0a1f3c;border:1.5px solid #c9a227}
 button:disabled{background:#bbb}
 input,select,textarea{width:100%;padding:14px;margin:6px 0;border:1px solid #d9d9d9;border-radius:4px;font-family:Arial,sans-serif;background:#fcfcfa}
-input:focus,select:focus,textarea:focus{outline:1.5px solid #c9a227}
 input[type=checkbox]{width:auto}
 .alerte{background:#fbf7ea;border-left:3px solid #c9a227;padding:14px;margin:12px 0;font-size:14px}
 .succes{background:#f2f7f3;border-left:3px solid #1e6b4a;padding:14px;margin:12px 0;font-size:14px}
@@ -56,13 +62,13 @@ input[type=checkbox]{width:auto}
 .annonce{background:#fbf7ea;border:1px solid #c9a227;padding:14px;margin:10px 0;display:none}
 .resultat{background:#f7f8fa;border:1px solid #e3e6eb;padding:18px;margin:14px 0}
 .resultat h2{border:0;font-size:32px;letter-spacing:2px}
-.footer-pro{text-align:center;color:#7a828e;font-size:12.5px;padding:16px 22px;line-height:1.9;font-family:Arial,sans-serif;letter-spacing:.5px}
+.footer-pro{text-align:center;color:#7a828e;font-size:12.5px;padding:16px 22px;line-height:1.9;font-family:Arial,sans-serif}
 .whatsapp{position:fixed;bottom:92px;right:18px;background:#1e6b4a;color:white;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;text-decoration:none;z-index:99}
 .barre-bas{position:fixed;bottom:0;left:0;width:100%;background:white;border-top:1px solid #e3e6eb;display:grid;grid-template-columns:repeat(5,1fr);z-index:998;box-shadow:0 -3px 16px rgba(10,31,60,.10)}
-.barre-bas button{background:white;color:#8a919c;box-shadow:none;border:0;border-top:3px solid transparent;border-radius:0;margin:0;padding:9px 2px 11px;font-size:11px;letter-spacing:0;font-weight:bold}
+.barre-bas button{background:white;color:#8a919c;border:0;border-top:3px solid transparent;border-radius:0;margin:0;padding:9px 2px 11px;font-size:11px;font-weight:bold}
 .barre-bas button span{display:block;font-size:21px;margin-bottom:3px}
 .barre-bas button.actif{color:#0a1f3c;border-top:3px solid #c9a227}
-#chargement{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,31,60,.85);z-index:999;align-items:center;justify-content:center;flex-direction:column;color:white;font-family:Arial,sans-serif;letter-spacing:1px}
+#chargement{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,31,60,.85);z-index:999;align-items:center;justify-content:center;flex-direction:column;color:white;font-family:Arial,sans-serif}
 .roue{width:52px;height:52px;border:3px solid #ffffff33;border-top:3px solid #c9a227;border-radius:50%;animation:tourne .9s linear infinite;margin-bottom:16px}
 @keyframes tourne{to{transform:rotate(360deg)}}
 .badge{background:#8b1e1e;color:white;border-radius:50%;padding:2px 8px;font-size:13px}
@@ -75,27 +81,19 @@ input[type=checkbox]{width:auto}
 <body>
 <div id="chargement"><div class="roue"></div><div>Veuillez patienter...</div></div>
 
-<!-- Fenêtre BINTU KaZi SARL -->
 <div id="bintuAlert" style="display:none;position:fixed;inset:0;background:rgba(10,31,60,.75);z-index:10000;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#ffffff;border-radius:8px;border-top:4px solid #c9a227;padding:26px 22px;max-width:350px;width:100%;font-family:Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.4)">
-    <div style="font-family:Georgia,serif;font-size:20px;letter-spacing:1px;color:#0a1f3c;margin-bottom:14px">BINTU KaZi SARL</div>
-    <div id="bintuAlertText" style="font-size:16px;color:#333333;line-height:1.5;margin-bottom:24px;white-space:pre-line"></div>
-    <div style="text-align:right">
-      <button onclick="document.getElementById('bintuAlert').style.display='none'" style="width:auto;background:#0a1f3c;color:#ffffff;border:none;padding:12px 34px;border-radius:4px;font-size:15px;font-weight:bold;letter-spacing:1px;cursor:pointer">OK</button>
-    </div>
-  </div>
-</div>
+<div style="background:#fff;border-radius:8px;border-top:4px solid #c9a227;padding:26px 22px;max-width:350px;width:100%;font-family:Arial,sans-serif">
+<div style="font-family:Georgia,serif;font-size:20px;color:#0a1f3c;margin-bottom:14px">BINTU KaZi SARL</div>
+<div id="bintuAlertText" style="font-size:16px;color:#333;line-height:1.5;margin-bottom:24px;white-space:pre-line"></div>
+<div style="text-align:right"><button onclick="document.getElementById('bintuAlert').style.display='none'" style="width:auto;background:#0a1f3c;color:#fff;border:none;padding:12px 34px;border-radius:4px;font-weight:bold;cursor:pointer">OK</button></div>
+</div></div>
 <script>
-window.alert = function(message){
-  document.getElementById('bintuAlertText').textContent = message;
-  document.getElementById('bintuAlert').style.display = 'flex';
-};
+window.alert=function(m){document.getElementById('bintuAlertText').textContent=m;document.getElementById('bintuAlert').style.display='flex';};
 </script>
 
 <div class="header">
 <img src="IMG-20261220-WA8349.jpg" alt="BINTU KaZi">
-<h1>BINTU <span>KaZi</span></h1>
-<div class="ligne"></div>
+<h1>BINTU <span>KaZi</span></h1><div class="ligne"></div>
 <p>Confiance &nbsp;·&nbsp; Travail &nbsp;·&nbsp; Transparence</p>
 <p style="text-transform:none;letter-spacing:.5px;font-size:13px;opacity:.75">République Démocratique du Congo et Diaspora</p>
 </div>
@@ -104,10 +102,8 @@ window.alert = function(message){
 <div class="surtitre">Plateforme d'investissement participatif</div>
 <h2>Financer le travail réel, en toute transparence</h2>
 <p>BINTU KaZi relie les épargnants, en République Démocratique du Congo et dans la diaspora, aux commerçants, artisans et agriculteurs porteurs d'activités économiques. Chaque investissement finance une activité identifiée, suit un cycle défini et fait l'objet d'une comptabilité vérifiable.</p>
-
 <div class="stats-pro">
-<h3>BINTU KaZi EN CHIFFRES</h3>
-<div class="sous">Confiance · Travail · Transparence</div>
+<h3>BINTU KaZi EN CHIFFRES</h3><div class="sous">Confiance · Travail · Transparence</div>
 <div class="stats">
 <div class="stat"><div class="symbole">💰</div><b class="compteur" data-valeur="10000" data-format="milliers">0</b><span>CDF minimum pour investir</span></div>
 <div class="stat"><div class="symbole">🏪</div><b class="compteur" data-valeur="4">0</b><span>Secteurs financés</span></div>
@@ -122,7 +118,6 @@ window.alert = function(message){
 <div class="pied">Investir dès 10.000 CDF dans le travail réel</div>
 </div>
 <p style="font-size:13px;color:#666">Le bénéfice brut visé varie selon le secteur : 20 % en commerce rapide, 12 % en alimentation, 10 % chez les artisans et 18 % en agriculture. La part de l'investisseur est de 50 % en épargne ouverte et de 55 % en épargne fermée, calculée sur le bénéfice réel constaté et validé en comptabilité. Le fonds de protection reçoit 30 % de la part de la société.</p>
-
 <h3>Secteurs d'investissement</h3>
 <table>
 <tr><th>Secteur</th><th>Durée du cycle</th><th>Bénéfice brut visé</th></tr>
@@ -138,7 +133,6 @@ window.alert = function(message){
 </div>
 <div class="alerte"><b>Notre engagement :</b> nous travaillons pour atteindre les taux visés et protéger le capital de nos investisseurs. Le résultat final dépend de l'activité réelle financée, il est vérifié en comptabilité et communiqué en toute transparence. BINTU KaZi est une société en cours de création.</div>
 <h3>Suivez BINTU KaZi officiel</h3>
-<p style="font-size:14px">Retrouvez nos actualités, nos activités financées et nos annonces officielles :</p>
 <div class="reseaux">
 <a href="#" onclick="alert('Page Facebook BINTU KaZi officiel : bientôt disponible');return false;">f&nbsp;&nbsp;Facebook</a>
 <a href="#" onclick="alert('Page TikTok BINTU KaZi officiel : bientôt disponible');return false;">♪&nbsp;&nbsp;TikTok</a>
@@ -149,68 +143,59 @@ window.alert = function(message){
 <button onclick="afficher('pageInscription')">Ouvrir un compte investisseur</button>
 <button class="orange" onclick="afficher('pageConnexion')">Accéder à mon espace</button>
 <button class="bleu" onclick="afficher('pageApropos')">À propos de nous</button>
+<button class="bleu" onclick="ouvrirManuel('reglement')">📖 Règlement intérieur</button>
+<button class="bleu" onclick="ouvrirManuel('confidentialite')">🔒 Politique de confidentialité</button>
 <button class="gris" onclick="afficher('pageAdminLogin')">Espace administration</button>
 </div>
 
+<div class="card" id="pageManuel">
+<div class="surtitre">BINTU KaZi SARL</div>
+<h2 id="manuelNom">📖 Manuel</h2>
+<div class="manuel-entete"><b id="manuelTitre">Couverture</b><br><span class="numero" id="manuelPageHaut">Page 1 / 11</span></div>
+<div class="manuel-page" id="manuelContenu"></div>
+<div class="manuel-pied" id="manuelPageBas">— Page 1 / 11 —</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<button class="gris" id="btnPagePrec" onclick="pageManuel(-1)">◀ Précédent</button>
+<button id="btnPageSuiv" onclick="pageManuel(1)">Suivant ▶</button>
+</div>
+<select id="manuelSommaire" onchange="allerPageManuel(this.value)"></select>
+<button class="orange" onclick="afficher('pageAccueil')">Fermer le manuel</button>
+</div>
+
 <div class="card" id="pageApropos">
-<div class="surtitre">À propos de nous</div>
-<h2>Qui sommes-nous ?</h2>
+<div class="surtitre">À propos de nous</div><h2>Qui sommes-nous ?</h2>
 <p><b>BINTU KaZi</b> est une plateforme congolaise d'investissement participatif, fondée par <b>WOTO WOTO Benjamin</b>.</p>
 <p>Notre mission est simple : permettre à toute personne, en République Démocratique du Congo et dans la diaspora, d'investir dès <b>10.000 CDF</b> dans des activités économiques réelles : commerce, alimentation, artisanat et agriculture.</p>
 <p>En face, nous finançons des commerçants, artisans et agriculteurs qui travaillent chaque jour, mais qui manquent de moyens pour développer leur activité.</p>
 <h3>Comment nous travaillons</h3>
-<p>
-1. L'investisseur crée son compte et le fait vérifier.<br>
-2. Il choisit un secteur et un montant.<br>
-3. Il paie par Mobile Money au numéro officiel de l'entreprise.<br>
-4. Nous confirmons le dépôt uniquement après réception réelle des fonds.<br>
-5. L'activité suit son cycle, de 30 à 90 jours.<br>
-6. Le résultat est vérifié en comptabilité avant toute distribution.<br>
-7. L'investisseur demande son retrait, payé avec référence.
-</p>
-<h3>Nos engagements</h3>
+<p>1. L'investisseur crée son compte et le fait vérifier.<br>2. Il choisit un secteur et un montant.<br>3. Il paie par Mobile Money au numéro officiel de l'entreprise.<br>4. Nous confirmons le dépôt uniquement après réception réelle des fonds.<br>5. L'activité suit son cycle, de 30 à 90 jours.<br>6. Le résultat est vérifié en comptabilité avant toute distribution.<br>7. L'investisseur demande son retrait, payé avec référence.</p>
 <div class="piliers">
 <div class="pilier"><h3>Confiance</h3><p>Aucun dépôt confirmé sans argent réellement reçu.</p></div>
 <div class="pilier"><h3>Travail</h3><p>Nous finançons des activités réelles, suivies sur le terrain.</p></div>
 <div class="pilier"><h3>Transparence</h3><p>Comptabilité claire, résultats validés, références conservées.</p></div>
 </div>
-<div class="alerte"><b>Notre engagement :</b> nous travaillons pour atteindre les taux visés et protéger le capital de nos investisseurs. Le résultat final dépend de l'activité réelle financée, il est vérifié en comptabilité et communiqué en toute transparence.</div>
 <p><b>Notre vision :</b> bâtir une économie où l'épargne du peuple finance le travail du peuple.</p>
 <p><i>Le travail du peuple, par le peuple, pour le peuple.</i></p>
-<div class="succes">
-<b>Fondateur :</b> WOTO WOTO Benjamin<br>
-<b>Statut :</b> Société en cours de création<br>
-<b>Numéros officiels :</b> Vodacom M-Pesa 0833087123 · Airtel Money 0987594935<br>
-<b>Contact WhatsApp :</b> +243 987 594 935
-</div>
-<h3>Suivez BINTU KaZi officiel</h3>
-<p style="font-size:14px">Retrouvez nos actualités, nos activités financées et nos annonces officielles :</p>
-<div class="reseaux">
-<a href="#" onclick="alert('Page Facebook BINTU KaZi officiel : bientôt disponible');return false;">f&nbsp;&nbsp;Facebook</a>
-<a href="#" onclick="alert('Page TikTok BINTU KaZi officiel : bientôt disponible');return false;">♪&nbsp;&nbsp;TikTok</a>
-<a href="#" onclick="alert('Page Instagram BINTU KaZi officiel : bientôt disponible');return false;">◎&nbsp;&nbsp;Instagram</a>
-<a href="#" onclick="alert('Page X BINTU KaZi officiel : bientôt disponible');return false;">𝕏&nbsp;&nbsp;X</a>
-</div>
-<p style="font-size:13px;color:#666">Vérifiez toujours que vous êtes sur nos pages officielles avant tout paiement. BINTU KaZi ne demande jamais votre mot de passe sur les réseaux sociaux.</p>
+<div class="succes"><b>Fondateur :</b> WOTO WOTO Benjamin<br><b>Statut :</b> Société en cours de création<br><b>Siège social :</b> Kinshasa, RDC<br><b>Exploitation :</b> Avenue Kazimoto n°11, commune Annexe, Lubumbashi<br><b>Numéros officiels :</b> Vodacom M-Pesa 0833087123 · Airtel Money 0987594935<br><b>Contact WhatsApp :</b> +243 987 594 935</div>
+<button class="bleu" onclick="ouvrirManuel('reglement')">📖 Règlement intérieur</button>
+<button class="bleu" onclick="ouvrirManuel('confidentialite')">🔒 Politique de confidentialité</button>
 <button onclick="afficher('pageInscription')">Ouvrir un compte investisseur</button>
 <button class="gris" onclick="afficher('pageAccueil')">Retour à l'accueil</button>
 </div>
 
 <div class="card" id="pageInscription">
-<div class="surtitre">Ouverture de compte</div>
-<h2>Inscription</h2>
-<input id="nom" placeholder="Nom complet">
-<input id="tel" placeholder="WhatsApp +243...">
+<div class="surtitre">Ouverture de compte</div><h2>Inscription</h2>
+<input id="nom" placeholder="Nom complet"><input id="tel" placeholder="WhatsApp +243...">
 <input id="email" type="email" placeholder="Adresse email">
 <input id="pin" type="password" placeholder="Mot de passe : lettres + chiffres + point, ex KaZi.2026">
+<button class="bleu" onclick="ouvrirManuel('confidentialite')">🔒 Lire la politique de confidentialité</button>
 <button onclick="inscrire()">Créer mon compte</button>
 <p id="erreurInscription" style="color:#8b1e1e;font-weight:bold"></p>
 <button class="gris" onclick="afficher('pageAccueil')">Retour</button>
 </div>
 
 <div class="card" id="pageConnexion">
-<div class="surtitre">Espace investisseur</div>
-<h2>Connexion</h2>
+<div class="surtitre">Espace investisseur</div><h2>Connexion</h2>
 <input id="telConnexion" placeholder="+243991234567">
 <input id="pinConnexion" type="password" placeholder="Mot de passe">
 <button onclick="connecter()">Se connecter</button>
@@ -221,6 +206,25 @@ window.alert = function(message){
 
 <div class="card" id="pageAttente"><h2>Vérification en cours</h2><div class="alerte">Votre compte est en attente de vérification par l'administration. Merci de ne pas encore déposer de fonds.</div><button class="rouge" onclick="deconnecter()">Se déconnecter</button></div>
 <div class="card" id="pageBloque"><h2>Accès suspendu</h2><div class="danger">Votre compte a été suspendu par l'administration. Veuillez contacter l'administration.</div><button class="orange" onclick="window.open('https://wa.me/243987594935','_blank')">Contacter l'administration</button><button class="rouge" onclick="deconnecter()">Se déconnecter</button></div>
+
+<div class="card" id="pageSuppression">
+<div class="surtitre">Notification administrative</div>
+<h2>Suppression programmée de votre compte</h2>
+<div class="danger" id="texteSuppression"></div>
+<div class="chrono"><div class="libelle">Délai restant avant suppression définitive</div><div class="temps compte-rebours" id="chronoUser">--:--:--</div></div>
+<p>Vous disposez de ce délai pour présenter un recours. Pendant l'examen de votre recours, la suppression est suspendue. À l'expiration du délai, sans recours accepté, votre compte sera supprimé automatiquement par le système.</p>
+<textarea id="texteRecours" rows="4" placeholder="Écrivez ici les raisons de votre recours..."></textarea>
+<button class="orange" onclick="envoyerRecours()">Faire un recours</button>
+<button class="bleu" onclick="window.open('https://wa.me/243987594935','_blank')">Contacter l'administration sur WhatsApp</button>
+<button class="rouge" onclick="deconnecter()">Se déconnecter</button>
+</div>
+
+<div class="card" id="pageLettre">
+<div class="surtitre">BINTU KaZi SARL</div><h2>Lettre administrative</h2>
+<div class="lettre" id="contenuLettre"></div>
+<button class="orange" onclick="window.open('https://wa.me/243987594935','_blank')">Contacter l'administration</button>
+<button class="rouge" onclick="deconnecter()">Fermer ma session</button>
+</div>
 
 <div class="card" id="pageUser">
 <div class="annonce" id="annonceGenerale"></div>
@@ -251,12 +255,12 @@ window.alert = function(message){
 <p>Fin de cycle estimée : <b id="afficheDate">-</b></p>
 <p style="font-size:13px;color:#666">Montants prévisionnels, dépendant de l'activité réelle financée, non retirables avant validation comptable.</p>
 </div>
+<button class="bleu" onclick="ouvrirManuel('confidentialite')">🔒 Lire la politique de confidentialité</button>
 <label><input type="checkbox" id="cgu" onchange="verifier()"> J'accepte les Conditions Générales d'Utilisation</label><br>
 <label><input type="checkbox" id="confidentialite" onchange="verifier()"> J'accepte la Politique de Confidentialité</label><br>
 <button id="btnInvestir" disabled onclick="investir()">Confirmer ma demande de dépôt</button>
 <div class="resultat" id="blocPaiement" style="display:none">
 <h3>Paiement de votre dépôt</h3>
-<p>Choisissez l'opérateur de la SIM qui va payer, depuis ce téléphone ou un autre téléphone :</p>
 <select id="operateurPaiement" onchange="afficherNumeroEntreprise()">
 <option value="0833087123|Vodacom M-Pesa">Vodacom M-Pesa</option>
 <option value="0987594935|Airtel Money">Airtel Money</option>
@@ -265,7 +269,6 @@ window.alert = function(message){
 <h2 id="numeroEntreprise">0833087123</h2>
 <button onclick="copierNumeroEntreprise()">Copier le numéro officiel</button>
 <button class="bleu" onclick="appelerNumeroEntreprise()">Ouvrir le composeur du téléphone</button>
-<p>Terminez le paiement dans votre application Mobile Money ou avec le code de votre opérateur, puis revenez ici :</p>
 <input id="referencePaiementUser" placeholder="Référence de la transaction reçue par SMS">
 <button class="orange" onclick="envoyerReferencePaiement()">J'ai payé, envoyer la référence</button>
 </div>
@@ -291,8 +294,7 @@ window.alert = function(message){
 </div>
 
 <div class="card" id="pageAdminLogin">
-<div class="surtitre">Accès réservé</div>
-<h2>Administration</h2>
+<div class="surtitre">Accès réservé</div><h2>Administration</h2>
 <input id="emailAdmin" type="email" placeholder="Email administrateur">
 <input id="mdpAdmin" type="password" placeholder="Mot de passe">
 <button onclick="connecterAdmin()">Entrer</button>
@@ -301,12 +303,14 @@ window.alert = function(message){
 </div>
 
 <div class="card" id="pageAdmin">
-<div class="surtitre">Gestion</div>
-<h2>Administration BINTU KaZi</h2>
+<div class="surtitre">Gestion</div><h2>Administration BINTU KaZi</h2>
+<div id="notifAdmin"></div>
 <h3>Message à tous les utilisateurs</h3>
 <textarea id="texteAnnonce" rows="3"></textarea>
 <button class="orange" onclick="publierAnnonce()">Publier</button>
 <button class="gris" onclick="effacerAnnonce()">Effacer</button>
+<button class="bleu" onclick="ouvrirManuel('reglement')">📖 Règlement intérieur</button>
+<button class="bleu" onclick="ouvrirManuel('confidentialite')">🔒 Politique de confidentialité</button>
 <hr>
 <button onclick="chargerAdmin()">Charger utilisateurs, cycles, retraits, demandes</button>
 <div id="listeAdmin"></div>
@@ -314,8 +318,7 @@ window.alert = function(message){
 </div>
 
 <div class="card" id="pageSecteurs">
-<div class="surtitre">Catalogue</div>
-<h2>Nos secteurs d'investissement</h2>
+<div class="surtitre">Catalogue</div><h2>Nos secteurs d'investissement</h2>
 <div class="carte-secteur"><h3>Commerce rapide</h3><p>Cycle de 30 jours. Bénéfice brut visé : <b>20 %</b>.</p><button onclick="allerSimulateur('20|30|Commerce rapide')">Simuler ce secteur</button></div>
 <div class="carte-secteur"><h3>Alimentation</h3><p>Cycle de 30 jours. Bénéfice brut visé : <b>12 %</b>.</p><button onclick="allerSimulateur('12|30|Alimentation')">Simuler ce secteur</button></div>
 <div class="carte-secteur"><h3>Artisans</h3><p>Cycle de 45 jours. Bénéfice brut visé : <b>10 %</b>.</p><button onclick="allerSimulateur('10|45|Artisans')">Simuler ce secteur</button></div>
@@ -324,8 +327,7 @@ window.alert = function(message){
 </div>
 
 <div class="card" id="pageSimulateur">
-<div class="surtitre">Simulateur</div>
-<h2>Estimez votre investissement</h2>
+<div class="surtitre">Simulateur</div><h2>Estimez votre investissement</h2>
 <select id="simCategorie" onchange="calculerSimulateur()">
 <option value="20|30|Commerce rapide">Commerce rapide — 30 jours — 20 % visés</option>
 <option value="12|30|Alimentation">Alimentation — 30 jours — 12 % visés</option>
@@ -349,8 +351,7 @@ window.alert = function(message){
 </div>
 
 <div class="card" id="pageCommunaute">
-<div class="surtitre">Communauté</div>
-<h2>La communauté BINTU KaZi</h2>
+<div class="surtitre">Communauté</div><h2>La communauté BINTU KaZi</h2>
 <p>Épargnants de la RDC et de la diaspora, commerçants, artisans et agriculteurs : une même communauté, un même travail.</p>
 <h3>Suivez BINTU KaZi officiel</h3>
 <div class="reseaux">
@@ -360,8 +361,9 @@ window.alert = function(message){
 <a href="#" onclick="alert('Page X BINTU KaZi officiel : bientôt disponible');return false;">𝕏&nbsp;&nbsp;X</a>
 </div>
 <button onclick="window.open('https://wa.me/243987594935?text=Bonjour%20BINTU%20KaZi','_blank')">Nous écrire sur WhatsApp</button>
+<button class="bleu" onclick="ouvrirManuel('reglement')">📖 Règlement intérieur</button>
+<button class="bleu" onclick="ouvrirManuel('confidentialite')">🔒 Politique de confidentialité</button>
 <button class="bleu" onclick="afficher('pageApropos')">À propos de nous</button>
-<p style="font-size:13px;color:#666">Vérifiez toujours que vous êtes sur nos pages officielles avant tout paiement. BINTU KaZi ne demande jamais votre mot de passe sur les réseaux sociaux.</p>
 </div>
 
 <div class="footer-pro">BINTU KaZi — Société en cours de création<br>Fondateur : WOTO WOTO Benjamin<br>Numéros officiels : Vodacom M-Pesa 0833087123 · Airtel Money 0987594935<br>© 2026 BINTU KaZi. Tous droits réservés.</div>
@@ -379,16 +381,75 @@ window.alert = function(message){
 // Statistiques animées
 function animerCompteurs(){
   document.querySelectorAll('.compteur').forEach(el=>{
-    const cible=Number(el.dataset.valeur), debut=performance.now(), duree=1800;
-    function pas(t){
-      const p=Math.min((t-debut)/duree,1), valeur=Math.round(cible*(1-Math.pow(1-p,3)));
-      el.textContent = el.dataset.format==='milliers' ? valeur.toLocaleString('fr-FR').replace(/\s/g,'.') : valeur;
-      if(p<1) requestAnimationFrame(pas);
-    }
+    const cible=Number(el.dataset.valeur),debut=performance.now(),duree=1800;
+    function pas(t){const p=Math.min((t-debut)/duree,1),v=Math.round(cible*(1-Math.pow(1-p,3)));
+      el.textContent=el.dataset.format==='milliers'?v.toLocaleString('fr-FR').replace(/\s/g,'.'):v;
+      if(p<1)requestAnimationFrame(pas);}
     requestAnimationFrame(pas);
   });
 }
 window.addEventListener('load',animerCompteurs);
+// Chronomètres de suppression
+setInterval(()=>{
+  document.querySelectorAll('.compte-rebours').forEach(el=>{
+    const fin=Number(el.dataset.fin||0);if(!fin)return;
+    let r=Math.max(0,fin-Date.now());
+    const j=Math.floor(r/86400000);r%=86400000;
+    const h=Math.floor(r/3600000);r%=3600000;
+    const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);
+    el.textContent=(j>0?j+"j ":"")+String(h).padStart(2,'0')+":"+String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');
+  });
+},1000);
+
+// ===== Manuels BINTU KaZi, lecture page par page =====
+const MANUELS={
+reglement:{nom:"📖 Règlement intérieur",pages:[
+["Couverture","BINTU KaZi SARL\n\nRÈGLEMENT INTÉRIEUR DE L'ENTREPRISE\n\nDevise : Nos valeurs, notre force.\nConfiance, Travail, Transparence.\n\nSiège social : Kinshasa, République démocratique du Congo.\nAdresse d'exploitation : Avenue Kazimoto, n° 11, commune Annexe, Lubumbashi, Haut-Katanga, RDC.\n\nRCCM : À compléter après immatriculation.\nIdentification nationale : À compléter.\nNuméro impôt : À compléter.\nReprésentant légal : WOTO WOTO Benjamin, Directeur Général.\nDate d'adoption : À compléter."],
+["Préambule","BINTU KaZi SARL est une entreprise congolaise dont la vision est de contribuer au développement économique, à la promotion de l'entrepreneuriat, à l'accompagnement des initiatives économiques et à l'utilisation des technologies numériques au service de la population.\n\nL'entreprise fonde son fonctionnement sur les valeurs de confiance, de travail, de transparence, d'intégrité, de responsabilité et de respect de la dignité humaine.\n\nLe présent règlement intérieur établit les règles relatives à l'organisation du travail, à la discipline, à l'hygiène, à la sécurité et au fonctionnement de l'entreprise.\n\nIl est élaboré conformément à la loi n° 015/2002 du 16 octobre 2002 portant Code du travail, modifiée et complétée par la loi n° 16/010 du 15 juillet 2016."],
+["Titre I : Dispositions générales","Article 1 : Objet\nDéfinir les règles générales applicables au personnel, assurer une bonne organisation du travail, garantir la discipline professionnelle, définir les droits et obligations du personnel, protéger les biens de l'entreprise et promouvoir un environnement professionnel respectueux.\n\nArticle 2 : Champ d'application\nTous les travailleurs liés par un contrat de travail, quelles que soient leurs fonctions. Les stagiaires, consultants et prestataires selon leur statut et leurs conventions.\n\nArticle 3 : Principes fondamentaux\n1. Intégrité professionnelle. 2. Loyauté. 3. Transparence. 4. Ponctualité. 5. Respect de la hiérarchie. 6. Responsabilité. 7. Confidentialité. 8. Protection des intérêts légitimes de l'entreprise. 9. Respect des collègues et des partenaires. 10. Conformité aux lois de la RDC."],
+["Titre II : Organisation du travail","Article 4 : Organisation des services\nDirection générale ; administration et ressources humaines ; service financier et comptable ; service commercial et développement ; service informatique et numérique ; service clientèle et assistance ; service juridique et conformité ; service de contrôle interne.\n\nArticle 5 : Autorité et responsabilité\nRespecter les instructions professionnelles légitimes des supérieurs. Aucun responsable ne peut imposer un acte manifestement contraire à la loi.\n\nArticle 6 : Horaires de travail\nFixés par la direction et communiqués au personnel, dans les limites légales. Heures supplémentaires organisées et rémunérées selon la loi.\n\nArticle 7 : Ponctualité et présence\nRespecter les horaires, signaler tout retard ou absence et les justifier.\n\nArticle 8 : Congés et repos\nCongés annuels, repos hebdomadaires et congés de circonstance selon le Code du travail. Aucun droit légal ne peut être supprimé arbitrairement."],
+["Titre III : Droits et obligations","Article 9 : Droits des travailleurs\nRespect de la dignité, protection contre les discriminations, paiement régulier de la rémunération, congés légaux, santé et sécurité, droit de présenter ses observations et sa défense.\n\nArticle 10 : Obligations des travailleurs\nAccomplir correctement ses missions, respecter les procédures, faire preuve de professionnalisme, préserver les biens de l'entreprise, protéger les informations, éviter la fraude, signaler les irrégularités, éviter les conflits d'intérêts, respecter les lois.\n\nArticle 11 : Comportement professionnel\nViolences physiques, menaces, intimidations, harcèlements et discriminations interdits.\n\nArticle 12 : Égalité de traitement\nÉgalité des chances et traitement équitable. Aucune discrimination fondée sur les caractéristiques protégées par la loi."],
+["Titre IV : Confidentialité et données","Article 13 : Obligation de confidentialité\nInformations des utilisateurs, données financières et comptables, documents administratifs, informations commerciales et identifiants informatiques sont confidentiels.\n\nArticle 14 : Sécurité informatique\nInterdit de communiquer ses identifiants, d'utiliser frauduleusement le compte d'un autre travailleur, de modifier des données sans autorisation ou de divulguer des informations confidentielles.\n\nArticle 15 : Protection des données des utilisateurs\nTraitement avec confidentialité, uniquement dans le cadre des missions autorisées, dans le respect des obligations légales.\n\n⚠️ Fautes graves BINTU KaZi : demander ou conserver le mot de passe d'un client, divulguer son solde, ses documents ou ses données personnelles."],
+["Titre V : Gestion financière","Article 16 : Transparence des opérations\nToute opération justifiée et enregistrée. Aucune opération fictive ou dissimulée.\n\nArticle 17 : Gestion des fonds\nSeules les personnes habilitées reçoivent, manipulent ou engagent les fonds, avec justificatifs.\n\nArticle 18 : Intégrité comptable\nInterdit de falsifier les documents, créer des opérations fictives, détourner les fonds, modifier arbitrairement les soldes, effectuer des paiements non autorisés, supprimer des écritures ou dissimuler des pertes. Toute correction est justifiée, autorisée et traçable.\n\nArticle 19 : Contrôle interne\nCollaboration obligatoire aux contrôles administratifs, financiers et techniques.\n\nArticle 20 : Conflits d'intérêts\nDéclaration obligatoire. Interdit d'utiliser sa fonction pour un avantage personnel indu.\n\n⚠️ Fautes graves BINTU KaZi : recevoir l'argent d'un client sur un numéro personnel, promettre un bénéfice garanti, confirmer un dépôt avant réception réelle des fonds, demander une commission à un client."],
+["Titre VI : Hygiène, santé et sécurité","Article 21 : Hygiène des locaux\nChaque travailleur contribue à la propreté et à l'hygiène des locaux professionnels.\n\nArticle 22 : Sécurité au travail\nRespecter les consignes de sécurité. Signaler sans délai les risques, accidents et incidents au responsable compétent.\n\nArticle 23 : Protection des personnes et des biens\nChaque travailleur contribue à la protection des personnes, des équipements, des documents et des biens de l'entreprise."],
+["Titre VII : Discipline et sanctions","Article 24 : Respect de la discipline\nTout manquement peut entraîner une procédure disciplinaire dans le respect de la législation.\n\nArticle 25 : Manquements professionnels\nAbsences injustifiées, retards répétés, refus injustifié d'une instruction légitime, divulgation d'informations confidentielles, fraude, détournement de fonds, falsification de documents, non-respect volontaire des règles de sécurité.\n\nArticle 26 : Procédure disciplinaire\nInformation écrite des faits reprochés, au moins 48 heures pour présenter ses explications et sa défense, décision écrite, motivée et signée par l'autorité compétente, recours écrit dans les 7 jours.\n\nÉchelle des sanctions : 1. Avertissement verbal consigné au dossier. 2. Blâme écrit. 3. Réprimande écrite. 4. Mise à pied disciplinaire, maximum 15 jours, deux fois par an au maximum. 5. Licenciement avec préavis. 6. Licenciement pour faute lourde, sans préavis, notamment en cas de vol, détournement, fraude ou réception d'argent sur un numéro personnel.\n\nArticle 27 : Interdiction des sanctions pécuniaires\nAucune amende disciplinaire. Retenues et réparations uniquement dans les conditions prévues par la loi."],
+["Titre VIII : Représentation","Article 28 : Relations professionnelles\nRespect, courtoisie, responsabilité et transparence entre travailleurs, responsables, partenaires et utilisateurs.\n\nArticle 29 : Représentation officielle\nSeules les personnes expressément autorisées représentent BINTU KaZi auprès des administrations, institutions, partenaires et médias. Nul n'engage juridiquement ou financièrement l'entreprise hors de ses pouvoirs.\n\nArticle 30 : Image et réputation\nChaque travailleur préserve l'image de BINTU KaZi. Toute communication officielle est exacte, professionnelle et conforme aux orientations de l'entreprise."],
+["Titre IX : Dispositions finales et signatures","Article 31 : Conformité à la législation\nApplication conforme à la Constitution, au Code du travail et aux textes en vigueur en RDC.\n\nArticle 32 : Modification du règlement\nModification selon l'évolution de l'entreprise et de la législation, après procédure légale de consultation, communication, dépôt et visa.\n\nArticle 33 : Entrée en vigueur\nAprès consultation des représentants des travailleurs et procédure auprès de l'Inspection du Travail compétente. Porté à la connaissance de tous par affichage.\n\nFait à Kinshasa, le ____ / ____ / ______\n\nPOUR BINTU KaZi SARL\nLe représentant légal / Gérant\nWOTO WOTO Benjamin, Directeur Général\nSignature et cachet\n\nCONSULTATION DES REPRÉSENTANTS DES TRAVAILLEURS\nDate de communication du projet, date des observations, nom, observations, signature.\n\nVISA DE L'INSPECTION DU TRAVAIL\nInspection compétente, référence du dossier, date du visa, autorité, cachet et signature."]
+]},
+confidentialite:{nom:"🔒 Politique de confidentialité",pages:[
+["Couverture","BINTU KaZi SARL\n\nPOLITIQUE DE CONFIDENTIALITÉ ET DE PROTECTION DES DONNÉES PERSONNELLES\n\nSlogan : Nos valeurs, notre force. Confiance, Travail, Transparence.\n\nDénomination : BINTU KaZi SARL (société en création)\nSiège social : Kinshasa, République démocratique du Congo.\nAdresse d'exploitation : Avenue Kazimoto, n° 11, commune Annexe, Lubumbashi, Haut-Katanga, RDC.\nApplication : BINTU KaZi\nContact WhatsApp : +243 987 594 935\nAdresse électronique : wotobenjamin20@gmail.com"],
+["Articles 1 et 2 : Objet et responsable","ARTICLE 1 : OBJET\nInformer les utilisateurs sur la collecte, l'utilisation, la conservation, la protection et la communication de leurs données personnelles. BINTU KaZi accorde une importance particulière à la confidentialité, à la sécurité et au respect de la vie privée. Cette politique s'applique aux visiteurs, personnes inscrites, utilisateurs actifs et personnes qui communiquent avec BINTU KaZi.\n\nARTICLE 2 : RESPONSABLE DU TRAITEMENT\nLe traitement est effectué sous la responsabilité de BINTU KaZi SARL, société en création en RDC. La direction détermine les finalités et les moyens du traitement.\n\nContact : WhatsApp +243 987 594 935, e-mail wotobenjamin20@gmail.com."],
+["Article 3 : Données collectées","3.1. Identification : nom et prénom, numéro de téléphone, adresse électronique, informations de vérification d'identité.\n\n3.2. Connexion : identifiants, informations techniques d'authentification et de sécurité. Le mot de passe ne doit jamais être communiqué à un administrateur ou à un tiers.\n\n3.3. Localisation : uniquement si la fonctionnalité est activée et avec l'autorisation de l'utilisateur, pour vérification ou sécurité.\n\n3.4. Données financières : montants d'investissement, catégories d'activités, historique des opérations, dépôts et retraits, soldes et bénéfices validés, demandes de financement, références et justificatifs de paiement.\n\n3.5. Documents et communications transmis notamment par WhatsApp, lorsqu'ils sont nécessaires. L'empreinte digitale, donnée biométrique sensible, n'est recueillie qu'auprès d'un agent habilité, avec information et autorisation préalable, pour la seule vérification d'identité du demandeur de financement.\n\n3.6. Données techniques de fonctionnement, sécurité et amélioration.\n\nLa collecte est limitée aux informations nécessaires aux finalités annoncées."],
+["Articles 4 et 5 : Finalités et bases légales","ARTICLE 4 : FINALITÉS\n1. Créer et gérer les comptes. 2. Vérifier l'identité. 3. Sécuriser les connexions. 4. Gérer l'épargne et l'investissement. 5. Suivre les opérations. 6. Traiter les demandes de financement. 7. Communiquer notifications et annonces. 8. Répondre aux réclamations. 9. Prévenir les fraudes. 10. Assurer la traçabilité. 11. Respecter les obligations légales. 12. Améliorer les services.\n\nAucune utilisation incompatible avec ces finalités.\n\nARTICLE 5 : BASES LÉGALES\nConsentement de l'utilisateur, nécessité de fournir les services demandés, obligations légales, protection des intérêts légitimes dans les limites de la loi. Lorsque le consentement est nécessaire, l'utilisateur est informé clairement avant le traitement."],
+["Articles 6 et 7 : Accès et prestataires","ARTICLE 6 : CONFIDENTIALITÉ ET ACCÈS\nAccès réservé aux personnes autorisées : administrateurs habilités, vérification des comptes, suivi administratif et financier, prestataires techniques dans la mesure nécessaire, autorités compétentes lorsque la loi l'exige.\n\nAucune donnée personnelle vendue ou communiquée à des tiers à des fins commerciales sans base légale appropriée.\n\nARTICLE 7 : HÉBERGEMENT ET PRESTATAIRES\nGitHub Pages pour l'interface publique, Firebase Authentication pour l'authentification, Cloud Firestore pour le stockage de certaines données, WhatsApp pour certaines communications.\n\nLorsque les données sont traitées ou hébergées hors de la RDC, les conditions légales des transferts internationaux doivent être respectées."],
+["Articles 8 et 9 : Sécurité et conservation","ARTICLE 8 : SÉCURITÉ\nMesures techniques et organisationnelles contre les accès non autorisés, la divulgation abusive, la modification frauduleuse, la perte et la destruction : gestion des droits d'accès, protection des identifiants, règles de sécurité de la base de données, surveillance des opérations sensibles.\n\nAucun système ne garantit une sécurité absolue. En cas d'incident, mesures appropriées selon les obligations légales.\n\nARTICLE 9 : DURÉE DE CONSERVATION\nDurée proportionnée aux finalités : durée du compte, nature des informations, historique des opérations, obligations comptables, fiscales et légales, réclamations et litiges, sécurité.\n\nÀ l'expiration, suppression, anonymisation ou archivage lorsque la loi le permet ou l'exige. La clôture du compte n'efface pas nécessairement immédiatement tous les documents et historiques, notamment comptables."],
+["Articles 10 et 11 : Vos droits","ARTICLE 10 : DROITS DES UTILISATEURS\nSelon le Code du numérique et les lois applicables en RDC : 1. Être informé. 2. Accéder à ses données. 3. Rectifier les informations inexactes. 4. Demander l'effacement lorsque les conditions légales sont réunies. 5. S'opposer à certains traitements lorsque la loi le permet. 6. Retirer son consentement lorsque le traitement repose sur celui-ci. 7. Connaître les destinataires de ses données.\n\nCes droits ne suppriment pas les obligations légales de conservation.\n\nARTICLE 11 : PROCÉDURE\nDemande au service d'assistance précisant nom, numéro associé au compte, e-mail si disponible, nature de la demande et éléments de vérification d'identité. Examen dans les délais légaux. Informations complémentaires raisonnables possibles pour éviter tout accès non autorisé."],
+["Articles 12 et 13 : Partage et Code du numérique","ARTICLE 12 : PARTAGE DES DONNÉES\nCommunication uniquement si nécessaire au service demandé, à un prestataire technique autorisé, avec le consentement de l'utilisateur, en cas d'obligation légale ou de demande d'une autorité compétente conformément à la loi.\n\nARTICLE 13 : CODE DU NUMÉRIQUE DE LA RDC\nRespect de l'ordonnance-loi n° 23/010 du 13 mars 2023 : licéité et finalités déterminées, explicites et légitimes ; transparence et confidentialité ; données adéquates, pertinentes, exactes et non excessives ; transferts vers un État tiers selon les garanties légales ; respect des droits d'accès, rectification et effacement ; information obligatoire avant ou au moment de la collecte sur le responsable, les finalités, les catégories, les destinataires, le caractère obligatoire ou facultatif, les droits, les réclamations, la durée de conservation, les décisions automatisées et les transferts ; sécurité des données."],
+["Articles 14 à 20 : WhatsApp, contact, signature","ARTICLE 14 : WHATSAPP\nCommunications soumises aux conditions de WhatsApp. Ne jamais transmettre mot de passe ou codes de validation. Documents limités au nécessaire, accès limité aux personnes habilitées.\n\nARTICLE 15 : COOKIES\nTechnologies techniques nécessaires au fonctionnement, à la sécurité et aux préférences. Information et choix requis pour les technologies non indispensables.\n\nARTICLE 16 : PROTECTION DES COMPTES\nChaque utilisateur protège ses identifiants. Interdit de communiquer son mot de passe, partager ses codes, utiliser l'identification d'un autre ou accéder sans autorisation à un compte. Signaler immédiatement toute activité suspecte.\n\nARTICLE 17 : AUTRES TEXTES\nOrdonnance-loi n° 23/010 du 13 mars 2023 portant Code du numérique et autres textes applicables en RDC. Adaptation aux évolutions légales.\n\nARTICLE 18 : MODIFICATION\nModification possible selon l'évolution des services, des fonctionnalités, de la technique ou de la loi. Toute modification importante est portée à la connaissance des utilisateurs. La version applicable est accessible dans l'application, dans ce manuel.\n\nARTICLE 19 : CONTACT ET RÉCLAMATIONS\nWhatsApp +243 987 594 935, e-mail wotobenjamin20@gmail.com, Avenue Kazimoto n°11, commune Annexe, Lubumbashi, Haut-Katanga, RDC.\n\nARTICLE 20 : ENTRÉE EN VIGUEUR\nAprès adoption par la direction et publication sur les supports officiels. Portée à la connaissance des utilisateurs avant ou au moment de la collecte.\n\nENGAGEMENT DE BINTU KaZi SARL\nRespecter la vie privée, protéger les informations personnelles et assurer une gestion responsable et transparente des données.\n\nPOUR BINTU KaZi SARL\nLa Direction générale\nWOTO WOTO Benjamin, Directeur Général"]
+]}
+};
+let manuelActuel=null,pageActuelle=0;
+function afficherPageManuel(){
+  const m=MANUELS[manuelActuel],p=m.pages[pageActuelle];
+  document.getElementById('manuelNom').textContent=m.nom;
+  document.getElementById('manuelTitre').textContent=p[0];
+  document.getElementById('manuelContenu').textContent=p[1];
+  const numero="Page "+(pageActuelle+1)+" / "+m.pages.length;
+  document.getElementById('manuelPageHaut').textContent=numero;
+  document.getElementById('manuelPageBas').textContent="— "+numero+" —";
+  document.getElementById('btnPagePrec').disabled=pageActuelle===0;
+  document.getElementById('btnPageSuiv').disabled=pageActuelle===m.pages.length-1;
+  document.getElementById('manuelSommaire').value=pageActuelle;
+  window.scrollTo(0,0);
+}
+function ouvrirManuel(cle){
+  manuelActuel=cle;pageActuelle=0;
+  const s=document.getElementById('manuelSommaire');s.innerHTML="";
+  MANUELS[cle].pages.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent="Page "+(i+1)+" : "+p[0];s.appendChild(o);});
+  afficher('pageManuel');afficherPageManuel();
+}
+function pageManuel(sens){pageActuelle=Math.min(Math.max(pageActuelle+sens,0),MANUELS[manuelActuel].pages.length-1);afficherPageManuel();}
+function allerPageManuel(i){pageActuelle=Number(i);afficherPageManuel();}
 </script>
 
 <script type="module">
@@ -397,44 +458,36 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, si
 import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",authDomain:"bintu-kazi-eb19e.firebaseapp.com",projectId:"bintu-kazi-eb19e",storageBucket:"bintu-kazi-eb19e.firebasestorage.app",messagingSenderId:"1046998295688",appId:"1:1046998295688:web:61dc1fbd1ae57cc8cdeb3d",measurementId:"G-984X2R0PTR"};
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
-const EMAIL_ADMIN="wotobenjamin20@gmail.com", NUMERO_ADMIN="243987594935";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const EMAIL_ADMIN="wotobenjamin20@gmail.com",NUMERO_ADMIN="243987594935";
+const DELAI_SUPPRESSION_HEURES=72;
 const TAUX={"Commerce rapide":20,"Alimentation":12,"Artisans":10,"Agriculture":18};
-let profil=null, annonceTexte="", messagesPerso=[], dernierCycleId="";
-
+let profil=null,annonceTexte="",messagesPerso=[],dernierCycleId="";
 const $=id=>document.getElementById(id);
 const montrer=()=>$("chargement").style.display="flex";
 const cacher=()=>$("chargement").style.display="none";
 const propre=t=>String(t||"").replace(/[<>&"']/g,"");
 function motDePasseValide(m){return m.length>=8&&/[A-Za-z]/.test(m)&&/[0-9]/.test(m)&&/\./.test(m);}
-function partInv(type){return type==="fermee"?0.55:0.50;}
+function partInv(t){return t==="fermee"?0.55:0.50;}
 function ref(p){return p+"-"+Date.now()+"-"+Math.floor(Math.random()*9000+1000);}
-function plusJoursOuvrables(date,n){let d=new Date(date),a=0;while(a<n){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)a++;}return d;}
+function plusJoursOuvrables(d,n){let x=new Date(d),a=0;while(a<n){x.setDate(x.getDate()+1);if(x.getDay()!==0&&x.getDay()!==6)a++;}return x;}
+function dateFr(ms){return new Date(ms).toLocaleString("fr-FR");}
 
 window.afficher=id=>{document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0);if(id==="pageAccueil")animerCompteurs();};
-window.naviguer=(page,nav)=>{
-  afficher(page);
-  document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));
-  $(nav).classList.add("actif");
-};
+window.naviguer=(page,nav)=>{afficher(page);document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));$(nav).classList.add("actif");};
 window.allerProfil=()=>{
-  document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));
-  $("navProfil").classList.add("actif");
+  document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));$("navProfil").classList.add("actif");
   if(!auth.currentUser){afficher("pageConnexion");return;}
   if(auth.currentUser.email===EMAIL_ADMIN){afficher("pageAdmin");return;}
-  if(profil&&profil.statut==="verifie")afficher("pageUser");
+  if(profil&&(profil.statut==="suppression_programmee"||profil.statut==="recours_suppression"))afficher("pageSuppression");
+  else if(profil&&profil.statut==="verifie")afficher("pageUser");
   else if(profil&&profil.statut==="bloque")afficher("pageBloque");
   else afficher("pageAttente");
 };
-window.allerSimulateur=valeur=>{
-  $("simCategorie").value=valeur;
-  naviguer("pageSimulateur","navSimulateur");
-  calculerSimulateur();
-};
+window.allerSimulateur=v=>{$("simCategorie").value=v;naviguer("pageSimulateur","navSimulateur");calculerSimulateur();};
 window.calculerSimulateur=()=>{
   const [taux,jours]=$("simCategorie").value.split("|").map(Number);
-  const montant=Number($("simMontant").value)||0, brut=montant*taux/100;
-  const part=brut*partInv($("simType").value);
+  const montant=Number($("simMontant").value)||0,brut=montant*taux/100,part=brut*partInv($("simType").value);
   const date=new Date();date.setDate(date.getDate()+jours);
   $("simAfficheMontant").textContent=montant.toLocaleString()+" CDF";
   $("simBrut").textContent=brut.toLocaleString()+" CDF";
@@ -442,13 +495,93 @@ window.calculerSimulateur=()=>{
   $("simTotal").textContent=(montant+part).toLocaleString()+" CDF";
   $("simDate").textContent=date.toLocaleDateString("fr-FR");
 };
-
 async function ecriture(reference,libelle,lignes,uid){
-  const debit=lignes.reduce((s,l)=>s+(l.debit||0),0), credit=lignes.reduce((s,l)=>s+(l.credit||0),0);
-  if(debit!==credit) throw new Error("Écriture déséquilibrée");
+  const debit=lignes.reduce((s,l)=>s+(l.debit||0),0),credit=lignes.reduce((s,l)=>s+(l.credit||0),0);
+  if(debit!==credit)throw new Error("Écriture déséquilibrée");
   await setDoc(doc(db,"ecritures_comptables",reference),{reference,libelle,uid:uid||"",lignes,totalDebit:debit,totalCredit:credit,date:serverTimestamp(),creePar:auth.currentUser.uid});
 }
-
+function texteLettre(x,dateSuppression){
+  return "BINTU KaZi SARL\nConfiance · Travail · Transparence\nRépublique Démocratique du Congo\n\nObjet : Notification de suppression définitive de compte\n\nMadame, Monsieur "+x.nom+",\n\nNous vous informons que votre compte BINTU KaZi, enregistré au numéro "+(x.telephone||"")+", a été supprimé définitivement le "+dateFr(dateSuppression)+".\n\nCette décision fait suite à la procédure engagée le "+dateFr(x.dateDecisionSuppression||dateSuppression)+", au motif suivant : "+(x.motifSuppression||"décision administrative")+". Conformément à notre procédure, un délai de recours vous a été accordé avant l'exécution de la suppression, et le compte à rebours vous a été affiché dans votre espace.\n\nNous vous remercions sincèrement pour la confiance que vous avez accordée à BINTU KaZi et pour votre participation à notre communauté.\n\nPour toute question, ou pour une éventuelle réouverture de compte, notre administration reste à votre écoute au +243 987 594 935.\n\nVeuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\nFait le "+dateFr(dateSuppression)+"\n\nLe Directeur Général\n\nWOTO WOTO Benjamin\nBINTU KaZi SARL";
+}
+async function executerSuppression(uid,x){
+  const maintenant=Date.now();
+  await setDoc(doc(db,"lettres_suppression",uid),{uid,nom:x.nom,telephone:x.telephone||"",email:x.email||"",motif:x.motifSuppression||"",lettre:texteLettre(x,maintenant),dateSuppression:maintenant});
+  await deleteDoc(doc(db,"utilisateurs",uid));
+  if(x.telephone)await deleteDoc(doc(db,"annuaire",x.telephone));
+  await addDoc(collection(db,"notifications_admin"),{texte:"Compte supprimé automatiquement par le système : "+x.nom+" ("+(x.telephone||"")+") le "+dateFr(maintenant)+". Motif : "+(x.motifSuppression||""),lu:false,date:serverTimestamp()});
+}
+async function verifierSuppressionsExpirees(){
+  try{
+    const snap=await getDocs(query(collection(db,"utilisateurs"),where("statut","==","suppression_programmee")));
+    for(const d of snap.docs){const x=d.data();if(x.dateSuppressionPrevue&&Date.now()>=x.dateSuppressionPrevue)await executerSuppression(d.id,x);}
+  }catch(e){}
+}
+setInterval(verifierSuppressionsExpirees,60000);
+window.supprimerUtilisateur=(uid,nom,telephone)=>{
+  const fond=document.createElement('div');
+  fond.style.cssText='position:fixed;inset:0;background:rgba(10,31,60,.75);z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px';
+  fond.innerHTML='<div style="background:#fff;border-radius:8px;border-top:4px solid #8b1e1e;padding:26px 22px;max-width:360px;width:100%;font-family:Arial,sans-serif"><div style="font-family:Georgia,serif;font-size:20px;color:#0a1f3c;margin-bottom:14px">BINTU KaZi SARL</div><div style="font-size:15px;color:#333;line-height:1.5;margin-bottom:12px">Programmer la suppression de <b>'+nom+'</b> ?<br>L\'utilisateur recevra une notification et disposera de <b>'+DELAI_SUPPRESSION_HEURES+' heures</b> pour faire un recours. Le chronomètre démarrera immédiatement des deux côtés.</div><textarea id="motifSuppression" rows="3" placeholder="Motif de la suppression (obligatoire)"></textarea><button id="btnAnnulerSuppression" style="background:white;color:#0a1f3c;border:1.5px solid #0a1f3c">Annuler</button><button id="btnConfirmerSuppression" class="rouge">⏳ Lancer le délai de suppression</button></div>';
+  document.body.appendChild(fond);
+  document.getElementById('btnAnnulerSuppression').onclick=()=>fond.remove();
+  document.getElementById('btnConfirmerSuppression').onclick=async()=>{
+    const motif=document.getElementById('motifSuppression').value.trim();
+    if(motif.length<3){alert("Écrivez le motif de la suppression");return;}
+    fond.remove();montrer();
+    try{
+      const debut=Date.now(),fin=debut+DELAI_SUPPRESSION_HEURES*3600000;
+      await updateDoc(doc(db,"utilisateurs",uid),{statut:"suppression_programmee",motifSuppression:motif,dateDecisionSuppression:debut,dateSuppressionPrevue:fin});
+      await addDoc(collection(db,"messages"),{uid,nom,texte:"⚠️ NOTIFICATION ADMINISTRATIVE : la suppression définitive de votre compte est programmée pour le "+dateFr(fin)+". Motif : "+motif+". Vous disposez de "+DELAI_SUPPRESSION_HEURES+" heures pour faire un recours dans votre espace. Le compte à rebours a commencé.",date:serverTimestamp()});
+      cacher();alert("Procédure lancée. "+nom+" a été notifié, suppression prévue le "+dateFr(fin)+".");chargerAdmin();
+    }catch(e){cacher();alert(e.message);}
+  };
+};
+window.annulerSuppression=async uid=>{montrer();try{
+  const snap=await getDoc(doc(db,"utilisateurs",uid)),x=snap.data();
+  await updateDoc(doc(db,"utilisateurs",uid),{statut:"verifie",motifSuppression:"",dateSuppressionPrevue:null});
+  await addDoc(collection(db,"messages"),{uid,nom:x.nom,texte:"✅ Bonne nouvelle : la procédure de suppression de votre compte a été annulée par l'administration. Votre compte reste actif.",date:serverTimestamp()});
+  cacher();alert("Suppression annulée, utilisateur notifié.");chargerAdmin();
+}catch(e){cacher();alert(e.message);}};
+window.supprimerMaintenant=async uid=>{montrer();try{
+  const snap=await getDoc(doc(db,"utilisateurs",uid));
+  await executerSuppression(uid,snap.data());
+  cacher();alert("Compte supprimé définitivement. La lettre administrative est prête pour l'utilisateur.");chargerAdmin();
+}catch(e){cacher();alert(e.message);}};
+window.traiterRecours=async(uid,accepte)=>{montrer();try{
+  const snap=await getDoc(doc(db,"utilisateurs",uid)),x=snap.data();
+  if(accepte){
+    await updateDoc(doc(db,"utilisateurs",uid),{statut:"verifie",motifSuppression:"",dateSuppressionPrevue:null});
+    await addDoc(collection(db,"messages"),{uid,nom:x.nom,texte:"✅ Votre recours a été accepté. La suppression de votre compte est annulée, votre compte reste actif. Merci de votre confiance.",date:serverTimestamp()});
+    cacher();alert("Recours accepté, suppression annulée.");
+  }else{
+    const fin=Date.now()+24*3600000;
+    await updateDoc(doc(db,"utilisateurs",uid),{statut:"suppression_programmee",dateSuppressionPrevue:fin});
+    await addDoc(collection(db,"messages"),{uid,nom:x.nom,texte:"❌ Après examen, votre recours n'a pas été retenu. La suppression définitive de votre compte aura lieu le "+dateFr(fin)+". Le compte à rebours a repris.",date:serverTimestamp()});
+    cacher();alert("Recours rejeté, dernier délai de 24 heures lancé.");
+  }
+  chargerAdmin();
+}catch(e){cacher();alert(e.message);}};
+window.envoyerRecours=async()=>{
+  const texte=$("texteRecours").value.trim();
+  if(texte.length<5){alert("Écrivez les raisons de votre recours");return;}
+  montrer();
+  try{
+    await updateDoc(doc(db,"utilisateurs",auth.currentUser.uid),{statut:"recours_suppression",texteRecours:texte,dateRecours:Date.now()});
+    await addDoc(collection(db,"notifications_admin"),{texte:"⚖️ RECOURS reçu de "+profil.nom+" ("+(profil.telephone||"")+") : "+texte,lu:false,date:serverTimestamp()});
+    profil.statut="recours_suppression";cacher();
+    alert("Votre recours a été transmis à l'administration. La suppression est suspendue pendant son examen.");
+    afficherPageSuppression();
+  }catch(e){cacher();alert(e.message);}
+};
+function afficherPageSuppression(){
+  if(profil.statut==="recours_suppression"){
+    $("texteSuppression").innerHTML="<b>Votre recours est en cours d'examen.</b><br>Motif de la procédure : "+propre(profil.motifSuppression)+"<br>La suppression est suspendue jusqu'à la décision de l'administration.";
+    $("chronoUser").textContent="SUSPENDU";$("chronoUser").dataset.fin="";
+  }else{
+    $("texteSuppression").innerHTML="<b>"+propre(profil.nom)+"</b>, la suppression définitive de votre compte est programmée pour le <b>"+dateFr(profil.dateSuppressionPrevue)+"</b>.<br>Motif : "+propre(profil.motifSuppression);
+    $("chronoUser").dataset.fin=profil.dateSuppressionPrevue;
+  }
+  afficher("pageSuppression");
+}
 window.inscrire=async()=>{
   const nom=$("nom").value.trim(),tel=$("tel").value.trim(),email=$("email").value.trim(),mdp=$("pin").value;
   if(nom.length<2||tel.length<9||!email.includes("@")){$("erreurInscription").innerText="Veuillez vérifier le nom, le numéro et l'email.";return;}
@@ -461,7 +594,6 @@ window.inscrire=async()=>{
     cacher();alert("Compte créé. Il est en attente de vérification.");
   }catch(e){cacher();$("erreurInscription").innerText=e.message;}
 };
-
 window.connecter=async()=>{
   const bloque=Number(localStorage.getItem("blocageConnexion")||0);
   if(Date.now()<bloque){alert("Connexion bloquée encore "+Math.ceil((bloque-Date.now())/60000)+" minute(s).");return;}
@@ -477,7 +609,6 @@ window.connecter=async()=>{
     else $("erreurConnexion").innerText="Numéro ou mot de passe incorrect. Tentative "+t+"/5.";
   }
 };
-
 window.pinOublie=async()=>{
   const tel=$("telConnexion").value.trim();if(tel.length<9){alert("Écrivez d'abord votre numéro.");return;}
   montrer();
@@ -486,20 +617,31 @@ window.pinOublie=async()=>{
   alert("Lien envoyé par email. Choisissez un mot de passe lettres + chiffres + point, ex KaZi.2026");
   }catch(e){cacher();alert(e.message);}
 };
-
 window.connecterAdmin=async()=>{montrer();try{await signInWithEmailAndPassword(auth,$("emailAdmin").value.trim(),$("mdpAdmin").value);}catch(e){cacher();alert("Email ou mot de passe incorrect");}};
 window.mdpAdminOublie=async()=>{const email=$("emailAdmin").value.trim();if(!email.includes("@")){alert("Écrivez votre email administrateur");return;}montrer();try{await sendPasswordResetEmail(auth,email);cacher();alert("Lien envoyé à "+email);}catch(e){cacher();alert(e.message);}};
 window.deconnecter=async()=>{montrer();await signOut(auth);location.reload();};
 
 onAuthStateChanged(auth,async user=>{
   if(!user){cacher();return;}
+  await verifierSuppressionsExpirees();
   if(user.email===EMAIL_ADMIN){
-    try{const a=await getDoc(doc(db,"annonces","general"));if(a.exists())$("texteAnnonce").value=a.data().texte||"";}catch(e){}
+    try{
+      const a=await getDoc(doc(db,"annonces","general"));if(a.exists())$("texteAnnonce").value=a.data().texte||"";
+      const notifs=await getDocs(collection(db,"notifications_admin"));
+      let html="";notifs.forEach(d=>{html+="<div class='danger'>"+propre(d.data().texte)+"</div>";});
+      $("notifAdmin").innerHTML=html;
+    }catch(e){}
     cacher();afficher("pageAdmin");return;
   }
   const snap=await getDoc(doc(db,"utilisateurs",user.uid));
-  if(!snap.exists()){cacher();afficher("pageAttente");return;}
+  if(!snap.exists()){
+    try{const lettre=await getDoc(doc(db,"lettres_suppression",user.uid));
+      if(lettre.exists()){$("contenuLettre").textContent=lettre.data().lettre;cacher();afficher("pageLettre");return;}
+    }catch(e){}
+    cacher();afficher("pageAttente");return;
+  }
   profil=snap.data();
+  if(profil.statut==="suppression_programmee"||profil.statut==="recours_suppression"){cacher();afficherPageSuppression();return;}
   if(profil.statut==="bloque"){cacher();afficher("pageBloque");return;}
   if(profil.statut!=="verifie"){cacher();afficher("pageAttente");return;}
   try{
@@ -522,15 +664,12 @@ window.ouvrirNotifications=()=>{
   html+="<div class='notif'>Sécurité : ne partagez jamais votre mot de passe, même avec un agent.</div>";
   menu.innerHTML=html;menu.style.display="block";$("badgeNotif").style.display="none";
 };
-
 window.publierAnnonce=async()=>{const texte=$("texteAnnonce").value.trim();if(texte.length<3){alert("Écrivez votre message");return;}montrer();try{await setDoc(doc(db,"annonces","general"),{texte,date:serverTimestamp()});cacher();alert("Message publié");}catch(e){cacher();alert(e.message);}};
 window.effacerAnnonce=async()=>{montrer();try{await setDoc(doc(db,"annonces","general"),{texte:"",date:serverTimestamp()});$("texteAnnonce").value="";cacher();alert("Message effacé");}catch(e){cacher();alert(e.message);}};
 window.envoyerMessagePerso=async(uid,nom)=>{const texte=prompt("Message pour "+nom);if(!texte)return;montrer();try{await addDoc(collection(db,"messages"),{uid,nom,texte:texte.trim(),date:serverTimestamp()});cacher();alert("Message envoyé");}catch(e){cacher();alert(e.message);}};
-
 window.calculer=()=>{
   const [taux,jours]=$("categorie").value.split("|").map(Number);
-  const montant=Number($("montantInvesti").value)||0, brut=montant*taux/100;
-  const part=brut*partInv($("typeEpargne").value);
+  const montant=Number($("montantInvesti").value)||0,brut=montant*taux/100,part=brut*partInv($("typeEpargne").value);
   const date=new Date();date.setDate(date.getDate()+jours);
   $("afficheMontant").textContent=montant.toLocaleString()+" CDF";
   $("afficheBrut").textContent=brut.toLocaleString()+" CDF";
@@ -540,7 +679,6 @@ window.calculer=()=>{
   $("afficheDate").textContent=date.toLocaleDateString("fr-FR");
 };
 window.verifier=()=>{$("btnInvestir").disabled=!($("cgu").checked&&$("confidentialite").checked);};
-
 window.investir=async()=>{
   const [taux,jours,nomCategorie]=$("categorie").value.split("|");
   const montant=Number($("montantInvesti").value)||0,type=$("typeEpargne").value;
@@ -552,13 +690,11 @@ window.investir=async()=>{
     await addDoc(collection(db,"operations"),{uid:auth.currentUser.uid,cycleId:cycle.id,nomInvestisseur:profil.nom,telephoneInvestisseur:profil.telephone,typeOperation:"investissement",typeInvestisseur:nomCategorie,typeEpargne:type,moyenPaiement:"a_definir",montant,devise:"CDF",duree:Number(jours),statut:"en_attente_validation",dateOperation:serverTimestamp()});
     dernierCycleId=cycle.id;
     $("montantAPayer").innerText=montant.toLocaleString()+" CDF";
-    $("blocPaiement").style.display="block";
-    cacher();
+    $("blocPaiement").style.display="block";cacher();
     alert("Demande enregistrée. Veuillez effectuer le paiement au numéro officiel affiché ci-dessous.");
     $("blocPaiement").scrollIntoView({behavior:"smooth"});
   }catch(e){cacher();alert(e.message);}
 };
-
 window.afficherNumeroEntreprise=()=>{const [numero]=$("operateurPaiement").value.split("|");$("numeroEntreprise").innerText=numero;};
 window.copierNumeroEntreprise=async()=>{const numero=$("numeroEntreprise").innerText;try{await navigator.clipboard.writeText(numero);alert("Numéro copié : "+numero);}catch(e){alert("Numéro officiel : "+numero);}};
 window.appelerNumeroEntreprise=()=>{window.location.href="tel:"+$("numeroEntreprise").innerText;};
@@ -570,11 +706,9 @@ window.envoyerReferencePaiement=async()=>{
   montrer();
   try{
     await updateDoc(doc(db,"cycles",dernierCycleId),{statut:"paiement_a_verifier",referencePaiementUser:reference,operateurPaiement:operateur,numeroEntreprise:numero});
-    cacher();alert("Référence envoyée. L'administration vérifiera la réception des fonds avant de confirmer votre dépôt.");
-    chargerResume();
+    cacher();alert("Référence envoyée. L'administration vérifiera la réception des fonds avant de confirmer votre dépôt.");chargerResume();
   }catch(e){cacher();alert(e.message);}
 };
-
 async function calculerRetirable(uid){
   let capital=0,benefices=0,payes=0,reserves=0;
   const cycles=await getDocs(query(collection(db,"cycles"),where("uid","==",uid)));
@@ -587,7 +721,6 @@ async function calculerRetirable(uid){
     if(["en_attente","en_verification","approuve","en_paiement"].includes(r.statut))reserves+=r.montant||0;});
   return{capital,benefices,payes,reserves,retirable:capital+benefices-payes-reserves};
 }
-
 window.chargerResume=async()=>{
   if(!auth.currentUser)return;
   try{
@@ -601,10 +734,8 @@ window.chargerResume=async()=>{
     $("historiqueUser").innerHTML=html;
   }catch(e){$("resumeComptable").innerHTML="Situation comptable indisponible : "+propre(e.message);}
 };
-
 window.demanderRetrait=async()=>{
-  const montant=Number($("montantRetrait").value)||0;
-  const numero=$("numeroRetrait").value.trim();
+  const montant=Number($("montantRetrait").value)||0,numero=$("numeroRetrait").value.trim();
   if(numero.length<9){alert("Entrez le numéro qui va recevoir les fonds");return;}
   montrer();
   try{
@@ -615,7 +746,6 @@ window.demanderRetrait=async()=>{
     cacher();alert("Demande enregistrée, montant réservé. Référence : "+docRetrait.id);chargerResume();
   }catch(e){cacher();alert(e.message);}
 };
-
 window.envoyerDemande=async()=>{
   if(!$("empreinte").checked){alert("Veuillez cocher l'engagement relatif à l'empreinte");return;}
   montrer();
@@ -623,21 +753,7 @@ window.envoyerDemande=async()=>{
   cacher();alert("Demande envoyée. Veuillez transmettre vos pièces par WhatsApp.");}catch(e){cacher();alert(e.message);}
 };
 window.envoyerPieces=()=>{const texte=encodeURIComponent("Bonjour BINTU KaZi, je suis "+$("nomDemandeur").value+" ("+$("telDemandeur").value+"). Voici mes pièces.");window.open("https://wa.me/"+NUMERO_ADMIN+"?text="+texte,"_blank");};
-
 window.changerStatut=async(uid,statut)=>{montrer();try{await updateDoc(doc(db,"utilisateurs",uid),{statut});cacher();alert("Statut : "+statut);chargerAdmin();}catch(e){cacher();alert(e.message);}};
-
-// Suppression définitive d'un utilisateur
-window.supprimerUtilisateur=async(uid,nom,telephone)=>{
-  const confirmation=prompt("Suppression DÉFINITIVE de "+nom+".\nCette action est irréversible.\nÉcrivez SUPPRIMER pour confirmer :");
-  if(confirmation!=="SUPPRIMER"){alert("Suppression annulée");return;}
-  montrer();
-  try{
-    await deleteDoc(doc(db,"utilisateurs",uid));
-    if(telephone)await deleteDoc(doc(db,"annuaire",telephone));
-    cacher();alert("Utilisateur supprimé définitivement : "+nom);chargerAdmin();
-  }catch(e){cacher();alert(e.message);}
-};
-
 window.confirmerDepot=async cycleId=>{
   const snap0=await getDoc(doc(db,"cycles",cycleId));
   const deja=snap0.exists()?(snap0.data().referencePaiementUser||""):"";
@@ -653,12 +769,11 @@ window.confirmerDepot=async cycleId=>{
     cacher();alert("Dépôt confirmé, cycle démarré");chargerAdmin();
   }catch(e){cacher();alert(e.message);}
 };
-
 window.validerResultat=async cycleId=>{
   const saisie=prompt("Bénéfice réel constaté en CDF. Perte = nombre négatif, ex -5000");
   if(saisie===null)return;const reel=Number(saisie);montrer();
   try{
-    const snap=await getDoc(doc(db,"cycles",cycleId));const c=snap.data();
+    const snap=await getDoc(doc(db,"cycles",cycleId)),c=snap.data();
     if(["resultat_valide","cloture"].includes(c.statut))throw new Error("Résultat déjà validé");
     let part=0,societe=0,fonds=0,perte=0;
     if(reel>0){part=Math.round(reel*partInv(c.typeEpargne));societe=reel-part;fonds=Math.round(societe*0.30);}
@@ -671,11 +786,10 @@ window.validerResultat=async cycleId=>{
     cacher();alert("Résultat validé. Part investisseur : "+part.toLocaleString()+" CDF");chargerAdmin();
   }catch(e){cacher();alert(e.message);}
 };
-
 window.approuverRetrait=async id=>{montrer();try{await updateDoc(doc(db,"retraits",id),{statut:"approuve",dateApprobation:serverTimestamp()});cacher();alert("Approuvé et réservé, pas encore payé");chargerAdmin();}catch(e){cacher();alert(e.message);}};
 window.payerRetrait=async id=>{
   const reference=prompt("Référence du paiement réellement effectué :");if(!reference)return;montrer();
-  try{const snap=await getDoc(doc(db,"retraits",id));const r=snap.data();
+  try{const snap=await getDoc(doc(db,"retraits",id)),r=snap.data();
     if(r.statut==="paye")throw new Error("Déjà payé, double paiement bloqué");
     if(!["approuve","en_paiement"].includes(r.statut))throw new Error("Approuvez d'abord");
     await updateDoc(doc(db,"retraits",id),{statut:"paye",referencePaiement:reference,datePaiement:serverTimestamp()});
@@ -685,18 +799,29 @@ window.payerRetrait=async id=>{
   }catch(e){cacher();alert(e.message);}
 };
 window.refuserRetrait=async id=>{const motif=prompt("Motif du refus obligatoire :");if(!motif)return;montrer();try{await updateDoc(doc(db,"retraits",id),{statut:"refuse",motifRefus:motif});cacher();alert("Retrait refusé, réservation libérée");chargerAdmin();}catch(e){cacher();alert(e.message);}};
-
 window.chargerAdmin=async()=>{
   montrer();
   try{
+    await verifierSuppressionsExpirees();
     let html="<h3>Utilisateurs</h3>";
     const utilisateurs=await getDocs(collection(db,"utilisateurs"));
     utilisateurs.forEach(d=>{const x=d.data();
       html+="<div class='alerte'><b>"+propre(x.nom)+"</b> — "+propre(x.telephone)+"<br>"+propre(x.email)+"<br>Statut : <b>"+propre(x.statut)+"</b>";
-      html+="<button class='bleu' onclick=\"envoyerMessagePerso('"+d.id+"','"+propre(x.nom)+"')\">Envoyer un message</button>";
-      if(x.statut!=="verifie")html+="<button onclick=\"changerStatut('"+d.id+"','verifie')\">Valider / Débloquer</button>";
-      if(x.statut!=="bloque")html+="<button class='rouge' onclick=\"changerStatut('"+d.id+"','bloque')\">Bloquer</button>";
-      html+="<button class='noir' onclick=\"supprimerUtilisateur('"+d.id+"','"+propre(x.nom)+"','"+propre(x.telephone)+"')\">🗑 Supprimer définitivement</button>";
+      if(x.statut==="suppression_programmee"){
+        html+="<div class='chrono'><div class='libelle'>Suppression définitive dans</div><div class='temps compte-rebours' data-fin='"+x.dateSuppressionPrevue+"'>--:--:--</div></div>";
+        html+="Motif : "+propre(x.motifSuppression)+"<br>Prévue le : "+dateFr(x.dateSuppressionPrevue);
+        html+="<button onclick=\"annulerSuppression('"+d.id+"')\">✅ Annuler la suppression</button>";
+        html+="<button class='noir' onclick=\"supprimerMaintenant('"+d.id+"')\">🗑 Supprimer maintenant</button>";
+      }else if(x.statut==="recours_suppression"){
+        html+="<div class='danger'><b>⚖️ Recours en cours d'examen</b><br>"+propre(x.texteRecours)+"</div>";
+        html+="<button onclick=\"traiterRecours('"+d.id+"',true)\">✅ Accepter le recours</button>";
+        html+="<button class='rouge' onclick=\"traiterRecours('"+d.id+"',false)\">❌ Rejeter le recours (24h)</button>";
+      }else{
+        html+="<button class='bleu' onclick=\"envoyerMessagePerso('"+d.id+"','"+propre(x.nom)+"')\">Envoyer un message</button>";
+        if(x.statut!=="verifie")html+="<button onclick=\"changerStatut('"+d.id+"','verifie')\">Valider / Débloquer</button>";
+        if(x.statut!=="bloque")html+="<button class='rouge' onclick=\"changerStatut('"+d.id+"','bloque')\">Bloquer</button>";
+        html+="<button class='noir' onclick=\"supprimerUtilisateur('"+d.id+"','"+propre(x.nom)+"','"+propre(x.telephone)+"')\">⏳ Programmer la suppression</button>";
+      }
       html+="</div>";});
     html+="<h3>Cycles et dépôts</h3>";
     const cycles=await getDocs(collection(db,"cycles"));
