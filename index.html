@@ -19,10 +19,15 @@ body{font-family:Georgia,'Times New Roman',serif;background:#f7f7f5;margin:0;pad
 .card h3{color:#0a1f3c}
 .hero{margin-top:-42px;position:relative;z-index:2}
 .surtitre{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#c9a227;font-weight:bold}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #e5e0d5;border-bottom:1px solid #e5e0d5;margin:24px 0}
-.stat{text-align:center;padding:20px 6px}
-.stat b{display:block;font-family:Georgia,serif;font-weight:normal;font-size:26px;color:#0a1f3c}
-.stat span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8a7a4a}
+.stats-pro{background:#0a1f3c;border:2px solid #c9a227;border-radius:14px;padding:22px 14px;margin:24px 0;text-align:center}
+.stats-pro h3{color:white;font-family:Georgia,serif;font-weight:normal;letter-spacing:2px;margin:0 0 4px}
+.stats-pro .sous{color:#c9a227;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.stat{background:white;border-radius:12px;padding:16px 4px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.stat .symbole{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 8px;background:#c9a227;border:2px solid #0a1f3c;border-radius:50%;font-size:26px}
+.stat b{display:block;font-family:Georgia,serif;font-size:21px;color:#0a1f3c;line-height:1.2}
+.stat span{display:block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#4a5568;font-weight:bold;margin-top:5px;line-height:1.45}
+.stats-pro .pied{color:white;font-style:italic;font-size:13.5px;margin-top:18px}
 table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
 th{background:#0a1f3c;color:white;text-align:left;padding:12px;font-weight:normal;letter-spacing:1px}
 td{padding:12px;border-bottom:1px solid #eee}
@@ -64,7 +69,7 @@ input[type=checkbox]{width:auto}
 #menuNotifications{display:none}
 .notif{background:#f7f8fa;border-left:3px solid #0a1f3c;padding:12px;margin:8px 0}
 .notif.perso{border-left:3px solid #c9a227}
-@media(max-width:600px){.piliers{grid-template-columns:1fr}.header h1{font-size:31px}}
+@media(max-width:600px){.piliers{grid-template-columns:1fr}.header h1{font-size:31px}.stat b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -99,11 +104,25 @@ window.alert = function(message){
 <div class="surtitre">Plateforme d'investissement participatif</div>
 <h2>Financer le travail réel, en toute transparence</h2>
 <p>BINTU KaZi relie les épargnants, en République Démocratique du Congo et dans la diaspora, aux commerçants, artisans et agriculteurs porteurs d'activités économiques. Chaque investissement finance une activité identifiée, suit un cycle défini et fait l'objet d'une comptabilité vérifiable.</p>
+
+<div class="stats-pro">
+<h3>BINTU KaZi EN CHIFFRES</h3>
+<div class="sous">Confiance · Travail · Transparence</div>
 <div class="stats">
-<div class="stat"><b>10.000</b><span>CDF minimum</span></div>
-<div class="stat"><b>30 à 90</b><span>Jours par cycle</span></div>
-<div class="stat"><b>4</b><span>Secteurs financés</span></div>
+<div class="stat"><div class="symbole">💰</div><b class="compteur" data-valeur="10000" data-format="milliers">0</b><span>CDF minimum pour investir</span></div>
+<div class="stat"><div class="symbole">🏪</div><b class="compteur" data-valeur="4">0</b><span>Secteurs financés</span></div>
+<div class="stat"><div class="symbole">📅</div><b><i class="compteur" data-valeur="30" style="font-style:normal">0</i> à <i class="compteur" data-valeur="90" style="font-style:normal">0</i></b><span>Jours par cycle</span></div>
+<div class="stat"><div class="symbole">📈</div><b><i class="compteur" data-valeur="20" style="font-style:normal">0</i> %</b><span>Bénéfice brut visé maximal</span></div>
+<div class="stat"><div class="symbole">🤝</div><b><i class="compteur" data-valeur="55" style="font-style:normal">0</i> %</b><span>Part maximale investisseur</span></div>
+<div class="stat"><div class="symbole">🛡️</div><b><i class="compteur" data-valeur="30" style="font-style:normal">0</i> %</b><span>Fonds de protection</span></div>
+<div class="stat"><div class="symbole">✅</div><b class="compteur" data-valeur="5">0</b><span>Jours de vérification comptable</span></div>
+<div class="stat"><div class="symbole">📱</div><b class="compteur" data-valeur="2">0</b><span>Opérateurs Mobile Money officiels</span></div>
+<div class="stat"><div class="symbole">🔒</div><b><i class="compteur" data-valeur="100" style="font-style:normal">0</i> %</b><span>Dépôts confirmés après réception</span></div>
 </div>
+<div class="pied">Investir dès 10.000 CDF dans le travail réel</div>
+</div>
+<p style="font-size:13px;color:#666">Le bénéfice brut visé varie selon le secteur : 20 % en commerce rapide, 12 % en alimentation, 10 % chez les artisans et 18 % en agriculture. La part de l'investisseur est de 50 % en épargne ouverte et de 55 % en épargne fermée, calculée sur le bénéfice réel constaté et validé en comptabilité. Le fonds de protection reçoit 30 % de la part de la société.</p>
+
 <h3>Secteurs d'investissement</h3>
 <table>
 <tr><th>Secteur</th><th>Durée du cycle</th><th>Bénéfice brut visé</th></tr>
@@ -356,10 +375,26 @@ window.alert = function(message){
 </nav>
 <a class="whatsapp" href="https://wa.me/243987594935?text=Bonjour%20BINTU%20KaZi" target="_blank">💬</a>
 
+<script>
+// Statistiques animées
+function animerCompteurs(){
+  document.querySelectorAll('.compteur').forEach(el=>{
+    const cible=Number(el.dataset.valeur), debut=performance.now(), duree=1800;
+    function pas(t){
+      const p=Math.min((t-debut)/duree,1), valeur=Math.round(cible*(1-Math.pow(1-p,3)));
+      el.textContent = el.dataset.format==='milliers' ? valeur.toLocaleString('fr-FR').replace(/\s/g,'.') : valeur;
+      if(p<1) requestAnimationFrame(pas);
+    }
+    requestAnimationFrame(pas);
+  });
+}
+window.addEventListener('load',animerCompteurs);
+</script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",authDomain:"bintu-kazi-eb19e.firebaseapp.com",projectId:"bintu-kazi-eb19e",storageBucket:"bintu-kazi-eb19e.firebasestorage.app",messagingSenderId:"1046998295688",appId:"1:1046998295688:web:61dc1fbd1ae57cc8cdeb3d",measurementId:"G-984X2R0PTR"};
 const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
@@ -376,7 +411,7 @@ function partInv(type){return type==="fermee"?0.55:0.50;}
 function ref(p){return p+"-"+Date.now()+"-"+Math.floor(Math.random()*9000+1000);}
 function plusJoursOuvrables(date,n){let d=new Date(date),a=0;while(a<n){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)a++;}return d;}
 
-window.afficher=id=>{document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0);};
+window.afficher=id=>{document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0);if(id==="pageAccueil")animerCompteurs();};
 window.naviguer=(page,nav)=>{
   afficher(page);
   document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));
@@ -591,6 +626,18 @@ window.envoyerPieces=()=>{const texte=encodeURIComponent("Bonjour BINTU KaZi, je
 
 window.changerStatut=async(uid,statut)=>{montrer();try{await updateDoc(doc(db,"utilisateurs",uid),{statut});cacher();alert("Statut : "+statut);chargerAdmin();}catch(e){cacher();alert(e.message);}};
 
+// Suppression définitive d'un utilisateur
+window.supprimerUtilisateur=async(uid,nom,telephone)=>{
+  const confirmation=prompt("Suppression DÉFINITIVE de "+nom+".\nCette action est irréversible.\nÉcrivez SUPPRIMER pour confirmer :");
+  if(confirmation!=="SUPPRIMER"){alert("Suppression annulée");return;}
+  montrer();
+  try{
+    await deleteDoc(doc(db,"utilisateurs",uid));
+    if(telephone)await deleteDoc(doc(db,"annuaire",telephone));
+    cacher();alert("Utilisateur supprimé définitivement : "+nom);chargerAdmin();
+  }catch(e){cacher();alert(e.message);}
+};
+
 window.confirmerDepot=async cycleId=>{
   const snap0=await getDoc(doc(db,"cycles",cycleId));
   const deja=snap0.exists()?(snap0.data().referencePaiementUser||""):"";
@@ -649,6 +696,7 @@ window.chargerAdmin=async()=>{
       html+="<button class='bleu' onclick=\"envoyerMessagePerso('"+d.id+"','"+propre(x.nom)+"')\">Envoyer un message</button>";
       if(x.statut!=="verifie")html+="<button onclick=\"changerStatut('"+d.id+"','verifie')\">Valider / Débloquer</button>";
       if(x.statut!=="bloque")html+="<button class='rouge' onclick=\"changerStatut('"+d.id+"','bloque')\">Bloquer</button>";
+      html+="<button class='noir' onclick=\"supprimerUtilisateur('"+d.id+"','"+propre(x.nom)+"','"+propre(x.telephone)+"')\">🗑 Supprimer définitivement</button>";
       html+="</div>";});
     html+="<h3>Cycles et dépôts</h3>";
     const cycles=await getDocs(collection(db,"cycles"));
