@@ -75,6 +75,23 @@ input[type=checkbox]{width:auto}
 #menuNotifications{display:none}
 .notif{background:#f7f8fa;border-left:3px solid #0a1f3c;padding:12px;margin:8px 0}
 .notif.perso{border-left:3px solid #c9a227}
+.rapport{background:white;border:1px solid #e3e6eb;padding:26px 22px;margin:16px 0;font-family:Georgia,serif;color:#1a2332}
+.rapport-entete{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid #c9a227;padding-bottom:16px}
+.rapport-logo{text-align:center;width:170px}
+.rapport-logo .nom{font-size:19px;letter-spacing:2px;color:#0a1f3c;margin-top:4px}
+.rapport-logo .nom span{color:#c9a227}
+.rapport-droite{text-align:right;font-size:14px;line-height:1.8}
+.rapport h2{text-align:center;border:0;text-decoration:underline;margin:22px 0 6px}
+.rapport .destinataire{text-align:center;font-style:italic;margin-bottom:18px}
+.rapport table{font-family:Arial,sans-serif;font-size:13px}
+.rapport-pied{border-top:3px solid #c9a227;margin-top:26px;padding-top:12px;text-align:center;font-size:12.5px;color:#4a5568;line-height:1.8;font-family:Arial,sans-serif}
+@media print{
+body *{visibility:hidden}
+#zoneRapport,#zoneRapport *{visibility:visible}
+#zoneRapport{position:absolute;top:0;left:0;width:100%}
+.rapport{border:0;margin:0}
+.rapport-pied{position:fixed;bottom:0;left:0;width:100%}
+}
 @media(max-width:600px){.piliers{grid-template-columns:1fr}.header h1{font-size:31px}.stat b{font-size:18px}}
 </style>
 </head>
@@ -312,6 +329,19 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <button class="bleu" onclick="ouvrirManuel('reglement')">📖 Règlement intérieur</button>
 <button class="bleu" onclick="ouvrirManuel('confidentialite')">🔒 Politique de confidentialité</button>
 <hr>
+<h3>📄 Rapport administratif</h3>
+<input id="rapportCharge" placeholder="Chargé de fournir le rapport : nom et fonction">
+<select id="rapportType">
+<option value="general">Rapport général de l'activité</option>
+<option value="utilisateurs">Rapport des utilisateurs</option>
+<option value="cycles">Rapport des cycles et dépôts</option>
+<option value="retraits">Rapport des retraits</option>
+<option value="demandes">Rapport des demandes de financement</option>
+</select>
+<button class="orange" onclick="genererRapport()">📄 Générer le rapport</button>
+<button onclick="telechargerRapport()">⬇ Télécharger / Imprimer le rapport</button>
+<div id="zoneRapport"></div>
+<hr>
 <button onclick="chargerAdmin()">Charger utilisateurs, cycles, retraits, demandes</button>
 <div id="listeAdmin"></div>
 <button class="rouge" onclick="deconnecter()">Se déconnecter</button>
@@ -366,7 +396,16 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <button class="bleu" onclick="afficher('pageApropos')">À propos de nous</button>
 </div>
 
-<div class="footer-pro">BINTU KaZi — Société en cours de création<br>Fondateur : WOTO WOTO Benjamin<br>Numéros officiels : Vodacom M-Pesa 0833087123 · Airtel Money 0987594935<br>© 2026 BINTU KaZi. Tous droits réservés.</div>
+<div class="footer-pro">
+BINTU KaZi — Société en cours de création<br>
+Fondateur : WOTO WOTO Benjamin<br>
+Numéros officiels : Vodacom M-Pesa 0833087123 · Airtel Money 0987594935<br>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:14px auto 4px">
+<button class="bleu" onclick="ouvrirManuel('reglement')" style="margin:0">📖 Règlement intérieur</button>
+<button class="bleu" onclick="ouvrirManuel('confidentialite')" style="margin:0">🔒 Confidentialité</button>
+</div>
+© 2026 BINTU KaZi. Tous droits réservés.
+</div>
 
 <nav class="barre-bas">
 <button id="navAccueil" class="actif" onclick="naviguer('pageAccueil','navAccueil')"><span>🏠</span>Accueil</button>
@@ -378,7 +417,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <a class="whatsapp" href="https://wa.me/243987594935?text=Bonjour%20BINTU%20KaZi" target="_blank">💬</a>
 
 <script>
-// Statistiques animées
 function animerCompteurs(){
   document.querySelectorAll('.compteur').forEach(el=>{
     const cible=Number(el.dataset.valeur),debut=performance.now(),duree=1800;
@@ -389,7 +427,6 @@ function animerCompteurs(){
   });
 }
 window.addEventListener('load',animerCompteurs);
-// Chronomètres de suppression
 setInterval(()=>{
   document.querySelectorAll('.compte-rebours').forEach(el=>{
     const fin=Number(el.dataset.fin||0);if(!fin)return;
@@ -401,7 +438,6 @@ setInterval(()=>{
   });
 },1000);
 
-// ===== Manuels BINTU KaZi, lecture page par page =====
 const MANUELS={
 reglement:{nom:"📖 Règlement intérieur",pages:[
 ["Couverture","BINTU KaZi SARL\n\nRÈGLEMENT INTÉRIEUR DE L'ENTREPRISE\n\nDevise : Nos valeurs, notre force.\nConfiance, Travail, Transparence.\n\nSiège social : Kinshasa, République démocratique du Congo.\nAdresse d'exploitation : Avenue Kazimoto, n° 11, commune Annexe, Lubumbashi, Haut-Katanga, RDC.\n\nRCCM : À compléter après immatriculation.\nIdentification nationale : À compléter.\nNuméro impôt : À compléter.\nReprésentant légal : WOTO WOTO Benjamin, Directeur Général.\nDate d'adoption : À compléter."],
@@ -799,6 +835,82 @@ window.payerRetrait=async id=>{
   }catch(e){cacher();alert(e.message);}
 };
 window.refuserRetrait=async id=>{const motif=prompt("Motif du refus obligatoire :");if(!motif)return;montrer();try{await updateDoc(doc(db,"retraits",id),{statut:"refuse",motifRefus:motif});cacher();alert("Retrait refusé, réservation libérée");chargerAdmin();}catch(e){cacher();alert(e.message);}};
+window.genererRapport=async()=>{
+  const charge=$("rapportCharge").value.trim();
+  if(charge.length<3){alert("Écrivez le nom et la fonction de celui qui fournit le rapport");return;}
+  montrer();
+  try{
+    const type=$("rapportType").value;
+    const utilisateurs=await getDocs(collection(db,"utilisateurs"));
+    const cycles=await getDocs(collection(db,"cycles"));
+    const retraits=await getDocs(collection(db,"retraits"));
+    const demandes=await getDocs(collection(db,"demandes"));
+    let capital=0,benefices=0,payes=0;
+    cycles.forEach(d=>{const c=d.data();if(["cycle_en_cours","resultat_valide","cloture"].includes(c.statut))capital+=c.capital||0;if(["resultat_valide","cloture"].includes(c.statut))benefices+=c.partInvestisseur||0;});
+    retraits.forEach(d=>{if(d.data().statut==="paye")payes+=d.data().montant||0;});
+    const titres={general:"RAPPORT GÉNÉRAL DE L'ACTIVITÉ",utilisateurs:"RAPPORT DES UTILISATEURS",cycles:"RAPPORT DES CYCLES ET DÉPÔTS",retraits:"RAPPORT DES RETRAITS",demandes:"RAPPORT DES DEMANDES DE FINANCEMENT"};
+    let corps="";
+    if(type==="general"){
+      corps="<table><tr><th>Rubrique</th><th>Nombre / Montant</th></tr>"
+      +"<tr><td>Utilisateurs enregistrés</td><td>"+utilisateurs.size+"</td></tr>"
+      +"<tr><td>Cycles d'investissement</td><td>"+cycles.size+"</td></tr>"
+      +"<tr><td>Capital confirmé</td><td>"+capital.toLocaleString()+" CDF</td></tr>"
+      +"<tr><td>Bénéfices validés des investisseurs</td><td>"+benefices.toLocaleString()+" CDF</td></tr>"
+      +"<tr><td>Retraits payés</td><td>"+payes.toLocaleString()+" CDF</td></tr>"
+      +"<tr><td>Demandes de financement</td><td>"+demandes.size+"</td></tr></table>"
+      +"<p>Le présent rapport présente la situation générale de l'activité de BINTU KaZi SARL à la date de sa génération, sur la base des données enregistrées dans le système.</p>";
+    }
+    if(type==="utilisateurs"){
+      corps="<table><tr><th>Nom</th><th>Téléphone</th><th>Statut</th></tr>";
+      utilisateurs.forEach(d=>{const x=d.data();corps+="<tr><td>"+propre(x.nom)+"</td><td>"+propre(x.telephone)+"</td><td>"+propre(x.statut)+"</td></tr>";});
+      corps+="</table>";
+    }
+    if(type==="cycles"){
+      corps="<table><tr><th>Investisseur</th><th>Secteur</th><th>Capital</th><th>Statut</th></tr>";
+      cycles.forEach(d=>{const c=d.data();corps+="<tr><td>"+propre(c.nomInvestisseur)+"</td><td>"+propre(c.activite)+"</td><td>"+(c.capital||0).toLocaleString()+" CDF</td><td>"+propre(c.statut)+"</td></tr>";});
+      corps+="</table><p>Capital confirmé total : <b>"+capital.toLocaleString()+" CDF</b></p>";
+    }
+    if(type==="retraits"){
+      corps="<table><tr><th>Nom</th><th>Montant</th><th>Moyen</th><th>Statut</th></tr>";
+      retraits.forEach(d=>{const r=d.data();corps+="<tr><td>"+propre(r.nom)+"</td><td>"+(r.montant||0).toLocaleString()+" CDF</td><td>"+propre(r.moyen)+"</td><td>"+propre(r.statut)+"</td></tr>";});
+      corps+="</table><p>Total payé : <b>"+payes.toLocaleString()+" CDF</b></p>";
+    }
+    if(type==="demandes"){
+      corps="<table><tr><th>Nom</th><th>Secteur</th><th>Montant demandé</th><th>Statut</th></tr>";
+      demandes.forEach(d=>{const x=d.data();corps+="<tr><td>"+propre(x.nom)+"</td><td>"+propre(x.categorie)+"</td><td>"+(x.montantDemande||0).toLocaleString()+" CDF</td><td>"+propre(x.statut)+"</td></tr>";});
+      corps+="</table>";
+    }
+    const aujourdhui=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+    $("zoneRapport").innerHTML=
+    "<div class='rapport'>"
+    +"<div class='rapport-entete'>"
+    +"<div class='rapport-logo'>"
+    +"<svg width='150' height='150' viewBox='0 0 150 150'>"
+    +"<defs><path id='cercleDevise' d='M75,75 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0'/></defs>"
+    +"<circle cx='75' cy='75' r='72' fill='none' stroke='#c9a227' stroke-width='2'/>"
+    +"<circle cx='75' cy='75' r='50' fill='none' stroke='#0a1f3c' stroke-width='1.5'/>"
+    +"<text font-size='11.5' letter-spacing='2.5' fill='#0a1f3c' font-family='Arial' font-weight='bold'><textPath href='#cercleDevise'>CONFIANCE · TRAVAIL · TRANSPARENCE · </textPath></text>"
+    +"<image href='IMG-20261220-WA8349.jpg' x='32' y='32' width='86' height='86' clip-path='circle(43px at 43px 43px)'/>"
+    +"</svg>"
+    +"<div class='nom'>BINTU <span>KaZi</span> SARL</div>"
+    +"</div>"
+    +"<div class='rapport-droite'>Fait à Lubumbashi, le <b>"+aujourdhui+"</b><br><br>Chargé de fournir le rapport :<br><b>"+propre(charge)+"</b></div>"
+    +"</div>"
+    +"<h2>"+titres[type]+"</h2>"
+    +"<div class='destinataire'>Au Directeur Général de BINTU KaZi SARL</div>"
+    +corps
+    +"<p style='margin-top:26px'>Fait à Lubumbashi, le "+aujourdhui+"</p>"
+    +"<p>Le chargé de fournir le rapport<br><br><b>"+propre(charge)+"</b><br>Signature</p>"
+    +"<div class='rapport-pied'>BINTU KaZi SARL — Siège social : Kinshasa, RDC · Exploitation : Avenue Kazimoto n°11, commune Annexe, Lubumbashi, Haut-Katanga, RDC<br>Site internet : https://wotobenjamin20-png.github.io/bintu-kazi/ · WhatsApp : +243 987 594 935<br>Numéros officiels : Vodacom M-Pesa 0833087123 · Airtel Money 0987594935</div>"
+    +"</div>";
+    cacher();
+    $("zoneRapport").scrollIntoView({behavior:"smooth"});
+  }catch(e){cacher();alert(e.message);}
+};
+window.telechargerRapport=()=>{
+  if(!$("zoneRapport").innerHTML){alert("Générez d'abord le rapport");return;}
+  window.print();
+};
 window.chargerAdmin=async()=>{
   montrer();
   try{
