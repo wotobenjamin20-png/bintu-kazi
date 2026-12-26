@@ -70,6 +70,23 @@ input[type=checkbox]{width:auto}
 <body>
 <div id="chargement"><div class="roue"></div><div>Veuillez patienter...</div></div>
 
+<!-- Fenêtre BINTU KaZi SARL -->
+<div id="bintuAlert" style="display:none;position:fixed;inset:0;background:rgba(10,31,60,.75);z-index:10000;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#ffffff;border-radius:8px;border-top:4px solid #c9a227;padding:26px 22px;max-width:350px;width:100%;font-family:Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.4)">
+    <div style="font-family:Georgia,serif;font-size:20px;letter-spacing:1px;color:#0a1f3c;margin-bottom:14px">BINTU KaZi SARL</div>
+    <div id="bintuAlertText" style="font-size:16px;color:#333333;line-height:1.5;margin-bottom:24px;white-space:pre-line"></div>
+    <div style="text-align:right">
+      <button onclick="document.getElementById('bintuAlert').style.display='none'" style="width:auto;background:#0a1f3c;color:#ffffff;border:none;padding:12px 34px;border-radius:4px;font-size:15px;font-weight:bold;letter-spacing:1px;cursor:pointer">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+window.alert = function(message){
+  document.getElementById('bintuAlertText').textContent = message;
+  document.getElementById('bintuAlert').style.display = 'flex';
+};
+</script>
+
 <div class="header">
 <img src="IMG-20261220-WA8349.jpg" alt="BINTU KaZi">
 <h1>BINTU <span>KaZi</span></h1>
