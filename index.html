@@ -80,8 +80,8 @@ input[type=checkbox]{width:auto}
 .notif.perso{border-left:3px solid #c9a227}
 .rapport{background:white;border:1px solid #e3e6eb;padding:26px 22px;margin:16px 0;font-family:Georgia,serif;color:#1a2332}
 .rapport-entete{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid #c9a227;padding-bottom:16px}
-.rapport-logo{text-align:center;width:170px}
-.rapport-logo .nom{font-size:19px;letter-spacing:2px;color:#0a1f3c;margin-top:4px}
+.rapport-logo{text-align:center;width:190px;flex-shrink:0}
+.rapport-logo .nom{font-size:17px;letter-spacing:1.5px;color:#0a1f3c;margin-top:6px;white-space:nowrap}
 .rapport-logo .nom span{color:#c9a227}
 .rapport-droite{text-align:right;font-size:14px;line-height:1.8}
 .rapport h2{text-align:center;border:0;text-decoration:underline;margin:22px 0 6px}
@@ -96,7 +96,6 @@ body *{visibility:hidden}
 .rapport-pied{position:fixed;bottom:0;left:0;width:100%}
 }
 @media(max-width:600px){.piliers{grid-template-columns:1fr}.header h1{font-size:31px}}
-/* ===== VERSION PC PROFESSIONNELLE ===== */
 @media(min-width:900px){
 body{background:linear-gradient(180deg,#eef1f6 0%,#f7f7f5 420px)}
 .header{padding:64px 22px 84px}
@@ -133,7 +132,6 @@ input,select,textarea{padding:16px}
 </head>
 <body>
 <div id="chargement"><div class="roue"></div><div>Veuillez patienter...</div></div>
-
 <div id="bintuAlert" style="display:none;position:fixed;inset:0;background:rgba(10,31,60,.75);z-index:10000;align-items:center;justify-content:center;padding:20px">
 <div style="background:#fff;border-radius:8px;border-top:4px solid #c9a227;padding:26px 22px;max-width:350px;width:100%;font-family:Arial,sans-serif">
 <div style="font-family:Georgia,serif;font-size:20px;color:#0a1f3c;margin-bottom:14px">BINTU KaZi SARL</div>
@@ -143,14 +141,12 @@ input,select,textarea{padding:16px}
 <script>
 window.alert=function(m){document.getElementById('bintuAlertText').textContent=m;document.getElementById('bintuAlert').style.display='flex';};
 </script>
-
 <div class="header">
 <img src="IMG-20261220-WA8349.jpg" alt="BINTU KaZi">
 <h1>BINTU <span>KaZi</span></h1><div class="ligne"></div>
 <p>Confiance &nbsp;·&nbsp; Travail &nbsp;·&nbsp; Transparence</p>
 <p style="text-transform:none;letter-spacing:.5px;font-size:13px;opacity:.75">République Démocratique du Congo et Diaspora</p>
 </div>
-
 <div class="card active hero" id="pageAccueil">
 <div class="surtitre">Plateforme d'investissement participatif</div>
 <h2>Financer le travail réel, en toute transparence</h2>
@@ -193,7 +189,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <button class="orange" onclick="afficher('pageConnexion')">Accéder à mon espace</button>
 <button class="gris" onclick="afficher('pageAdminLogin')">Espace administration</button>
 </div>
-
 <div class="card" id="pageManuel">
 <div class="surtitre">BINTU KaZi SARL</div>
 <h2 id="manuelNom">📖 Manuel</h2>
@@ -207,7 +202,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <select id="manuelSommaire" onchange="allerPageManuel(this.value)"></select>
 <button class="orange" onclick="afficher('pageAccueil')">Fermer le manuel</button>
 </div>
-
 <div class="card" id="pageApropos">
 <div class="surtitre">À propos de nous</div><h2>Qui sommes-nous ?</h2>
 <p><b>BINTU KaZi</b> est une plateforme congolaise d'investissement participatif, fondée par <b>WOTO WOTO Benjamin</b>.</p>
@@ -228,7 +222,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <button onclick="afficher('pageInscription')">Ouvrir un compte investisseur</button>
 <button class="gris" onclick="afficher('pageAccueil')">Retour à l'accueil</button>
 </div>
-
 <div class="card" id="pageInscription">
 <div class="surtitre">Ouverture de compte</div><h2>Inscription</h2>
 <input id="nom" placeholder="Nom complet"><input id="tel" placeholder="WhatsApp +243...">
@@ -239,7 +232,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <p id="erreurInscription" style="color:#8b1e1e;font-weight:bold"></p>
 <button class="gris" onclick="afficher('pageAccueil')">Retour</button>
 </div>
-
 <div class="card" id="pageConnexion">
 <div class="surtitre">Espace investisseur</div><h2>Connexion</h2>
 <input id="telConnexion" placeholder="+243991234567">
@@ -249,10 +241,8 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <p id="erreurConnexion" style="color:#8b1e1e;font-weight:bold"></p>
 <button class="gris" onclick="afficher('pageAccueil')">Retour</button>
 </div>
-
 <div class="card" id="pageAttente"><h2>Vérification en cours</h2><div class="alerte">Votre compte est en attente de vérification par l'administration. Merci de ne pas encore déposer de fonds.</div><button class="rouge" onclick="deconnecter()">Se déconnecter</button></div>
 <div class="card" id="pageBloque"><h2>Accès suspendu</h2><div class="danger">Votre compte a été suspendu par l'administration. Veuillez contacter l'administration.</div><button class="orange" onclick="window.open('https://wa.me/243987594935','_blank')">Contacter l'administration</button><button class="rouge" onclick="deconnecter()">Se déconnecter</button></div>
-
 <div class="card" id="pageSuppression">
 <div class="surtitre">Notification administrative</div>
 <h2>Suppression programmée de votre compte</h2>
@@ -264,14 +254,12 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <button class="bleu" onclick="window.open('https://wa.me/243987594935','_blank')">Contacter l'administration sur WhatsApp</button>
 <button class="rouge" onclick="deconnecter()">Se déconnecter</button>
 </div>
-
 <div class="card" id="pageLettre">
 <div class="surtitre">BINTU KaZi SARL</div><h2>Lettre administrative</h2>
 <div class="lettre" id="contenuLettre"></div>
 <button class="orange" onclick="window.open('https://wa.me/243987594935','_blank')">Contacter l'administration</button>
 <button class="rouge" onclick="deconnecter()">Fermer ma session</button>
 </div>
-
 <div class="card" id="pageUser">
 <div class="annonce" id="annonceGenerale"></div>
 <div class="succes" id="messageBienvenue"></div>
@@ -338,7 +326,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <button class="bleu" onclick="envoyerPieces()">Transmettre mes pièces par WhatsApp</button>
 <button class="rouge" onclick="deconnecter()">Se déconnecter</button>
 </div>
-
 <div class="card" id="pageAdminLogin">
 <div class="surtitre">Accès réservé</div><h2>Administration</h2>
 <input id="emailAdmin" type="email" placeholder="Email administrateur">
@@ -347,7 +334,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <button class="gris" onclick="mdpAdminOublie()">Mot de passe oublié ?</button>
 <button class="gris" onclick="afficher('pageAccueil')">Retour</button>
 </div>
-
 <div class="card" id="pageAdmin">
 <div class="surtitre">Gestion</div><h2>Administration BINTU KaZi</h2>
 <div id="notifAdmin"></div>
@@ -375,7 +361,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <div id="listeAdmin"></div>
 <button class="rouge" onclick="deconnecter()">Se déconnecter</button>
 </div>
-
 <div class="card" id="pageSecteurs">
 <div class="surtitre">Catalogue</div><h2>Nos secteurs d'investissement</h2>
 <div class="carte-secteur"><h3>Commerce rapide</h3><p>Cycle de 30 jours. Bénéfice brut visé : <b>20 %</b>.</p><button onclick="allerSimulateur('20|30|Commerce rapide')">Simuler ce secteur</button></div>
@@ -384,7 +369,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <div class="carte-secteur"><h3>Agriculture</h3><p>Cycle de 90 jours. Bénéfice brut visé : <b>18 %</b>.</p><button onclick="allerSimulateur('18|90|Agriculture')">Simuler ce secteur</button></div>
 <div class="alerte">Notre engagement : nous travaillons pour atteindre les taux visés et protéger le capital de nos investisseurs. Le résultat final dépend de l'activité réelle financée.</div>
 </div>
-
 <div class="card" id="pageSimulateur">
 <div class="surtitre">Simulateur</div><h2>Estimez votre investissement</h2>
 <select id="simCategorie" onchange="calculerSimulateur()">
@@ -408,7 +392,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 </div>
 <button class="orange" onclick="afficher('pageInscription')">Ouvrir un compte pour investir</button>
 </div>
-
 <div class="card" id="pageCommunaute">
 <div class="surtitre">Communauté</div><h2>La communauté BINTU KaZi</h2>
 <p>Épargnants de la RDC et de la diaspora, commerçants, artisans et agriculteurs : une même communauté, un même travail.</p>
@@ -424,7 +407,6 @@ window.alert=function(m){document.getElementById('bintuAlertText').textContent=m
 <button class="bleu" onclick="ouvrirManuel('confidentialite')">🔒 Politique de confidentialité</button>
 <button class="bleu" onclick="afficher('pageApropos')">À propos de nous</button>
 </div>
-
 <div class="footer-pro">
 BINTU KaZi — Société en cours de création<br>
 Fondateur : WOTO WOTO Benjamin<br>
@@ -436,7 +418,6 @@ Numéros officiels : Vodacom M-Pesa 0833087123 · Airtel Money 0987594935<br>
 </div>
 © 2026 BINTU KaZi. Tous droits réservés.
 </div>
-
 <nav class="barre-bas">
 <button id="navAccueil" class="actif" onclick="naviguer('pageAccueil','navAccueil')"><span>🏠</span>Accueil</button>
 <button id="navSecteurs" onclick="naviguer('pageSecteurs','navSecteurs')"><span>▦</span>Secteurs</button>
@@ -445,19 +426,8 @@ Numéros officiels : Vodacom M-Pesa 0833087123 · Airtel Money 0987594935<br>
 <button id="navProfil" onclick="allerProfil()"><span>👤</span>Profil</button>
 </nav>
 <a class="whatsapp" href="https://wa.me/243987594935?text=Bonjour%20BINTU%20KaZi" target="_blank">💬</a>
-
 <script>
-setInterval(()=>{
-  document.querySelectorAll('.compte-rebours').forEach(el=>{
-    const fin=Number(el.dataset.fin||0);if(!fin)return;
-    let r=Math.max(0,fin-Date.now());
-    const j=Math.floor(r/86400000);r%=86400000;
-    const h=Math.floor(r/3600000);r%=3600000;
-    const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);
-    el.textContent=(j>0?j+"j ":"")+String(h).padStart(2,'0')+":"+String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');
-  });
-},1000);
-
+setInterval(()=>{document.querySelectorAll('.compte-rebours').forEach(el=>{const fin=Number(el.dataset.fin||0);if(!fin)return;let r=Math.max(0,fin-Date.now());const j=Math.floor(r/86400000);r%=86400000;const h=Math.floor(r/3600000);r%=3600000;const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);el.textContent=(j>0?j+"j ":"")+String(h).padStart(2,'0')+":"+String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');});},1000);
 const ECRANS_TV=[
 ["💰","10.000 CDF","Minimum pour investir","Pas besoin d'être riche pour commencer. Avec 10.000 CDF seulement, vous entrez dans l'investissement et votre argent finance une activité réelle."],
 ["🏪","4","Secteurs financés","Commerce rapide, alimentation, artisans et agriculture. Vous choisissez le secteur qui correspond à votre objectif et à votre durée."],
@@ -467,30 +437,10 @@ const ECRANS_TV=[
 ["🛡️","30 %","Fonds de protection","30 % de la part de la société alimentent un fonds de protection. C'est notre réserve pour protéger le capital de nos investisseurs."],
 ["✅","5 jours","Vérification comptable","Après la fin du cycle, nous prenons jusqu'à 5 jours ouvrables pour vérifier les comptes avant de valider le résultat. Aucune distribution sans vérification."],
 ["📱","2","Opérateurs Mobile Money officiels","Vodacom M-Pesa 0833087123 et Airtel Money 0987594935. Ce sont les seuls numéros officiels de l'entreprise, aucun agent ne reçoit sur son numéro personnel."],
-["🔒","100 %","Dépôts confirmés après réception","Votre dépôt n'est confirmé que lorsque l'argent est réellement reçu par l'entreprise. Pas de confirmation fictive, pas de solde inventé."]
-];
+["🔒","100 %","Dépôts confirmés après réception","Votre dépôt n'est confirmé que lorsque l'argent est réellement reçu par l'entreprise. Pas de confirmation fictive, pas de solde inventé."]];
 let tvIndex=0;
-function tvAfficher(){
-  const e=ECRANS_TV[tvIndex],ecran=document.getElementById('ecranTv');
-  if(!ecran)return;
-  ecran.style.opacity=0;
-  setTimeout(()=>{
-    document.getElementById('tvSymbole').textContent=e[0];
-    document.getElementById('tvValeur').textContent=e[1];
-    document.getElementById('tvTitre').textContent=e[2];
-    document.getElementById('tvUtilite').textContent=e[3];
-    document.querySelectorAll('#tvPoints span').forEach((p,i)=>p.classList.toggle('actif',i===tvIndex));
-    ecran.style.opacity=1;
-  },350);
-}
-window.addEventListener('load',()=>{
-  const points=document.getElementById('tvPoints');
-  if(!points)return;
-  ECRANS_TV.forEach(()=>points.appendChild(document.createElement('span')));
-  tvAfficher();
-  setInterval(()=>{tvIndex=(tvIndex+1)%ECRANS_TV.length;tvAfficher();},4500);
-});
-
+function tvAfficher(){const e=ECRANS_TV[tvIndex],ecran=document.getElementById('ecranTv');if(!ecran)return;ecran.style.opacity=0;setTimeout(()=>{document.getElementById('tvSymbole').textContent=e[0];document.getElementById('tvValeur').textContent=e[1];document.getElementById('tvTitre').textContent=e[2];document.getElementById('tvUtilite').textContent=e[3];document.querySelectorAll('#tvPoints span').forEach((p,i)=>p.classList.toggle('actif',i===tvIndex));ecran.style.opacity=1;},350);}
+window.addEventListener('load',()=>{const points=document.getElementById('tvPoints');if(!points)return;ECRANS_TV.forEach(()=>points.appendChild(document.createElement('span')));tvAfficher();setInterval(()=>{tvIndex=(tvIndex+1)%ECRANS_TV.length;tvAfficher();},4500);});
 const MANUELS={
 reglement:{nom:"📖 Règlement intérieur",pages:[
 ["Couverture","BINTU KaZi SARL\n\nRÈGLEMENT INTÉRIEUR DE L'ENTREPRISE\n\nDevise : Nos valeurs, notre force.\nConfiance, Travail, Transparence.\n\nSiège social : Kinshasa, République démocratique du Congo.\nAdresse d'exploitation : Avenue Kazimoto, n° 11, commune Annexe, Lubumbashi, Haut-Katanga, RDC.\n\nRCCM : À compléter après immatriculation.\nIdentification nationale : À compléter.\nNuméro impôt : À compléter.\nReprésentant légal : WOTO WOTO Benjamin, Directeur Général.\nDate d'adoption : À compléter."],
@@ -503,8 +453,7 @@ reglement:{nom:"📖 Règlement intérieur",pages:[
 ["Titre VI : Hygiène, santé et sécurité","Article 21 : Hygiène des locaux\nChaque travailleur contribue à la propreté et à l'hygiène des locaux professionnels.\n\nArticle 22 : Sécurité au travail\nRespecter les consignes de sécurité. Signaler sans délai les risques, accidents et incidents au responsable compétent.\n\nArticle 23 : Protection des personnes et des biens\nChaque travailleur contribue à la protection des personnes, des équipements, des documents et des biens de l'entreprise."],
 ["Titre VII : Discipline et sanctions","Article 24 : Respect de la discipline\nTout manquement peut entraîner une procédure disciplinaire dans le respect de la législation.\n\nArticle 25 : Manquements professionnels\nAbsences injustifiées, retards répétés, refus injustifié d'une instruction légitime, divulgation d'informations confidentielles, fraude, détournement de fonds, falsification de documents, non-respect volontaire des règles de sécurité.\n\nArticle 26 : Procédure disciplinaire\nInformation écrite des faits reprochés, au moins 48 heures pour présenter ses explications et sa défense, décision écrite, motivée et signée par l'autorité compétente, recours écrit dans les 7 jours.\n\nÉchelle des sanctions : 1. Avertissement verbal consigné au dossier. 2. Blâme écrit. 3. Réprimande écrite. 4. Mise à pied disciplinaire, maximum 15 jours, deux fois par an au maximum. 5. Licenciement avec préavis. 6. Licenciement pour faute lourde, sans préavis, notamment en cas de vol, détournement, fraude ou réception d'argent sur un numéro personnel.\n\nArticle 27 : Interdiction des sanctions pécuniaires\nAucune amende disciplinaire. Retenues et réparations uniquement dans les conditions prévues par la loi."],
 ["Titre VIII : Représentation","Article 28 : Relations professionnelles\nRespect, courtoisie, responsabilité et transparence entre travailleurs, responsables, partenaires et utilisateurs.\n\nArticle 29 : Représentation officielle\nSeules les personnes expressément autorisées représentent BINTU KaZi auprès des administrations, institutions, partenaires et médias. Nul n'engage juridiquement ou financièrement l'entreprise hors de ses pouvoirs.\n\nArticle 30 : Image et réputation\nChaque travailleur préserve l'image de BINTU KaZi. Toute communication officielle est exacte, professionnelle et conforme aux orientations de l'entreprise."],
-["Titre IX : Dispositions finales et signatures","Article 31 : Conformité à la législation\nApplication conforme à la Constitution, au Code du travail et aux textes en vigueur en RDC.\n\nArticle 32 : Modification du règlement\nModification selon l'évolution de l'entreprise et de la législation, après procédure légale de consultation, communication, dépôt et visa.\n\nArticle 33 : Entrée en vigueur\nAprès consultation des représentants des travailleurs et procédure auprès de l'Inspection du Travail compétente. Porté à la connaissance de tous par affichage.\n\nFait à Kinshasa, le ____ / ____ / ______\n\nPOUR BINTU KaZi SARL\nLe représentant légal / Gérant\nWOTO WOTO Benjamin, Directeur Général\nSignature et cachet\n\nCONSULTATION DES REPRÉSENTANTS DES TRAVAILLEURS\nDate de communication du projet, date des observations, nom, observations, signature.\n\nVISA DE L'INSPECTION DU TRAVAIL\nInspection compétente, référence du dossier, date du visa, autorité, cachet et signature."]
-]},
+["Titre IX : Dispositions finales et signatures","Article 31 : Conformité à la législation\nApplication conforme à la Constitution, au Code du travail et aux textes en vigueur en RDC.\n\nArticle 32 : Modification du règlement\nModification selon l'évolution de l'entreprise et de la législation, après procédure légale de consultation, communication, dépôt et visa.\n\nArticle 33 : Entrée en vigueur\nAprès consultation des représentants des travailleurs et procédure auprès de l'Inspection du Travail compétente. Porté à la connaissance de tous par affichage.\n\nFait à Kinshasa, le ____ / ____ / ______\n\nPOUR BINTU KaZi SARL\nLe représentant légal / Gérant\nWOTO WOTO Benjamin, Directeur Général\nSignature et cachet\n\nCONSULTATION DES REPRÉSENTANTS DES TRAVAILLEURS\nDate de communication du projet, date des observations, nom, observations, signature.\n\nVISA DE L'INSPECTION DU TRAVAIL\nInspection compétente, référence du dossier, date du visa, autorité, cachet et signature."]]},
 confidentialite:{nom:"🔒 Politique de confidentialité",pages:[
 ["Couverture","BINTU KaZi SARL\n\nPOLITIQUE DE CONFIDENTIALITÉ ET DE PROTECTION DES DONNÉES PERSONNELLES\n\nSlogan : Nos valeurs, notre force. Confiance, Travail, Transparence.\n\nDénomination : BINTU KaZi SARL (société en création)\nSiège social : Kinshasa, République démocratique du Congo.\nAdresse d'exploitation : Avenue Kazimoto, n° 11, commune Annexe, Lubumbashi, Haut-Katanga, RDC.\nApplication : BINTU KaZi\nContact WhatsApp : +243 987 594 935\nAdresse électronique : wotobenjamin20@gmail.com"],
 ["Articles 1 et 2 : Objet et responsable","ARTICLE 1 : OBJET\nInformer les utilisateurs sur la collecte, l'utilisation, la conservation, la protection et la communication de leurs données personnelles. BINTU KaZi accorde une importance particulière à la confidentialité, à la sécurité et au respect de la vie privée. Cette politique s'applique aux visiteurs, personnes inscrites, utilisateurs actifs et personnes qui communiquent avec BINTU KaZi.\n\nARTICLE 2 : RESPONSABLE DU TRAITEMENT\nLe traitement est effectué sous la responsabilité de BINTU KaZi SARL, société en création en RDC. La direction détermine les finalités et les moyens du traitement.\n\nContact : WhatsApp +243 987 594 935, e-mail wotobenjamin20@gmail.com."],
@@ -514,38 +463,17 @@ confidentialite:{nom:"🔒 Politique de confidentialité",pages:[
 ["Articles 8 et 9 : Sécurité et conservation","ARTICLE 8 : SÉCURITÉ\nMesures techniques et organisationnelles contre les accès non autorisés, la divulgation abusive, la modification frauduleuse, la perte et la destruction : gestion des droits d'accès, protection des identifiants, règles de sécurité de la base de données, surveillance des opérations sensibles.\n\nAucun système ne garantit une sécurité absolue. En cas d'incident, mesures appropriées selon les obligations légales.\n\nARTICLE 9 : DURÉE DE CONSERVATION\nDurée proportionnée aux finalités : durée du compte, nature des informations, historique des opérations, obligations comptables, fiscales et légales, réclamations et litiges, sécurité.\n\nÀ l'expiration, suppression, anonymisation ou archivage lorsque la loi le permet ou l'exige. La clôture du compte n'efface pas nécessairement immédiatement tous les documents et historiques, notamment comptables."],
 ["Articles 10 et 11 : Vos droits","ARTICLE 10 : DROITS DES UTILISATEURS\nSelon le Code du numérique et les lois applicables en RDC : 1. Être informé. 2. Accéder à ses données. 3. Rectifier les informations inexactes. 4. Demander l'effacement lorsque les conditions légales sont réunies. 5. S'opposer à certains traitements lorsque la loi le permet. 6. Retirer son consentement lorsque le traitement repose sur celui-ci. 7. Connaître les destinataires de ses données.\n\nCes droits ne suppriment pas les obligations légales de conservation.\n\nARTICLE 11 : PROCÉDURE\nDemande au service d'assistance précisant nom, numéro associé au compte, e-mail si disponible, nature de la demande et éléments de vérification d'identité. Examen dans les délais légaux. Informations complémentaires raisonnables possibles pour éviter tout accès non autorisé."],
 ["Articles 12 et 13 : Partage et Code du numérique","ARTICLE 12 : PARTAGE DES DONNÉES\nCommunication uniquement si nécessaire au service demandé, à un prestataire technique autorisé, avec le consentement de l'utilisateur, en cas d'obligation légale ou de demande d'une autorité compétente conformément à la loi.\n\nARTICLE 13 : CODE DU NUMÉRIQUE DE LA RDC\nRespect de l'ordonnance-loi n° 23/010 du 13 mars 2023 : licéité et finalités déterminées, explicites et légitimes ; transparence et confidentialité ; données adéquates, pertinentes, exactes et non excessives ; transferts vers un État tiers selon les garanties légales ; respect des droits d'accès, rectification et effacement ; information obligatoire avant ou au moment de la collecte sur le responsable, les finalités, les catégories, les destinataires, le caractère obligatoire ou facultatif, les droits, les réclamations, la durée de conservation, les décisions automatisées et les transferts ; sécurité des données."],
-["Articles 14 à 20 : WhatsApp, contact, signature","ARTICLE 14 : WHATSAPP\nCommunications soumises aux conditions de WhatsApp. Ne jamais transmettre mot de passe ou codes de validation. Documents limités au nécessaire, accès limité aux personnes habilitées.\n\nARTICLE 15 : COOKIES\nTechnologies techniques nécessaires au fonctionnement, à la sécurité et aux préférences. Information et choix requis pour les technologies non indispensables.\n\nARTICLE 16 : PROTECTION DES COMPTES\nChaque utilisateur protège ses identifiants. Interdit de communiquer son mot de passe, partager ses codes, utiliser l'identification d'un autre ou accéder sans autorisation à un compte. Signaler immédiatement toute activité suspecte.\n\nARTICLE 17 : AUTRES TEXTES\nOrdonnance-loi n° 23/010 du 13 mars 2023 portant Code du numérique et autres textes applicables en RDC. Adaptation aux évolutions légales.\n\nARTICLE 18 : MODIFICATION\nModification possible selon l'évolution des services, des fonctionnalités, de la technique ou de la loi. Toute modification importante est portée à la connaissance des utilisateurs. La version applicable est accessible dans l'application, dans ce manuel.\n\nARTICLE 19 : CONTACT ET RÉCLAMATIONS\nWhatsApp +243 987 594 935, e-mail wotobenjamin20@gmail.com, Avenue Kazimoto n°11, commune Annexe, Lubumbashi, Haut-Katanga, RDC.\n\nARTICLE 20 : ENTRÉE EN VIGUEUR\nAprès adoption par la direction et publication sur les supports officiels. Portée à la connaissance des utilisateurs avant ou au moment de la collecte.\n\nENGAGEMENT DE BINTU KaZi SARL\nRespecter la vie privée, protéger les informations personnelles et assurer une gestion responsable et transparente des données.\n\nPOUR BINTU KaZi SARL\nLa Direction générale\nWOTO WOTO Benjamin, Directeur Général"]
-]}
-};
+["Articles 14 à 20 : WhatsApp, contact, signature","ARTICLE 14 : WHATSAPP\nCommunications soumises aux conditions de WhatsApp. Ne jamais transmettre mot de passe ou codes de validation. Documents limités au nécessaire, accès limité aux personnes habilitées.\n\nARTICLE 15 : COOKIES\nTechnologies techniques nécessaires au fonctionnement, à la sécurité et aux préférences. Information et choix requis pour les technologies non indispensables.\n\nARTICLE 16 : PROTECTION DES COMPTES\nChaque utilisateur protège ses identifiants. Interdit de communiquer son mot de passe, partager ses codes, utiliser l'identification d'un autre ou accéder sans autorisation à un compte. Signaler immédiatement toute activité suspecte.\n\nARTICLE 17 : AUTRES TEXTES\nOrdonnance-loi n° 23/010 du 13 mars 2023 portant Code du numérique et autres textes applicables en RDC. Adaptation aux évolutions légales.\n\nARTICLE 18 : MODIFICATION\nModification possible selon l'évolution des services, des fonctionnalités, de la technique ou de la loi. Toute modification importante est portée à la connaissance des utilisateurs. La version applicable est accessible dans l'application, dans ce manuel.\n\nARTICLE 19 : CONTACT ET RÉCLAMATIONS\nWhatsApp +243 987 594 935, e-mail wotobenjamin20@gmail.com, Avenue Kazimoto n°11, commune Annexe, Lubumbashi, Haut-Katanga, RDC.\n\nARTICLE 20 : ENTRÉE EN VIGUEUR\nAprès adoption par la direction et publication sur les supports officiels. Portée à la connaissance des utilisateurs avant ou au moment de la collecte.\n\nENGAGEMENT DE BINTU KaZi SARL\nRespecter la vie privée, protéger les informations personnelles et assurer une gestion responsable et transparente des données.\n\nPOUR BINTU KaZi SARL\nLa Direction générale\nWOTO WOTO Benjamin, Directeur Général"]]}};
 let manuelActuel=null,pageActuelle=0;
-function afficherPageManuel(){
-  const m=MANUELS[manuelActuel],p=m.pages[pageActuelle];
-  document.getElementById('manuelNom').textContent=m.nom;
-  document.getElementById('manuelTitre').textContent=p[0];
-  document.getElementById('manuelContenu').textContent=p[1];
-  const numero="Page "+(pageActuelle+1)+" / "+m.pages.length;
-  document.getElementById('manuelPageHaut').textContent=numero;
-  document.getElementById('manuelPageBas').textContent="— "+numero+" —";
-  document.getElementById('btnPagePrec').disabled=pageActuelle===0;
-  document.getElementById('btnPageSuiv').disabled=pageActuelle===m.pages.length-1;
-  document.getElementById('manuelSommaire').value=pageActuelle;
-  window.scrollTo(0,0);
-}
-function ouvrirManuel(cle){
-  manuelActuel=cle;pageActuelle=0;
-  const s=document.getElementById('manuelSommaire');s.innerHTML="";
-  MANUELS[cle].pages.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent="Page "+(i+1)+" : "+p[0];s.appendChild(o);});
-  afficher('pageManuel');afficherPageManuel();
-}
+function afficherPageManuel(){const m=MANUELS[manuelActuel],p=m.pages[pageActuelle];document.getElementById('manuelNom').textContent=m.nom;document.getElementById('manuelTitre').textContent=p[0];document.getElementById('manuelContenu').textContent=p[1];const numero="Page "+(pageActuelle+1)+" / "+m.pages.length;document.getElementById('manuelPageHaut').textContent=numero;document.getElementById('manuelPageBas').textContent="— "+numero+" —";document.getElementById('btnPagePrec').disabled=pageActuelle===0;document.getElementById('btnPageSuiv').disabled=pageActuelle===m.pages.length-1;document.getElementById('manuelSommaire').value=pageActuelle;window.scrollTo(0,0);}
+function ouvrirManuel(cle){manuelActuel=cle;pageActuelle=0;const s=document.getElementById('manuelSommaire');s.innerHTML="";MANUELS[cle].pages.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent="Page "+(i+1)+" : "+p[0];s.appendChild(o);});afficher('pageManuel');afficherPageManuel();}
 function pageManuel(sens){pageActuelle=Math.min(Math.max(pageActuelle+sens,0),MANUELS[manuelActuel].pages.length-1);afficherPageManuel();}
 function allerPageManuel(i){pageActuelle=Number(i);afficherPageManuel();}
 </script>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 const firebaseConfig={apiKey:"AIzaSyCcv5zs2NspSXTzKkG7JiUO9sHNDrsBJj0",authDomain:"bintu-kazi-eb19e.firebaseapp.com",projectId:"bintu-kazi-eb19e",storageBucket:"bintu-kazi-eb19e.firebasestorage.app",messagingSenderId:"1046998295688",appId:"1:1046998295688:web:61dc1fbd1ae57cc8cdeb3d",measurementId:"G-984X2R0PTR"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const EMAIL_ADMIN="wotobenjamin20@gmail.com",NUMERO_ADMIN="243987594935";
@@ -561,456 +489,99 @@ function partInv(t){return t==="fermee"?0.55:0.50;}
 function ref(p){return p+"-"+Date.now()+"-"+Math.floor(Math.random()*9000+1000);}
 function plusJoursOuvrables(d,n){let x=new Date(d),a=0;while(a<n){x.setDate(x.getDate()+1);if(x.getDay()!==0&&x.getDay()!==6)a++;}return x;}
 function dateFr(ms){return new Date(ms).toLocaleString("fr-FR");}
-
 window.afficher=id=>{document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0);};
 window.naviguer=(page,nav)=>{afficher(page);document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));$(nav).classList.add("actif");};
-window.allerProfil=()=>{
-  document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));$("navProfil").classList.add("actif");
-  if(!auth.currentUser){afficher("pageConnexion");return;}
-  if(auth.currentUser.email===EMAIL_ADMIN){afficher("pageAdmin");return;}
-  if(profil&&(profil.statut==="suppression_programmee"||profil.statut==="recours_suppression"))afficher("pageSuppression");
-  else if(profil&&profil.statut==="verifie")afficher("pageUser");
-  else if(profil&&profil.statut==="bloque")afficher("pageBloque");
-  else afficher("pageAttente");
-};
+window.allerProfil=()=>{document.querySelectorAll(".barre-bas button").forEach(b=>b.classList.remove("actif"));$("navProfil").classList.add("actif");if(!auth.currentUser){afficher("pageConnexion");return;}if(auth.currentUser.email===EMAIL_ADMIN){afficher("pageAdmin");return;}if(profil&&(profil.statut==="suppression_programmee"||profil.statut==="recours_suppression"))afficher("pageSuppression");else if(profil&&profil.statut==="verifie")afficher("pageUser");else if(profil&&profil.statut==="bloque")afficher("pageBloque");else afficher("pageAttente");};
 window.allerSimulateur=v=>{$("simCategorie").value=v;naviguer("pageSimulateur","navSimulateur");calculerSimulateur();};
-window.calculerSimulateur=()=>{
-  const [taux,jours]=$("simCategorie").value.split("|").map(Number);
-  const montant=Number($("simMontant").value)||0,brut=montant*taux/100,part=brut*partInv($("simType").value);
-  const date=new Date();date.setDate(date.getDate()+jours);
-  $("simAfficheMontant").textContent=montant.toLocaleString()+" CDF";
-  $("simBrut").textContent=brut.toLocaleString()+" CDF";
-  $("simPart").textContent=part.toLocaleString()+" CDF";
-  $("simTotal").textContent=(montant+part).toLocaleString()+" CDF";
-  $("simDate").textContent=date.toLocaleDateString("fr-FR");
-};
-async function ecriture(reference,libelle,lignes,uid){
-  const debit=lignes.reduce((s,l)=>s+(l.debit||0),0),credit=lignes.reduce((s,l)=>s+(l.credit||0),0);
-  if(debit!==credit)throw new Error("Écriture déséquilibrée");
-  await setDoc(doc(db,"ecritures_comptables",reference),{reference,libelle,uid:uid||"",lignes,totalDebit:debit,totalCredit:credit,date:serverTimestamp(),creePar:auth.currentUser.uid});
-}
-function texteLettre(x,dateSuppression){
-  return "BINTU KaZi SARL\nConfiance · Travail · Transparence\nRépublique Démocratique du Congo\n\nObjet : Notification de suppression définitive de compte\n\nMadame, Monsieur "+x.nom+",\n\nNous vous informons que votre compte BINTU KaZi, enregistré au numéro "+(x.telephone||"")+", a été supprimé définitivement le "+dateFr(dateSuppression)+".\n\nCette décision fait suite à la procédure engagée le "+dateFr(x.dateDecisionSuppression||dateSuppression)+", au motif suivant : "+(x.motifSuppression||"décision administrative")+". Conformément à notre procédure, un délai de recours vous a été accordé avant l'exécution de la suppression, et le compte à rebours vous a été affiché dans votre espace.\n\nNous vous remercions sincèrement pour la confiance que vous avez accordée à BINTU KaZi et pour votre participation à notre communauté.\n\nPour toute question, ou pour une éventuelle réouverture de compte, notre administration reste à votre écoute au +243 987 594 935.\n\nVeuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\nFait le "+dateFr(dateSuppression)+"\n\nLe Directeur Général\n\nWOTO WOTO Benjamin\nBINTU KaZi SARL";
-}
-async function executerSuppression(uid,x){
-  const maintenant=Date.now();
-  await setDoc(doc(db,"lettres_suppression",uid),{uid,nom:x.nom,telephone:x.telephone||"",email:x.email||"",motif:x.motifSuppression||"",lettre:texteLettre(x,maintenant),dateSuppression:maintenant});
-  await deleteDoc(doc(db,"utilisateurs",uid));
-  if(x.telephone)await deleteDoc(doc(db,"annuaire",x.telephone));
-  await addDoc(collection(db,"notifications_admin"),{texte:"Compte supprimé automatiquement par le système : "+x.nom+" ("+(x.telephone||"")+") le "+dateFr(maintenant)+". Motif : "+(x.motifSuppression||""),lu:false,date:serverTimestamp()});
-}
-async function verifierSuppressionsExpirees(){
-  try{
-    const snap=await getDocs(query(collection(db,"utilisateurs"),where("statut","==","suppression_programmee")));
-    for(const d of snap.docs){const x=d.data();if(x.dateSuppressionPrevue&&Date.now()>=x.dateSuppressionPrevue)await executerSuppression(d.id,x);}
-  }catch(e){}
-}
+window.calculerSimulateur=()=>{const [taux,jours]=$("simCategorie").value.split("|").map(Number);const montant=Number($("simMontant").value)||0,brut=montant*taux/100,part=brut*partInv($("simType").value);const date=new Date();date.setDate(date.getDate()+jours);$("simAfficheMontant").textContent=montant.toLocaleString()+" CDF";$("simBrut").textContent=brut.toLocaleString()+" CDF";$("simPart").textContent=part.toLocaleString()+" CDF";$("simTotal").textContent=(montant+part).toLocaleString()+" CDF";$("simDate").textContent=date.toLocaleDateString("fr-FR");};
+async function ecriture(reference,libelle,lignes,uid){const debit=lignes.reduce((s,l)=>s+(l.debit||0),0),credit=lignes.reduce((s,l)=>s+(l.credit||0),0);if(debit!==credit)throw new Error("Écriture déséquilibrée");await setDoc(doc(db,"ecritures_comptables",reference),{reference,libelle,uid:uid||"",lignes,totalDebit:debit,totalCredit:credit,date:serverTimestamp(),creePar:auth.currentUser.uid});}
+function texteLettre(x,dateSuppression){return "BINTU KaZi SARL\nConfiance · Travail · Transparence\nRépublique Démocratique du Congo\n\nObjet : Notification de suppression définitive de compte\n\nMadame, Monsieur "+x.nom+",\n\nNous vous informons que votre compte BINTU KaZi, enregistré au numéro "+(x.telephone||"")+", a été supprimé définitivement le "+dateFr(dateSuppression)+".\n\nCette décision fait suite à la procédure engagée le "+dateFr(x.dateDecisionSuppression||dateSuppression)+", au motif suivant : "+(x.motifSuppression||"décision administrative")+". Conformément à notre procédure, un délai de recours vous a été accordé avant l'exécution de la suppression, et le compte à rebours vous a été affiché dans votre espace.\n\nNous vous remercions sincèrement pour la confiance que vous avez accordée à BINTU KaZi et pour votre participation à notre communauté.\n\nPour toute question, ou pour une éventuelle réouverture de compte, notre administration reste à votre écoute au +243 987 594 935.\n\nVeuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\nFait le "+dateFr(dateSuppression)+"\n\nLe Directeur Général\n\nWOTO WOTO Benjamin\nBINTU KaZi SARL";}
+async function executerSuppression(uid,x){const maintenant=Date.now();await setDoc(doc(db,"lettres_suppression",uid),{uid,nom:x.nom,telephone:x.telephone||"",email:x.email||"",motif:x.motifSuppression||"",lettre:texteLettre(x,maintenant),dateSuppression:maintenant});await deleteDoc(doc(db,"utilisateurs",uid));if(x.telephone)await deleteDoc(doc(db,"annuaire",x.telephone));await addDoc(collection(db,"notifications_admin"),{texte:"Compte supprimé automatiquement par le système : "+x.nom+" ("+(x.telephone||"")+") le "+dateFr(maintenant)+". Motif : "+(x.motifSuppression||""),lu:false,date:serverTimestamp()});}
+async function verifierSuppressionsExpirees(){try{const snap=await getDocs(query(collection(db,"utilisateurs"),where("statut","==","suppression_programmee")));for(const d of snap.docs){const x=d.data();if(x.dateSuppressionPrevue&&Date.now()>=x.dateSuppressionPrevue)await executerSuppression(d.id,x);}}catch(e){}}
 setInterval(verifierSuppressionsExpirees,60000);
-window.supprimerUtilisateur=(uid,nom,telephone)=>{
-  const fond=document.createElement('div');
-  fond.style.cssText='position:fixed;inset:0;background:rgba(10,31,60,.75);z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px';
-  fond.innerHTML='<div style="background:#fff;border-radius:8px;border-top:4px solid #8b1e1e;padding:26px 22px;max-width:360px;width:100%;font-family:Arial,sans-serif"><div style="font-family:Georgia,serif;font-size:20px;color:#0a1f3c;margin-bottom:14px">BINTU KaZi SARL</div><div style="font-size:15px;color:#333;line-height:1.5;margin-bottom:12px">Programmer la suppression de <b>'+nom+'</b> ?<br>L\'utilisateur recevra une notification et disposera de <b>'+DELAI_SUPPRESSION_HEURES+' heures</b> pour faire un recours. Le chronomètre démarrera immédiatement des deux côtés.</div><textarea id="motifSuppression" rows="3" placeholder="Motif de la suppression (obligatoire)"></textarea><button id="btnAnnulerSuppression" style="background:white;color:#0a1f3c;border:1.5px solid #0a1f3c">Annuler</button><button id="btnConfirmerSuppression" class="rouge">⏳ Lancer le délai de suppression</button></div>';
-  document.body.appendChild(fond);
-  document.getElementById('btnAnnulerSuppression').onclick=()=>fond.remove();
-  document.getElementById('btnConfirmerSuppression').onclick=async()=>{
-    const motif=document.getElementById('motifSuppression').value.trim();
-    if(motif.length<3){alert("Écrivez le motif de la suppression");return;}
-    fond.remove();montrer();
-    try{
-      const debut=Date.now(),fin=debut+DELAI_SUPPRESSION_HEURES*3600000;
-      await updateDoc(doc(db,"utilisateurs",uid),{statut:"suppression_programmee",motifSuppression:motif,dateDecisionSuppression:debut,dateSuppressionPrevue:fin});
-      await addDoc(collection(db,"messages"),{uid,nom,texte:"⚠️ NOTIFICATION ADMINISTRATIVE : la suppression définitive de votre compte est programmée pour le "+dateFr(fin)+". Motif : "+motif+". Vous disposez de "+DELAI_SUPPRESSION_HEURES+" heures pour faire un recours dans votre espace. Le compte à rebours a commencé.",date:serverTimestamp()});
-      cacher();alert("Procédure lancée. "+nom+" a été notifié, suppression prévue le "+dateFr(fin)+".");chargerAdmin();
-    }catch(e){cacher();alert(e.message);}
-  };
-};
-window.annulerSuppression=async uid=>{montrer();try{
-  const snap=await getDoc(doc(db,"utilisateurs",uid)),x=snap.data();
-  await updateDoc(doc(db,"utilisateurs",uid),{statut:"verifie",motifSuppression:"",dateSuppressionPrevue:null});
-  await addDoc(collection(db,"messages"),{uid,nom:x.nom,texte:"✅ Bonne nouvelle : la procédure de suppression de votre compte a été annulée par l'administration. Votre compte reste actif.",date:serverTimestamp()});
-  cacher();alert("Suppression annulée, utilisateur notifié.");chargerAdmin();
-}catch(e){cacher();alert(e.message);}};
-window.supprimerMaintenant=async uid=>{montrer();try{
-  const snap=await getDoc(doc(db,"utilisateurs",uid));
-  await executerSuppression(uid,snap.data());
-  cacher();alert("Compte supprimé définitivement. La lettre administrative est prête pour l'utilisateur.");chargerAdmin();
-}catch(e){cacher();alert(e.message);}};
-window.traiterRecours=async(uid,accepte)=>{montrer();try{
-  const snap=await getDoc(doc(db,"utilisateurs",uid)),x=snap.data();
-  if(accepte){
-    await updateDoc(doc(db,"utilisateurs",uid),{statut:"verifie",motifSuppression:"",dateSuppressionPrevue:null});
-    await addDoc(collection(db,"messages"),{uid,nom:x.nom,texte:"✅ Votre recours a été accepté. La suppression de votre compte est annulée, votre compte reste actif. Merci de votre confiance.",date:serverTimestamp()});
-    cacher();alert("Recours accepté, suppression annulée.");
-  }else{
-    const fin=Date.now()+24*3600000;
-    await updateDoc(doc(db,"utilisateurs",uid),{statut:"suppression_programmee",dateSuppressionPrevue:fin});
-    await addDoc(collection(db,"messages"),{uid,nom:x.nom,texte:"❌ Après examen, votre recours n'a pas été retenu. La suppression définitive de votre compte aura lieu le "+dateFr(fin)+". Le compte à rebours a repris.",date:serverTimestamp()});
-    cacher();alert("Recours rejeté, dernier délai de 24 heures lancé.");
-  }
-  chargerAdmin();
-}catch(e){cacher();alert(e.message);}};
-window.envoyerRecours=async()=>{
-  const texte=$("texteRecours").value.trim();
-  if(texte.length<5){alert("Écrivez les raisons de votre recours");return;}
-  montrer();
-  try{
-    await updateDoc(doc(db,"utilisateurs",auth.currentUser.uid),{statut:"recours_suppression",texteRecours:texte,dateRecours:Date.now()});
-    await addDoc(collection(db,"notifications_admin"),{texte:"⚖️ RECOURS reçu de "+profil.nom+" ("+(profil.telephone||"")+") : "+texte,lu:false,date:serverTimestamp()});
-    profil.statut="recours_suppression";cacher();
-    alert("Votre recours a été transmis à l'administration. La suppression est suspendue pendant son examen.");
-    afficherPageSuppression();
-  }catch(e){cacher();alert(e.message);}
-};
-function afficherPageSuppression(){
-  if(profil.statut==="recours_suppression"){
-    $("texteSuppression").innerHTML="<b>Votre recours est en cours d'examen.</b><br>Motif de la procédure : "+propre(profil.motifSuppression)+"<br>La suppression est suspendue jusqu'à la décision de l'administration.";
-    $("chronoUser").textContent="SUSPENDU";$("chronoUser").dataset.fin="";
-  }else{
-    $("texteSuppression").innerHTML="<b>"+propre(profil.nom)+"</b>, la suppression définitive de votre compte est programmée pour le <b>"+dateFr(profil.dateSuppressionPrevue)+"</b>.<br>Motif : "+propre(profil.motifSuppression);
-    $("chronoUser").dataset.fin=profil.dateSuppressionPrevue;
-  }
-  afficher("pageSuppression");
-}
-window.inscrire=async()=>{
-  const nom=$("nom").value.trim(),tel=$("tel").value.trim(),email=$("email").value.trim(),mdp=$("pin").value;
-  if(nom.length<2||tel.length<9||!email.includes("@")){$("erreurInscription").innerText="Veuillez vérifier le nom, le numéro et l'email.";return;}
-  if(!motDePasseValide(mdp)){$("erreurInscription").innerText="Mot de passe refusé : 8 caractères minimum, lettres + chiffres + point. Exemple : KaZi.2026";return;}
-  montrer();
-  try{
-    const cred=await createUserWithEmailAndPassword(auth,email,mdp);
-    await setDoc(doc(db,"utilisateurs",cred.user.uid),{nom,telephone:tel,email,latitude:null,longitude:null,statut:"en_attente_verification",solde:0,dateInscription:serverTimestamp()});
-    await setDoc(doc(db,"annuaire",tel),{email,uid:cred.user.uid});
-    cacher();alert("Compte créé. Il est en attente de vérification.");
-  }catch(e){cacher();$("erreurInscription").innerText=e.message;}
-};
-window.connecter=async()=>{
-  const bloque=Number(localStorage.getItem("blocageConnexion")||0);
-  if(Date.now()<bloque){alert("Connexion bloquée encore "+Math.ceil((bloque-Date.now())/60000)+" minute(s).");return;}
-  montrer();
-  try{
-    const ann=await getDoc(doc(db,"annuaire",$("telConnexion").value.trim()));
-    if(!ann.exists())throw new Error("Numéro inconnu");
-    await signInWithEmailAndPassword(auth,ann.data().email,$("pinConnexion").value);
-    localStorage.removeItem("tentativesPin");
-  }catch(e){
-    cacher();let t=Number(localStorage.getItem("tentativesPin")||0)+1;localStorage.setItem("tentativesPin",t);
-    if(t>=5){localStorage.setItem("blocageConnexion",Date.now()+15*60000);localStorage.removeItem("tentativesPin");$("erreurConnexion").innerText="5 erreurs. Connexion bloquée 15 minutes.";}
-    else $("erreurConnexion").innerText="Numéro ou mot de passe incorrect. Tentative "+t+"/5.";
-  }
-};
-window.pinOublie=async()=>{
-  const tel=$("telConnexion").value.trim();if(tel.length<9){alert("Écrivez d'abord votre numéro.");return;}
-  montrer();
-  try{const ann=await getDoc(doc(db,"annuaire",tel));if(!ann.exists())throw new Error("Numéro inconnu");
-  await sendPasswordResetEmail(auth,ann.data().email);cacher();
-  alert("Lien envoyé par email. Choisissez un mot de passe lettres + chiffres + point, ex KaZi.2026");
-  }catch(e){cacher();alert(e.message);}
-};
+window.supprimerUtilisateur=(uid,nom,telephone)=>{const fond=document.createElement('div');fond.style.cssText='position:fixed;inset:0;background:rgba(10,31,60,.75);z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px';fond.innerHTML='<div style="background:#fff;border-radius:8px;border-top:4px solid #8b1e1e;padding:26px 22px;max-width:360px;width:100%;font-family:Arial,sans-serif"><div style="font-family:Georgia,serif;font-size:20px;color:#0a1f3c;margin-bottom:14px">BINTU KaZi SARL</div><div style="font-size:15px;color:#333;line-height:1.5;margin-bottom:12px">Programmer la suppression de <b>'+nom+'</b> ?<br>L\'utilisateur recevra une notification et disposera de <b>'+DELAI_SUPPRESSION_HEURES+' heures</b> pour faire un recours. Le chronomètre démarrera immédiatement des deux côtés.</div><textarea id="motifSuppression" rows="3" placeholder="Motif de la suppression (obligatoire)"></textarea><button id="btnAnnulerSuppression" style="background:white;color:#0a1f3c;border:1.5px solid #0a1f3c">Annuler</button><button id="btnConfirmerSuppression" class="rouge">⏳ Lancer le délai de suppression</button></div>';document.body.appendChild(fond);document.getElementById('btnAnnulerSuppression').onclick=()=>fond.remove();document.getElementById('btnConfirmerSuppression').onclick=async()=>{const motif=document.getElementById('motifSuppression').value.trim();if(motif.length<3){alert("Écrivez le motif de la suppression");return;}fond.remove();montrer();try{const debut=Date.now(),fin=debut+DELAI_SUPPRESSION_HEURES*3600000;await updateDoc(doc(db,"utilisateurs",uid),{statut:"suppression_programmee",motifSuppression:motif,dateDecisionSuppression:debut,dateSuppressionPrevue:fin});await addDoc(collection(db,"messages"),{uid,nom,texte:"⚠️ NOTIFICATION ADMINISTRATIVE : la suppression définitive de votre compte est programmée pour le "+dateFr(fin)+". Motif : "+motif+". Vous disposez de "+DELAI_SUPPRESSION_HEURES+" heures pour faire un recours dans votre espace. Le compte à rebours a commencé.",date:serverTimestamp()});cacher();alert("Procédure lancée. "+nom+" a été notifié, suppression prévue le "+dateFr(fin)+".");chargerAdmin();}catch(e){cacher();alert(e.message);}};};
+window.annulerSuppression=async uid=>{montrer();try{const snap=await getDoc(doc(db,"utilisateurs",uid)),x=snap.data();await updateDoc(doc(db,"utilisateurs",uid),{statut:"verifie",motifSuppression:"",dateSuppressionPrevue:null});await addDoc(collection(db,"messages"),{uid,nom:x.nom,texte:"✅ Bonne nouvelle : la procédure de suppression de votre compte a été annulée par l'administration. Votre compte reste actif.",date:serverTimestamp()});cacher();alert("Suppression annulée, utilisateur notifié.");chargerAdmin();}catch(e){cacher();alert(e.message);}};
+window.supprimerMaintenant=async uid=>{montrer();try{const snap=await getDoc(doc(db,"utilisateurs",uid));await executerSuppression(uid,snap.data());cacher();alert("Compte supprimé définitivement. La lettre administrative est prête pour l'utilisateur.");chargerAdmin();}catch(e){cacher();alert(e.message);}};
+window.traiterRecours=async(uid,accepte)=>{montrer();try{const snap=await getDoc(doc(db,"utilisateurs",uid)),x=snap.data();if(accepte){await updateDoc(doc(db,"utilisateurs",uid),{statut:"verifie",motifSuppression:"",dateSuppressionPrevue:null});await addDoc(collection(db,"messages"),{uid,nom:x.nom,texte:"✅ Votre recours a été accepté. La suppression de votre compte est annulée, votre compte reste actif. Merci de votre confiance.",date:serverTimestamp()});cacher();alert("Recours accepté, suppression annulée.");}else{const fin=Date.now()+24*3600000;await updateDoc(doc(db,"utilisateurs",uid),{statut:"suppression_programmee",dateSuppressionPrevue:fin});await addDoc(collection(db,"messages"),{uid,nom:x.nom,texte:"❌ Après examen, votre recours n'a pas été retenu. La suppression définitive de votre compte aura lieu le "+dateFr(fin)+". Le compte à rebours a repris.",date:serverTimestamp()});cacher();alert("Recours rejeté, dernier délai de 24 heures lancé.");}chargerAdmin();}catch(e){cacher();alert(e.message);}};
+window.envoyerRecours=async()=>{const texte=$("texteRecours").value.trim();if(texte.length<5){alert("Écrivez les raisons de votre recours");return;}montrer();try{await updateDoc(doc(db,"utilisateurs",auth.currentUser.uid),{statut:"recours_suppression",texteRecours:texte,dateRecours:Date.now()});await addDoc(collection(db,"notifications_admin"),{texte:"⚖️ RECOURS reçu de "+profil.nom+" ("+(profil.telephone||"")+") : "+texte,lu:false,date:serverTimestamp()});profil.statut="recours_suppression";cacher();alert("Votre recours a été transmis à l'administration. La suppression est suspendue pendant son examen.");afficherPageSuppression();}catch(e){cacher();alert(e.message);}};
+function afficherPageSuppression(){if(profil.statut==="recours_suppression"){$("texteSuppression").innerHTML="<b>Votre recours est en cours d'examen.</b><br>Motif de la procédure : "+propre(profil.motifSuppression)+"<br>La suppression est suspendue jusqu'à la décision de l'administration.";$("chronoUser").textContent="SUSPENDU";$("chronoUser").dataset.fin="";}else{$("texteSuppression").innerHTML="<b>"+propre(profil.nom)+"</b>, la suppression définitive de votre compte est programmée pour le <b>"+dateFr(profil.dateSuppressionPrevue)+"</b>.<br>Motif : "+propre(profil.motifSuppression);$("chronoUser").dataset.fin=profil.dateSuppressionPrevue;}afficher("pageSuppression");}
+window.inscrire=async()=>{const nom=$("nom").value.trim(),tel=$("tel").value.trim(),email=$("email").value.trim(),mdp=$("pin").value;if(nom.length<2||tel.length<9||!email.includes("@")){$("erreurInscription").innerText="Veuillez vérifier le nom, le numéro et l'email.";return;}if(!motDePasseValide(mdp)){$("erreurInscription").innerText="Mot de passe refusé : 8 caractères minimum, lettres + chiffres + point. Exemple : KaZi.2026";return;}montrer();try{const cred=await createUserWithEmailAndPassword(auth,email,mdp);await setDoc(doc(db,"utilisateurs",cred.user.uid),{nom,telephone:tel,email,latitude:null,longitude:null,statut:"en_attente_verification",solde:0,dateInscription:serverTimestamp()});await setDoc(doc(db,"annuaire",tel),{email,uid:cred.user.uid});cacher();alert("Compte créé. Il est en attente de vérification.");}catch(e){cacher();$("erreurInscription").innerText=e.message;}};
+window.connecter=async()=>{const bloque=Number(localStorage.getItem("blocageConnexion")||0);if(Date.now()<bloque){alert("Connexion bloquée encore "+Math.ceil((bloque-Date.now())/60000)+" minute(s).");return;}montrer();try{const ann=await getDoc(doc(db,"annuaire",$("telConnexion").value.trim()));if(!ann.exists())throw new Error("Numéro inconnu");await signInWithEmailAndPassword(auth,ann.data().email,$("pinConnexion").value);localStorage.removeItem("tentativesPin");}catch(e){cacher();let t=Number(localStorage.getItem("tentativesPin")||0)+1;localStorage.setItem("tentativesPin",t);if(t>=5){localStorage.setItem("blocageConnexion",Date.now()+15*60000);localStorage.removeItem("tentativesPin");$("erreurConnexion").innerText="5 erreurs. Connexion bloquée 15 minutes.";}else $("erreurConnexion").innerText="Numéro ou mot de passe incorrect. Tentative "+t+"/5.";}};
+window.pinOublie=async()=>{const tel=$("telConnexion").value.trim();if(tel.length<9){alert("Écrivez d'abord votre numéro.");return;}montrer();try{const ann=await getDoc(doc(db,"annuaire",tel));if(!ann.exists())throw new Error("Numéro inconnu");await sendPasswordResetEmail(auth,ann.data().email);cacher();alert("Lien envoyé par email. Choisissez un mot de passe lettres + chiffres + point, ex KaZi.2026");}catch(e){cacher();alert(e.message);}};
 window.connecterAdmin=async()=>{montrer();try{await signInWithEmailAndPassword(auth,$("emailAdmin").value.trim(),$("mdpAdmin").value);}catch(e){cacher();alert("Email ou mot de passe incorrect");}};
 window.mdpAdminOublie=async()=>{const email=$("emailAdmin").value.trim();if(!email.includes("@")){alert("Écrivez votre email administrateur");return;}montrer();try{await sendPasswordResetEmail(auth,email);cacher();alert("Lien envoyé à "+email);}catch(e){cacher();alert(e.message);}};
 window.deconnecter=async()=>{montrer();await signOut(auth);location.reload();};
-
-onAuthStateChanged(auth,async user=>{
-  if(!user){cacher();return;}
-  await verifierSuppressionsExpirees();
-  if(user.email===EMAIL_ADMIN){
-    try{
-      const a=await getDoc(doc(db,"annonces","general"));if(a.exists())$("texteAnnonce").value=a.data().texte||"";
-      const notifs=await getDocs(collection(db,"notifications_admin"));
-      let html="";notifs.forEach(d=>{html+="<div class='danger'>"+propre(d.data().texte)+"</div>";});
-      $("notifAdmin").innerHTML=html;
-    }catch(e){}
-    cacher();afficher("pageAdmin");return;
-  }
-  const snap=await getDoc(doc(db,"utilisateurs",user.uid));
-  if(!snap.exists()){
-    try{const lettre=await getDoc(doc(db,"lettres_suppression",user.uid));
-      if(lettre.exists()){$("contenuLettre").textContent=lettre.data().lettre;cacher();afficher("pageLettre");return;}
-    }catch(e){}
-    cacher();afficher("pageAttente");return;
-  }
-  profil=snap.data();
-  if(profil.statut==="suppression_programmee"||profil.statut==="recours_suppression"){cacher();afficherPageSuppression();return;}
-  if(profil.statut==="bloque"){cacher();afficher("pageBloque");return;}
-  if(profil.statut!=="verifie"){cacher();afficher("pageAttente");return;}
-  try{
-    const a=await getDoc(doc(db,"annonces","general"));
-    if(a.exists()&&a.data().texte){annonceTexte=a.data().texte;$("annonceGenerale").innerHTML="<b>Message de l'administration</b><br>"+propre(annonceTexte);$("annonceGenerale").style.display="block";}
-    const msgs=await getDocs(query(collection(db,"messages"),where("uid","==",user.uid)));
-    messagesPerso=[];msgs.forEach(d=>messagesPerso.push(d.data().texte));
-  }catch(e){}
-  $("nomUser").innerText=profil.nom;
-  $("badgeNotif").innerText=1+messagesPerso.length+(annonceTexte?1:0);
-  $("messageBienvenue").innerHTML="<b>Bienvenue "+propre(profil.nom)+".</b><br>Votre compte est vérifié et actif.";
-  cacher();afficher("pageUser");chargerResume();
-});
-
-window.ouvrirNotifications=()=>{
-  const menu=$("menuNotifications");
-  if(menu.style.display==="block"){menu.style.display="none";return;}
-  let html=annonceTexte?"<div class='notif'>"+propre(annonceTexte)+"</div>":"";
-  messagesPerso.forEach(t=>html+="<div class='notif perso'>"+propre(t)+"</div>");
-  html+="<div class='notif'>Sécurité : ne partagez jamais votre mot de passe, même avec un agent.</div>";
-  menu.innerHTML=html;menu.style.display="block";$("badgeNotif").style.display="none";
-};
+onAuthStateChanged(auth,async user=>{if(!user){cacher();return;}await verifierSuppressionsExpirees();if(user.email===EMAIL_ADMIN){try{const a=await getDoc(doc(db,"annonces","general"));if(a.exists())$("texteAnnonce").value=a.data().texte||"";const notifs=await getDocs(collection(db,"notifications_admin"));let html="";notifs.forEach(d=>{html+="<div class='danger'>"+propre(d.data().texte)+"</div>";});$("notifAdmin").innerHTML=html;}catch(e){}cacher();afficher("pageAdmin");return;}const snap=await getDoc(doc(db,"utilisateurs",user.uid));if(!snap.exists()){try{const lettre=await getDoc(doc(db,"lettres_suppression",user.uid));if(lettre.exists()){$("contenuLettre").textContent=lettre.data().lettre;cacher();afficher("pageLettre");return;}}catch(e){}cacher();afficher("pageAttente");return;}profil=snap.data();if(profil.statut==="suppression_programmee"||profil.statut==="recours_suppression"){cacher();afficherPageSuppression();return;}if(profil.statut==="bloque"){cacher();afficher("pageBloque");return;}if(profil.statut!=="verifie"){cacher();afficher("pageAttente");return;}try{const a=await getDoc(doc(db,"annonces","general"));if(a.exists()&&a.data().texte){annonceTexte=a.data().texte;$("annonceGenerale").innerHTML="<b>Message de l'administration</b><br>"+propre(annonceTexte);$("annonceGenerale").style.display="block";}const msgs=await getDocs(query(collection(db,"messages"),where("uid","==",user.uid)));messagesPerso=[];msgs.forEach(d=>messagesPerso.push(d.data().texte));}catch(e){}$("nomUser").innerText=profil.nom;$("badgeNotif").innerText=1+messagesPerso.length+(annonceTexte?1:0);$("messageBienvenue").innerHTML="<b>Bienvenue "+propre(profil.nom)+".</b><br>Votre compte est vérifié et actif.";cacher();afficher("pageUser");chargerResume();});
+window.ouvrirNotifications=()=>{const menu=$("menuNotifications");if(menu.style.display==="block"){menu.style.display="none";return;}let html=annonceTexte?"<div class='notif'>"+propre(annonceTexte)+"</div>":"";messagesPerso.forEach(t=>html+="<div class='notif perso'>"+propre(t)+"</div>");html+="<div class='notif'>Sécurité : ne partagez jamais votre mot de passe, même avec un agent.</div>";menu.innerHTML=html;menu.style.display="block";$("badgeNotif").style.display="none";};
 window.publierAnnonce=async()=>{const texte=$("texteAnnonce").value.trim();if(texte.length<3){alert("Écrivez votre message");return;}montrer();try{await setDoc(doc(db,"annonces","general"),{texte,date:serverTimestamp()});cacher();alert("Message publié");}catch(e){cacher();alert(e.message);}};
 window.effacerAnnonce=async()=>{montrer();try{await setDoc(doc(db,"annonces","general"),{texte:"",date:serverTimestamp()});$("texteAnnonce").value="";cacher();alert("Message effacé");}catch(e){cacher();alert(e.message);}};
 window.envoyerMessagePerso=async(uid,nom)=>{const texte=prompt("Message pour "+nom);if(!texte)return;montrer();try{await addDoc(collection(db,"messages"),{uid,nom,texte:texte.trim(),date:serverTimestamp()});cacher();alert("Message envoyé");}catch(e){cacher();alert(e.message);}};
-window.calculer=()=>{
-  const [taux,jours]=$("categorie").value.split("|").map(Number);
-  const montant=Number($("montantInvesti").value)||0,brut=montant*taux/100,part=brut*partInv($("typeEpargne").value);
-  const date=new Date();date.setDate(date.getDate()+jours);
-  $("afficheMontant").textContent=montant.toLocaleString()+" CDF";
-  $("afficheBrut").textContent=brut.toLocaleString()+" CDF";
-  $("afficheBenefice").textContent=part.toLocaleString()+" CDF";
-  $("afficheEntreprise").textContent=(brut-part).toLocaleString()+" CDF";
-  $("afficheTotal").textContent=(montant+part).toLocaleString()+" CDF";
-  $("afficheDate").textContent=date.toLocaleDateString("fr-FR");
-};
+window.calculer=()=>{const [taux,jours]=$("categorie").value.split("|").map(Number);const montant=Number($("montantInvesti").value)||0,brut=montant*taux/100,part=brut*partInv($("typeEpargne").value);const date=new Date();date.setDate(date.getDate()+jours);$("afficheMontant").textContent=montant.toLocaleString()+" CDF";$("afficheBrut").textContent=brut.toLocaleString()+" CDF";$("afficheBenefice").textContent=part.toLocaleString()+" CDF";$("afficheEntreprise").textContent=(brut-part).toLocaleString()+" CDF";$("afficheTotal").textContent=(montant+part).toLocaleString()+" CDF";$("afficheDate").textContent=date.toLocaleDateString("fr-FR");};
 window.verifier=()=>{$("btnInvestir").disabled=!($("cgu").checked&&$("confidentialite").checked);};
-window.investir=async()=>{
-  const [taux,jours,nomCategorie]=$("categorie").value.split("|");
-  const montant=Number($("montantInvesti").value)||0,type=$("typeEpargne").value;
-  if(montant<10000){alert("Montant minimum : 10.000 CDF");return;}
-  montrer();
-  try{
-    const brut=montant*Number(taux)/100;
-    const cycle=await addDoc(collection(db,"cycles"),{uid:auth.currentUser.uid,nomInvestisseur:profil.nom,telephoneInvestisseur:profil.telephone,activite:nomCategorie,typeEpargne:type,capital:montant,dureeJours:Number(jours),tauxBrutVise:Number(taux),beneficePrevisionnel:brut,partInvestisseurPrevisionnelle:brut*partInv(type),partSocietePrevisionnelle:brut*(1-partInv(type)),statut:"en_attente_paiement",dateDemande:serverTimestamp()});
-    await addDoc(collection(db,"operations"),{uid:auth.currentUser.uid,cycleId:cycle.id,nomInvestisseur:profil.nom,telephoneInvestisseur:profil.telephone,typeOperation:"investissement",typeInvestisseur:nomCategorie,typeEpargne:type,moyenPaiement:"a_definir",montant,devise:"CDF",duree:Number(jours),statut:"en_attente_validation",dateOperation:serverTimestamp()});
-    dernierCycleId=cycle.id;
-    $("montantAPayer").innerText=montant.toLocaleString()+" CDF";
-    $("blocPaiement").style.display="block";cacher();
-    alert("Demande enregistrée. Veuillez effectuer le paiement au numéro officiel affiché ci-dessous.");
-    $("blocPaiement").scrollIntoView({behavior:"smooth"});
-  }catch(e){cacher();alert(e.message);}
-};
+window.investir=async()=>{const [taux,jours,nomCategorie]=$("categorie").value.split("|");const montant=Number($("montantInvesti").value)||0,type=$("typeEpargne").value;if(montant<10000){alert("Montant minimum : 10.000 CDF");return;}montrer();try{const brut=montant*Number(taux)/100;const cycle=await addDoc(collection(db,"cycles"),{uid:auth.currentUser.uid,nomInvestisseur:profil.nom,telephoneInvestisseur:profil.telephone,activite:nomCategorie,typeEpargne:type,capital:montant,dureeJours:Number(jours),tauxBrutVise:Number(taux),beneficePrevisionnel:brut,partInvestisseurPrevisionnelle:brut*partInv(type),partSocietePrevisionnelle:brut*(1-partInv(type)),statut:"en_attente_paiement",dateDemande:serverTimestamp()});await addDoc(collection(db,"operations"),{uid:auth.currentUser.uid,cycleId:cycle.id,nomInvestisseur:profil.nom,telephoneInvestisseur:profil.telephone,typeOperation:"investissement",typeInvestisseur:nomCategorie,typeEpargne:type,moyenPaiement:"a_definir",montant,devise:"CDF",duree:Number(jours),statut:"en_attente_validation",dateOperation:serverTimestamp()});dernierCycleId=cycle.id;$("montantAPayer").innerText=montant.toLocaleString()+" CDF";$("blocPaiement").style.display="block";cacher();alert("Demande enregistrée. Veuillez effectuer le paiement au numéro officiel affiché ci-dessous.");$("blocPaiement").scrollIntoView({behavior:"smooth"});}catch(e){cacher();alert(e.message);}};
 window.afficherNumeroEntreprise=()=>{const [numero]=$("operateurPaiement").value.split("|");$("numeroEntreprise").innerText=numero;};
 window.copierNumeroEntreprise=async()=>{const numero=$("numeroEntreprise").innerText;try{await navigator.clipboard.writeText(numero);alert("Numéro copié : "+numero);}catch(e){alert("Numéro officiel : "+numero);}};
 window.appelerNumeroEntreprise=()=>{window.location.href="tel:"+$("numeroEntreprise").innerText;};
-window.envoyerReferencePaiement=async()=>{
-  const reference=$("referencePaiementUser").value.trim();
-  const [numero,operateur]=$("operateurPaiement").value.split("|");
-  if(!dernierCycleId){alert("Faites d'abord une demande de dépôt");return;}
-  if(reference.length<4){alert("Entrez la référence reçue par SMS");return;}
-  montrer();
-  try{
-    await updateDoc(doc(db,"cycles",dernierCycleId),{statut:"paiement_a_verifier",referencePaiementUser:reference,operateurPaiement:operateur,numeroEntreprise:numero});
-    cacher();alert("Référence envoyée. L'administration vérifiera la réception des fonds avant de confirmer votre dépôt.");chargerResume();
-  }catch(e){cacher();alert(e.message);}
-};
-async function calculerRetirable(uid){
-  let capital=0,benefices=0,payes=0,reserves=0;
-  const cycles=await getDocs(query(collection(db,"cycles"),where("uid","==",uid)));
-  cycles.forEach(d=>{const c=d.data();
-    if(["cycle_en_cours","cycle_termine","en_verification_comptable","resultat_valide","cloture"].includes(c.statut))capital+=c.capital||0;
-    if(["resultat_valide","cloture"].includes(c.statut))benefices+=c.partInvestisseur||0;});
-  const retraits=await getDocs(query(collection(db,"retraits"),where("uid","==",uid)));
-  retraits.forEach(d=>{const r=d.data();
-    if(r.statut==="paye")payes+=r.montant||0;
-    if(["en_attente","en_verification","approuve","en_paiement"].includes(r.statut))reserves+=r.montant||0;});
-  return{capital,benefices,payes,reserves,retirable:capital+benefices-payes-reserves};
-}
-window.chargerResume=async()=>{
-  if(!auth.currentUser)return;
-  try{
-    const s=await calculerRetirable(auth.currentUser.uid);
-    $("resumeComptable").innerHTML="Capital confirmé : <b>"+s.capital.toLocaleString()+" CDF</b><br>Bénéfices validés : <b>"+s.benefices.toLocaleString()+" CDF</b><br>Retraits payés : <b>"+s.payes.toLocaleString()+" CDF</b><br>Montants réservés : <b>"+s.reserves.toLocaleString()+" CDF</b><br>Montant retirable : <b>"+s.retirable.toLocaleString()+" CDF</b>";
-    let html="<h3>Mes cycles et retraits</h3>";
-    const cycles=await getDocs(query(collection(db,"cycles"),where("uid","==",auth.currentUser.uid)));
-    cycles.forEach(d=>{const c=d.data();html+="<div class='alerte'>"+propre(c.activite)+" : "+(c.capital||0).toLocaleString()+" CDF<br>Statut : <b>"+propre(c.statut)+"</b><br>Bénéfice prévisionnel : "+(c.beneficePrevisionnel||0).toLocaleString()+" CDF</div>";});
-    const retraits=await getDocs(query(collection(db,"retraits"),where("uid","==",auth.currentUser.uid)));
-    retraits.forEach(d=>{const r=d.data();html+="<div class='succes'>Retrait : "+(r.montant||0).toLocaleString()+" CDF<br>Statut : <b>"+propre(r.statut)+"</b></div>";});
-    $("historiqueUser").innerHTML=html;
-  }catch(e){$("resumeComptable").innerHTML="Situation comptable indisponible : "+propre(e.message);}
-};
-window.demanderRetrait=async()=>{
-  const montant=Number($("montantRetrait").value)||0,numero=$("numeroRetrait").value.trim();
-  if(numero.length<9){alert("Entrez le numéro qui va recevoir les fonds");return;}
-  montrer();
-  try{
-    const s=await calculerRetirable(auth.currentUser.uid);
-    if(montant<=0)throw new Error("Montant invalide");
-    if(montant>s.retirable)throw new Error("Maximum retirable : "+s.retirable.toLocaleString()+" CDF");
-    const docRetrait=await addDoc(collection(db,"retraits"),{uid:auth.currentUser.uid,nom:profil.nom,telephone:profil.telephone,numeroReception:numero,montant,moyen:$("moyenRetrait").value,statut:"en_attente",dateDemande:serverTimestamp()});
-    cacher();alert("Demande enregistrée, montant réservé. Référence : "+docRetrait.id);chargerResume();
-  }catch(e){cacher();alert(e.message);}
-};
-window.envoyerDemande=async()=>{
-  if(!$("empreinte").checked){alert("Veuillez cocher l'engagement relatif à l'empreinte");return;}
-  montrer();
-  try{await addDoc(collection(db,"demandes"),{uid:auth.currentUser.uid,nom:$("nomDemandeur").value,pays:$("paysDemandeur").value,province:$("provinceDemandeur").value,chefferie:$("chefferieDemandeur").value,localite:$("localiteDemandeur").value,telephone:$("telDemandeur").value,adressePro:$("adressePro").value,categorie:$("categorieDemande").value,montantDemande:Number($("montantDemande").value)||0,statut:"en_attente",piecesVerifiees:false,dateDemande:serverTimestamp()});
-  cacher();alert("Demande envoyée. Veuillez transmettre vos pièces par WhatsApp.");}catch(e){cacher();alert(e.message);}
-};
+window.envoyerReferencePaiement=async()=>{const reference=$("referencePaiementUser").value.trim();const [numero,operateur]=$("operateurPaiement").value.split("|");if(!dernierCycleId){alert("Faites d'abord une demande de dépôt");return;}if(reference.length<4){alert("Entrez la référence reçue par SMS");return;}montrer();try{await updateDoc(doc(db,"cycles",dernierCycleId),{statut:"paiement_a_verifier",referencePaiementUser:reference,operateurPaiement:operateur,numeroEntreprise:numero});cacher();alert("Référence envoyée. L'administration vérifiera la réception des fonds avant de confirmer votre dépôt.");chargerResume();}catch(e){cacher();alert(e.message);}};
+async function calculerRetirable(uid){let capital=0,benefices=0,payes=0,reserves=0;const cycles=await getDocs(query(collection(db,"cycles"),where("uid","==",uid)));cycles.forEach(d=>{const c=d.data();if(["cycle_en_cours","cycle_termine","en_verification_comptable","resultat_valide","cloture"].includes(c.statut))capital+=c.capital||0;if(["resultat_valide","cloture"].includes(c.statut))benefices+=c.partInvestisseur||0;});const retraits=await getDocs(query(collection(db,"retraits"),where("uid","==",uid)));retraits.forEach(d=>{const r=d.data();if(r.statut==="paye")payes+=r.montant||0;if(["en_attente","en_verification","approuve","en_paiement"].includes(r.statut))reserves+=r.montant||0;});return{capital,benefices,payes,reserves,retirable:capital+benefices-payes-reserves};}
+window.chargerResume=async()=>{if(!auth.currentUser)return;try{const s=await calculerRetirable(auth.currentUser.uid);$("resumeComptable").innerHTML="Capital confirmé : <b>"+s.capital.toLocaleString()+" CDF</b><br>Bénéfices validés : <b>"+s.benefices.toLocaleString()+" CDF</b><br>Retraits payés : <b>"+s.payes.toLocaleString()+" CDF</b><br>Montants réservés : <b>"+s.reserves.toLocaleString()+" CDF</b><br>Montant retirable : <b>"+s.retirable.toLocaleString()+" CDF</b>";let html="<h3>Mes cycles et retraits</h3>";const cycles=await getDocs(query(collection(db,"cycles"),where("uid","==",auth.currentUser.uid)));cycles.forEach(d=>{const c=d.data();html+="<div class='alerte'>"+propre(c.activite)+" : "+(c.capital||0).toLocaleString()+" CDF<br>Statut : <b>"+propre(c.statut)+"</b><br>Bénéfice prévisionnel : "+(c.beneficePrevisionnel||0).toLocaleString()+" CDF</div>";});const retraits=await getDocs(query(collection(db,"retraits"),where("uid","==",auth.currentUser.uid)));retraits.forEach(d=>{const r=d.data();html+="<div class='succes'>Retrait : "+(r.montant||0).toLocaleString()+" CDF<br>Statut : <b>"+propre(r.statut)+"</b></div>";});$("historiqueUser").innerHTML=html;}catch(e){$("resumeComptable").innerHTML="Situation comptable indisponible : "+propre(e.message);}};
+window.demanderRetrait=async()=>{const montant=Number($("montantRetrait").value)||0,numero=$("numeroRetrait").value.trim();if(numero.length<9){alert("Entrez le numéro qui va recevoir les fonds");return;}montrer();try{const s=await calculerRetirable(auth.currentUser.uid);if(montant<=0)throw new Error("Montant invalide");if(montant>s.retirable)throw new Error("Maximum retirable : "+s.retirable.toLocaleString()+" CDF");const docRetrait=await addDoc(collection(db,"retraits"),{uid:auth.currentUser.uid,nom:profil.nom,telephone:profil.telephone,numeroReception:numero,montant,moyen:$("moyenRetrait").value,statut:"en_attente",dateDemande:serverTimestamp()});cacher();alert("Demande enregistrée, montant réservé. Référence : "+docRetrait.id);chargerResume();}catch(e){cacher();alert(e.message);}};
+window.envoyerDemande=async()=>{if(!$("empreinte").checked){alert("Veuillez cocher l'engagement relatif à l'empreinte");return;}montrer();try{await addDoc(collection(db,"demandes"),{uid:auth.currentUser.uid,nom:$("nomDemandeur").value,pays:$("paysDemandeur").value,province:$("provinceDemandeur").value,chefferie:$("chefferieDemandeur").value,localite:$("localiteDemandeur").value,telephone:$("telDemandeur").value,adressePro:$("adressePro").value,categorie:$("categorieDemande").value,montantDemande:Number($("montantDemande").value)||0,statut:"en_attente",piecesVerifiees:false,dateDemande:serverTimestamp()});cacher();alert("Demande envoyée. Veuillez transmettre vos pièces par WhatsApp.");}catch(e){cacher();alert(e.message);}};
 window.envoyerPieces=()=>{const texte=encodeURIComponent("Bonjour BINTU KaZi, je suis "+$("nomDemandeur").value+" ("+$("telDemandeur").value+"). Voici mes pièces.");window.open("https://wa.me/"+NUMERO_ADMIN+"?text="+texte,"_blank");};
 window.changerStatut=async(uid,statut)=>{montrer();try{await updateDoc(doc(db,"utilisateurs",uid),{statut});cacher();alert("Statut : "+statut);chargerAdmin();}catch(e){cacher();alert(e.message);}};
-window.confirmerDepot=async cycleId=>{
-  const snap0=await getDoc(doc(db,"cycles",cycleId));
-  const deja=snap0.exists()?(snap0.data().referencePaiementUser||""):"";
-  const reference=prompt("Référence Mobile Money du dépôt réellement reçu :",deja);
-  if(!reference)return;montrer();
-  try{
-    const c=snap0.data();
-    if(c.statut!=="en_attente_paiement"&&c.statut!=="paiement_a_verifier")throw new Error("Déjà traité : "+c.statut);
-    const debut=new Date(),cloture=new Date(debut);cloture.setDate(cloture.getDate()+c.dureeJours);
-    await updateDoc(doc(db,"cycles",cycleId),{statut:"cycle_en_cours",referenceDepot:reference,dateReceptionEffective:debut,dateDebut:debut,dateCloturePrevue:cloture,dateFinVerification:plusJoursOuvrables(cloture,5)});
-    await addDoc(collection(db,"depots"),{uid:c.uid,cycleId,montant:c.capital,reference,operateur:c.operateurPaiement||"",numeroEntreprise:c.numeroEntreprise||"",statut:"confirme",date:serverTimestamp()});
-    await ecriture(ref("DEP"),"Depot confirme cycle "+cycleId,[{compte:"Tresorerie",debit:c.capital,credit:0},{compte:"Capital du a l utilisateur",debit:0,credit:c.capital}],c.uid);
-    cacher();alert("Dépôt confirmé, cycle démarré");chargerAdmin();
-  }catch(e){cacher();alert(e.message);}
-};
-window.validerResultat=async cycleId=>{
-  const saisie=prompt("Bénéfice réel constaté en CDF. Perte = nombre négatif, ex -5000");
-  if(saisie===null)return;const reel=Number(saisie);montrer();
-  try{
-    const snap=await getDoc(doc(db,"cycles",cycleId)),c=snap.data();
-    if(["resultat_valide","cloture"].includes(c.statut))throw new Error("Résultat déjà validé");
-    let part=0,societe=0,fonds=0,perte=0;
-    if(reel>0){part=Math.round(reel*partInv(c.typeEpargne));societe=reel-part;fonds=Math.round(societe*0.30);}
-    else perte=Math.abs(reel);
-    await updateDoc(doc(db,"cycles",cycleId),{statut:"resultat_valide",beneficeReel:reel,perte,partInvestisseur:part,partSociete:societe,fondsProtection:fonds,dateValidation:serverTimestamp()});
-    await addDoc(collection(db,"resultats_cycles"),{cycleId,uid:c.uid,beneficeReel:reel,perte,partInvestisseur:part,partSociete:societe,fondsProtection:fonds,date:serverTimestamp()});
-    if(reel>0){await ecriture(ref("BEN"),"Benefice valide cycle "+cycleId,[{compte:"Benefices a distribuer",debit:reel,credit:0},{compte:"Part investisseur",debit:0,credit:part},{compte:"Part societe",debit:0,credit:societe}],c.uid);
-      if(fonds>0)await addDoc(collection(db,"fonds_protection"),{cycleId,montant:fonds,source:"30% part societe",date:serverTimestamp()});}
-    if(perte>0)await ecriture(ref("PERTE"),"Perte societe cycle "+cycleId,[{compte:"Fonds de protection",debit:perte,credit:0},{compte:"Investissements en cours",debit:0,credit:perte}],c.uid);
-    cacher();alert("Résultat validé. Part investisseur : "+part.toLocaleString()+" CDF");chargerAdmin();
-  }catch(e){cacher();alert(e.message);}
-};
+window.confirmerDepot=async cycleId=>{const snap0=await getDoc(doc(db,"cycles",cycleId));const deja=snap0.exists()?(snap0.data().referencePaiementUser||""):"";const reference=prompt("Référence Mobile Money du dépôt réellement reçu :",deja);if(!reference)return;montrer();try{const c=snap0.data();if(c.statut!=="en_attente_paiement"&&c.statut!=="paiement_a_verifier")throw new Error("Déjà traité : "+c.statut);const debut=new Date(),cloture=new Date(debut);cloture.setDate(cloture.getDate()+c.dureeJours);await updateDoc(doc(db,"cycles",cycleId),{statut:"cycle_en_cours",referenceDepot:reference,dateReceptionEffective:debut,dateDebut:debut,dateCloturePrevue:cloture,dateFinVerification:plusJoursOuvrables(cloture,5)});await addDoc(collection(db,"depots"),{uid:c.uid,cycleId,montant:c.capital,reference,operateur:c.operateurPaiement||"",numeroEntreprise:c.numeroEntreprise||"",statut:"confirme",date:serverTimestamp()});await ecriture(ref("DEP"),"Depot confirme cycle "+cycleId,[{compte:"Tresorerie",debit:c.capital,credit:0},{compte:"Capital du a l utilisateur",debit:0,credit:c.capital}],c.uid);cacher();alert("Dépôt confirmé, cycle démarré");chargerAdmin();}catch(e){cacher();alert(e.message);}};
+window.validerResultat=async cycleId=>{const saisie=prompt("Bénéfice réel constaté en CDF. Perte = nombre négatif, ex -5000");if(saisie===null)return;const reel=Number(saisie);montrer();try{const snap=await getDoc(doc(db,"cycles",cycleId)),c=snap.data();if(["resultat_valide","cloture"].includes(c.statut))throw new Error("Résultat déjà validé");let part=0,societe=0,fonds=0,perte=0;if(reel>0){part=Math.round(reel*partInv(c.typeEpargne));societe=reel-part;fonds=Math.round(societe*0.30);}else perte=Math.abs(reel);await updateDoc(doc(db,"cycles",cycleId),{statut:"resultat_valide",beneficeReel:reel,perte,partInvestisseur:part,partSociete:societe,fondsProtection:fonds,dateValidation:serverTimestamp()});await addDoc(collection(db,"resultats_cycles"),{cycleId,uid:c.uid,beneficeReel:reel,perte,partInvestisseur:part,partSociete:societe,fondsProtection:fonds,date:serverTimestamp()});if(reel>0){await ecriture(ref("BEN"),"Benefice valide cycle "+cycleId,[{compte:"Benefices a distribuer",debit:reel,credit:0},{compte:"Part investisseur",debit:0,credit:part},{compte:"Part societe",debit:0,credit:societe}],c.uid);if(fonds>0)await addDoc(collection(db,"fonds_protection"),{cycleId,montant:fonds,source:"30% part societe",date:serverTimestamp()});}if(perte>0)await ecriture(ref("PERTE"),"Perte societe cycle "+cycleId,[{compte:"Fonds de protection",debit:perte,credit:0},{compte:"Investissements en cours",debit:0,credit:perte}],c.uid);cacher();alert("Résultat validé. Part investisseur : "+part.toLocaleString()+" CDF");chargerAdmin();}catch(e){cacher();alert(e.message);}};
 window.approuverRetrait=async id=>{montrer();try{await updateDoc(doc(db,"retraits",id),{statut:"approuve",dateApprobation:serverTimestamp()});cacher();alert("Approuvé et réservé, pas encore payé");chargerAdmin();}catch(e){cacher();alert(e.message);}};
-window.payerRetrait=async id=>{
-  const reference=prompt("Référence du paiement réellement effectué :");if(!reference)return;montrer();
-  try{const snap=await getDoc(doc(db,"retraits",id)),r=snap.data();
-    if(r.statut==="paye")throw new Error("Déjà payé, double paiement bloqué");
-    if(!["approuve","en_paiement"].includes(r.statut))throw new Error("Approuvez d'abord");
-    await updateDoc(doc(db,"retraits",id),{statut:"paye",referencePaiement:reference,datePaiement:serverTimestamp()});
-    await addDoc(collection(db,"paiements"),{retraitId:id,uid:r.uid,montant:r.montant,reference,date:serverTimestamp()});
-    await ecriture(ref("RET"),"Retrait paye "+id,[{compte:"Capital et benefices dus",debit:r.montant,credit:0},{compte:"Tresorerie",debit:0,credit:r.montant}],r.uid);
-    cacher();alert("Paiement confirmé");chargerAdmin();
-  }catch(e){cacher();alert(e.message);}
-};
+window.payerRetrait=async id=>{const reference=prompt("Référence du paiement réellement effectué :");if(!reference)return;montrer();try{const snap=await getDoc(doc(db,"retraits",id)),r=snap.data();if(r.statut==="paye")throw new Error("Déjà payé, double paiement bloqué");if(!["approuve","en_paiement"].includes(r.statut))throw new Error("Approuvez d'abord");await updateDoc(doc(db,"retraits",id),{statut:"paye",referencePaiement:reference,datePaiement:serverTimestamp()});await addDoc(collection(db,"paiements"),{retraitId:id,uid:r.uid,montant:r.montant,reference,date:serverTimestamp()});await ecriture(ref("RET"),"Retrait paye "+id,[{compte:"Capital et benefices dus",debit:r.montant,credit:0},{compte:"Tresorerie",debit:0,credit:r.montant}],r.uid);cacher();alert("Paiement confirmé");chargerAdmin();}catch(e){cacher();alert(e.message);}};
 window.refuserRetrait=async id=>{const motif=prompt("Motif du refus obligatoire :");if(!motif)return;montrer();try{await updateDoc(doc(db,"retraits",id),{statut:"refuse",motifRefus:motif});cacher();alert("Retrait refusé, réservation libérée");chargerAdmin();}catch(e){cacher();alert(e.message);}};
 window.genererRapport=async()=>{
-  const charge=$("rapportCharge").value.trim();
-  if(charge.length<3){alert("Écrivez le nom et la fonction de celui qui fournit le rapport");return;}
-  montrer();
-  try{
-    const type=$("rapportType").value;
-    const utilisateurs=await getDocs(collection(db,"utilisateurs"));
-    const cycles=await getDocs(collection(db,"cycles"));
-    const retraits=await getDocs(collection(db,"retraits"));
-    const demandes=await getDocs(collection(db,"demandes"));
-    let capital=0,benefices=0,payes=0;
-    cycles.forEach(d=>{const c=d.data();if(["cycle_en_cours","resultat_valide","cloture"].includes(c.statut))capital+=c.capital||0;if(["resultat_valide","cloture"].includes(c.statut))benefices+=c.partInvestisseur||0;});
-    retraits.forEach(d=>{if(d.data().statut==="paye")payes+=d.data().montant||0;});
-    const titres={general:"RAPPORT GÉNÉRAL DE L'ACTIVITÉ",utilisateurs:"RAPPORT DES UTILISATEURS",cycles:"RAPPORT DES CYCLES ET DÉPÔTS",retraits:"RAPPORT DES RETRAITS",demandes:"RAPPORT DES DEMANDES DE FINANCEMENT"};
-    let corps="";
-    if(type==="general"){
-      corps="<table><tr><th>Rubrique</th><th>Nombre / Montant</th></tr>"
-      +"<tr><td>Utilisateurs enregistrés</td><td>"+utilisateurs.size+"</td></tr>"
-      +"<tr><td>Cycles d'investissement</td><td>"+cycles.size+"</td></tr>"
-      +"<tr><td>Capital confirmé</td><td>"+capital.toLocaleString()+" CDF</td></tr>"
-      +"<tr><td>Bénéfices validés des investisseurs</td><td>"+benefices.toLocaleString()+" CDF</td></tr>"
-      +"<tr><td>Retraits payés</td><td>"+payes.toLocaleString()+" CDF</td></tr>"
-      +"<tr><td>Demandes de financement</td><td>"+demandes.size+"</td></tr></table>"
-      +"<p>Le présent rapport présente la situation générale de l'activité de BINTU KaZi SARL à la date de sa génération, sur la base des données enregistrées dans le système.</p>";
-    }
-    if(type==="utilisateurs"){
-      corps="<table><tr><th>Nom</th><th>Téléphone</th><th>Statut</th></tr>";
-      utilisateurs.forEach(d=>{const x=d.data();corps+="<tr><td>"+propre(x.nom)+"</td><td>"+propre(x.telephone)+"</td><td>"+propre(x.statut)+"</td></tr>";});
-      corps+="</table>";
-    }
-    if(type==="cycles"){
-      corps="<table><tr><th>Investisseur</th><th>Secteur</th><th>Capital</th><th>Statut</th></tr>";
-      cycles.forEach(d=>{const c=d.data();corps+="<tr><td>"+propre(c.nomInvestisseur)+"</td><td>"+propre(c.activite)+"</td><td>"+(c.capital||0).toLocaleString()+" CDF</td><td>"+propre(c.statut)+"</td></tr>";});
-      corps+="</table><p>Capital confirmé total : <b>"+capital.toLocaleString()+" CDF</b></p>";
-    }
-    if(type==="retraits"){
-      corps="<table><tr><th>Nom</th><th>Montant</th><th>Moyen</th><th>Statut</th></tr>";
-      retraits.forEach(d=>{const r=d.data();corps+="<tr><td>"+propre(r.nom)+"</td><td>"+(r.montant||0).toLocaleString()+" CDF</td><td>"+propre(r.moyen)+"</td><td>"+propre(r.statut)+"</td></tr>";});
-      corps+="</table><p>Total payé : <b>"+payes.toLocaleString()+" CDF</b></p>";
-    }
-    if(type==="demandes"){
-      corps="<table><tr><th>Nom</th><th>Secteur</th><th>Montant demandé</th><th>Statut</th></tr>";
-      demandes.forEach(d=>{const x=d.data();corps+="<tr><td>"+propre(x.nom)+"</td><td>"+propre(x.categorie)+"</td><td>"+(x.montantDemande||0).toLocaleString()+" CDF</td><td>"+propre(x.statut)+"</td></tr>";});
-      corps+="</table>";
-    }
-    const aujourdhui=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
-    $("zoneRapport").innerHTML=
-    "<div class='rapport'>"
-    +"<div class='rapport-entete'>"
-    +"<div class='rapport-logo'>"
-    +"<svg width='150' height='150' viewBox='0 0 150 150'>"
-    +"<defs><path id='cercleDevise' d='M75,75 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0'/></defs>"
-    +"<circle cx='75' cy='75' r='72' fill='none' stroke='#c9a227' stroke-width='2'/>"
-    +"<circle cx='75' cy='75' r='50' fill='none' stroke='#0a1f3c' stroke-width='1.5'/>"
-    +"<text font-size='11.5' letter-spacing='2.5' fill='#0a1f3c' font-family='Arial' font-weight='bold'><textPath href='#cercleDevise'>CONFIANCE · TRAVAIL · TRANSPARENCE · </textPath></text>"
-    +"<image href='IMG-20261220-WA8349.jpg' x='32' y='32' width='86' height='86' clip-path='circle(43px at 43px 43px)'/>"
-    +"</svg>"
-    +"<div class='nom'>BINTU <span>KaZi</span> SARL</div>"
-    +"</div>"
-    +"<div class='rapport-droite'>Fait à Lubumbashi, le <b>"+aujourdhui+"</b><br><br>Chargé de fournir le rapport :<br><b>"+propre(charge)+"</b></div>"
-    +"</div>"
-    +"<h2>"+titres[type]+"</h2>"
-    +"<div class='destinataire'>Au Directeur Général de BINTU KaZi SARL</div>"
-    +corps
-    +"<p style='margin-top:26px'>Fait à Lubumbashi, le "+aujourdhui+"</p>"
-    +"<p>Le chargé de fournir le rapport<br><br><b>"+propre(charge)+"</b><br>Signature</p>"
-    +"<div class='rapport-pied'>BINTU KaZi SARL — Siège social : Kinshasa, RDC · Exploitation : Avenue Kazimoto n°11, commune Annexe, Lubumbashi, Haut-Katanga, RDC<br>Site internet : https://wotobenjamin20-png.github.io/bintu-kazi/ · WhatsApp : +243 987 594 935<br>Numéros officiels : Vodacom M-Pesa 0833087123 · Airtel Money 0987594935</div>"
-    +"</div>";
-    cacher();
-    $("zoneRapport").scrollIntoView({behavior:"smooth"});
-  }catch(e){cacher();alert(e.message);}
+const charge=$("rapportCharge").value.trim();
+if(charge.length<3){alert("Écrivez le nom et la fonction de celui qui fournit le rapport");return;}
+montrer();
+try{
+const type=$("rapportType").value;
+const utilisateurs=await getDocs(collection(db,"utilisateurs"));
+const cycles=await getDocs(collection(db,"cycles"));
+const retraits=await getDocs(collection(db,"retraits"));
+const demandes=await getDocs(collection(db,"demandes"));
+let capital=0,benefices=0,payes=0;
+cycles.forEach(d=>{const c=d.data();if(["cycle_en_cours","resultat_valide","cloture"].includes(c.statut))capital+=c.capital||0;if(["resultat_valide","cloture"].includes(c.statut))benefices+=c.partInvestisseur||0;});
+retraits.forEach(d=>{if(d.data().statut==="paye")payes+=d.data().montant||0;});
+const titres={general:"RAPPORT GÉNÉRAL DE L'ACTIVITÉ",utilisateurs:"RAPPORT DES UTILISATEURS",cycles:"RAPPORT DES CYCLES ET DÉPÔTS",retraits:"RAPPORT DES RETRAITS",demandes:"RAPPORT DES DEMANDES DE FINANCEMENT"};
+let corps="";
+if(type==="general"){corps="<table><tr><th>Rubrique</th><th>Nombre / Montant</th></tr>"+"<tr><td>Utilisateurs enregistrés</td><td>"+utilisateurs.size+"</td></tr>"+"<tr><td>Cycles d'investissement</td><td>"+cycles.size+"</td></tr>"+"<tr><td>Capital confirmé</td><td>"+capital.toLocaleString()+" CDF</td></tr>"+"<tr><td>Bénéfices validés des investisseurs</td><td>"+benefices.toLocaleString()+" CDF</td></tr>"+"<tr><td>Retraits payés</td><td>"+payes.toLocaleString()+" CDF</td></tr>"+"<tr><td>Demandes de financement</td><td>"+demandes.size+"</td></tr></table>"+"<p>Le présent rapport présente la situation générale de l'activité de BINTU KaZi SARL à la date de sa génération, sur la base des données enregistrées dans le système.</p>";}
+if(type==="utilisateurs"){corps="<table><tr><th>Nom</th><th>Téléphone</th><th>Statut</th></tr>";utilisateurs.forEach(d=>{const x=d.data();corps+="<tr><td>"+propre(x.nom)+"</td><td>"+propre(x.telephone)+"</td><td>"+propre(x.statut)+"</td></tr>";});corps+="</table>";}
+if(type==="cycles"){corps="<table><tr><th>Investisseur</th><th>Secteur</th><th>Capital</th><th>Statut</th></tr>";cycles.forEach(d=>{const c=d.data();corps+="<tr><td>"+propre(c.nomInvestisseur)+"</td><td>"+propre(c.activite)+"</td><td>"+(c.capital||0).toLocaleString()+" CDF</td><td>"+propre(c.statut)+"</td></tr>";});corps+="</table><p>Capital confirmé total : <b>"+capital.toLocaleString()+" CDF</b></p>";}
+if(type==="retraits"){corps="<table><tr><th>Nom</th><th>Montant</th><th>Moyen</th><th>Statut</th></tr>";retraits.forEach(d=>{const r=d.data();corps+="<tr><td>"+propre(r.nom)+"</td><td>"+(r.montant||0).toLocaleString()+" CDF</td><td>"+propre(r.moyen)+"</td><td>"+propre(r.statut)+"</td></tr>";});corps+="</table><p>Total payé : <b>"+payes.toLocaleString()+" CDF</b></p>";}
+if(type==="demandes"){corps="<table><tr><th>Nom</th><th>Secteur</th><th>Montant demandé</th><th>Statut</th></tr>";demandes.forEach(d=>{const x=d.data();corps+="<tr><td>"+propre(x.nom)+"</td><td>"+propre(x.categorie)+"</td><td>"+(x.montantDemande||0).toLocaleString()+" CDF</td><td>"+propre(x.statut)+"</td></tr>";});corps+="</table>";}
+const aujourdhui=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+$("zoneRapport").innerHTML=
+"<div class='rapport'>"
++"<div class='rapport-entete'>"
++"<div class='rapport-logo'>"
++"<svg width='170' height='170' viewBox='0 0 170 170'>"
++"<defs><path id='cercleDevise' d='M85,85 m-69,0 a69,69 0 1,1 138,0 a69,69 0 1,1 -138,0'/></defs>"
++"<circle cx='85' cy='85' r='82' fill='none' stroke='#c9a227' stroke-width='2'/>"
++"<circle cx='85' cy='85' r='56' fill='none' stroke='#0a1f3c' stroke-width='1.5'/>"
++"<text font-size='13' fill='#0a1f3c' font-family='Arial' font-weight='bold'><textPath href='#cercleDevise' textLength='432' lengthAdjust='spacingAndGlyphs'>CONFIANCE ★ TRAVAIL ★ TRANSPARENCE ★ </textPath></text>"
++"<image href='IMG-20261220-WA8349.jpg' x='37' y='37' width='96' height='96' clip-path='circle(48px at 48px 48px)'/>"
++"</svg>"
++"<div class='nom'>BINTU <span>KaZi</span> SARL</div>"
++"</div>"
++"<div class='rapport-droite'>Fait à Lubumbashi, le <b>"+aujourdhui+"</b><br><br>Chargé de fournir le rapport :<br><b>"+propre(charge)+"</b></div>"
++"</div>"
++"<h2>"+titres[type]+"</h2>"
++"<div class='destinataire'>Au Directeur Général de BINTU KaZi SARL</div>"
++corps
++"<p style='margin-top:26px'>Fait à Lubumbashi, le "+aujourdhui+"</p>"
++"<p>Le chargé de fournir le rapport<br><br><b>"+propre(charge)+"</b><br>Signature</p>"
++"<div class='rapport-pied'>BINTU KaZi SARL — Siège social : Kinshasa, RDC · Exploitation : Avenue Kazimoto n°11, commune Annexe, Lubumbashi, Haut-Katanga, RDC<br>Site internet : https://wotobenjamin20-png.github.io/bintu-kazi/ · WhatsApp : +243 987 594 935<br>Numéros officiels : Vodacom M-Pesa 0833087123 · Airtel Money 0987594935</div>"
++"</div>";
+cacher();$("zoneRapport").scrollIntoView({behavior:"smooth"});
+}catch(e){cacher();alert(e.message);}
 };
-window.telechargerRapport=()=>{
-  if(!$("zoneRapport").innerHTML){alert("Générez d'abord le rapport");return;}
-  window.print();
-};
-window.chargerAdmin=async()=>{
-  montrer();
-  try{
-    await verifierSuppressionsExpirees();
-    let html="<h3>Utilisateurs</h3>";
-    const utilisateurs=await getDocs(collection(db,"utilisateurs"));
-    utilisateurs.forEach(d=>{const x=d.data();
-      html+="<div class='alerte'><b>"+propre(x.nom)+"</b> — "+propre(x.telephone)+"<br>"+propre(x.email)+"<br>Statut : <b>"+propre(x.statut)+"</b>";
-      if(x.statut==="suppression_programmee"){
-        html+="<div class='chrono'><div class='libelle'>Suppression définitive dans</div><div class='temps compte-rebours' data-fin='"+x.dateSuppressionPrevue+"'>--:--:--</div></div>";
-        html+="Motif : "+propre(x.motifSuppression)+"<br>Prévue le : "+dateFr(x.dateSuppressionPrevue);
-        html+="<button onclick=\"annulerSuppression('"+d.id+"')\">✅ Annuler la suppression</button>";
-        html+="<button class='noir' onclick=\"supprimerMaintenant('"+d.id+"')\">🗑 Supprimer maintenant</button>";
-      }else if(x.statut==="recours_suppression"){
-        html+="<div class='danger'><b>⚖️ Recours en cours d'examen</b><br>"+propre(x.texteRecours)+"</div>";
-        html+="<button onclick=\"traiterRecours('"+d.id+"',true)\">✅ Accepter le recours</button>";
-        html+="<button class='rouge' onclick=\"traiterRecours('"+d.id+"',false)\">❌ Rejeter le recours (24h)</button>";
-      }else{
-        html+="<button class='bleu' onclick=\"envoyerMessagePerso('"+d.id+"','"+propre(x.nom)+"')\">Envoyer un message</button>";
-        if(x.statut!=="verifie")html+="<button onclick=\"changerStatut('"+d.id+"','verifie')\">Valider / Débloquer</button>";
-        if(x.statut!=="bloque")html+="<button class='rouge' onclick=\"changerStatut('"+d.id+"','bloque')\">Bloquer</button>";
-        html+="<button class='noir' onclick=\"supprimerUtilisateur('"+d.id+"','"+propre(x.nom)+"','"+propre(x.telephone)+"')\">⏳ Programmer la suppression</button>";
-      }
-      html+="</div>";});
-    html+="<h3>Cycles et dépôts</h3>";
-    const cycles=await getDocs(collection(db,"cycles"));
-    cycles.forEach(d=>{const c=d.data();
-      html+="<div class='succes'><b>"+propre(c.nomInvestisseur)+"</b> — "+propre(c.activite)+"<br>Capital : "+(c.capital||0).toLocaleString()+" CDF | Épargne "+propre(c.typeEpargne)+"<br>Statut : <b>"+propre(c.statut)+"</b>";
-      if(c.operateurPaiement)html+="<br>Paiement annoncé : "+propre(c.operateurPaiement)+" vers "+propre(c.numeroEntreprise)+"<br>Référence utilisateur : <b>"+propre(c.referencePaiementUser)+"</b>";
-      html+="<br>Identifiant : "+d.id;
-      if(c.statut==="en_attente_paiement"||c.statut==="paiement_a_verifier")html+="<button onclick=\"confirmerDepot('"+d.id+"')\">Confirmer le dépôt reçu</button>";
-      if(c.statut==="cycle_en_cours")html+="<button class='orange' onclick=\"validerResultat('"+d.id+"')\">Valider le résultat réel</button>";
-      html+="</div>";});
-    html+="<h3>Gestion des retraits</h3>";
-    const retraits=await getDocs(collection(db,"retraits"));
-    retraits.forEach(d=>{const r=d.data();
-      html+="<div class='alerte'><b>"+propre(r.nom)+"</b> — "+propre(r.telephone)+"<br>"+(r.montant||0).toLocaleString()+" CDF par "+propre(r.moyen)+"<br>Numéro à payer : <b>"+propre(r.numeroReception||r.telephone)+"</b><br>Statut : <b>"+propre(r.statut)+"</b>";
-      if(r.statut==="en_attente")html+="<button onclick=\"approuverRetrait('"+d.id+"')\">Approuver et réserver</button><button class='rouge' onclick=\"refuserRetrait('"+d.id+"')\">Refuser</button>";
-      if(r.statut==="approuve")html+="<button onclick=\"payerRetrait('"+d.id+"')\">Confirmer le paiement effectué</button>";
-      html+="</div>";});
-    html+="<h3>Demandes de financement</h3>";
-    const demandes=await getDocs(collection(db,"demandes"));
-    demandes.forEach(d=>{const x=d.data(),taux=TAUX[x.categorie]||0,interet=(x.montantDemande||0)*taux/100;
-      html+="<div class='alerte'><b>"+propre(x.nom)+"</b> — "+propre(x.telephone)+"<br>"+propre(x.categorie)+" : "+(x.montantDemande||0).toLocaleString()+" CDF<br>Bénéfice brut visé "+taux+" % : "+interet.toLocaleString()+" CDF<br>Statut : "+propre(x.statut)+"</div>";});
-    $("listeAdmin").innerHTML=html;cacher();
-  }catch(e){cacher();alert(e.message);}
-};
+window.telechargerRapport=()=>{if(!$("zoneRapport").innerHTML){alert("Générez d'abord le rapport");return;}window.print();};
+window.chargerAdmin=async()=>{montrer();try{await verifierSuppressionsExpirees();let html="<h3>Utilisateurs</h3>";const utilisateurs=await getDocs(collection(db,"utilisateurs"));utilisateurs.forEach(d=>{const x=d.data();html+="<div class='alerte'><b>"+propre(x.nom)+"</b> — "+propre(x.telephone)+"<br>"+propre(x.email)+"<br>Statut : <b>"+propre(x.statut)+"</b>";if(x.statut==="suppression_programmee"){html+="<div class='chrono'><div class='libelle'>Suppression définitive dans</div><div class='temps compte-rebours' data-fin='"+x.dateSuppressionPrevue+"'>--:--:--</div></div>";html+="Motif : "+propre(x.motifSuppression)+"<br>Prévue le : "+dateFr(x.dateSuppressionPrevue);html+="<button onclick=\"annulerSuppression('"+d.id+"')\">✅ Annuler la suppression</button>";html+="<button class='noir' onclick=\"supprimerMaintenant('"+d.id+"')\">🗑 Supprimer maintenant</button>";}else if(x.statut==="recours_suppression"){html+="<div class='danger'><b>⚖️ Recours en cours d'examen</b><br>"+propre(x.texteRecours)+"</div>";html+="<button onclick=\"traiterRecours('"+d.id+"',true)\">✅ Accepter le recours</button>";html+="<button class='rouge' onclick=\"traiterRecours('"+d.id+"',false)\">❌ Rejeter le recours (24h)</button>";}else{html+="<button class='bleu' onclick=\"envoyerMessagePerso('"+d.id+"','"+propre(x.nom)+"')\">Envoyer un message</button>";if(x.statut!=="verifie")html+="<button onclick=\"changerStatut('"+d.id+"','verifie')\">Valider / Débloquer</button>";if(x.statut!=="bloque")html+="<button class='rouge' onclick=\"changerStatut('"+d.id+"','bloque')\">Bloquer</button>";html+="<button class='noir' onclick=\"supprimerUtilisateur('"+d.id+"','"+propre(x.nom)+"','"+propre(x.telephone)+"')\">⏳ Programmer la suppression</button>";}html+="</div>";});html+="<h3>Cycles et dépôts</h3>";const cycles=await getDocs(collection(db,"cycles"));cycles.forEach(d=>{const c=d.data();html+="<div class='succes'><b>"+propre(c.nomInvestisseur)+"</b> — "+propre(c.activite)+"<br>Capital : "+(c.capital||0).toLocaleString()+" CDF | Épargne "+propre(c.typeEpargne)+"<br>Statut : <b>"+propre(c.statut)+"</b>";if(c.operateurPaiement)html+="<br>Paiement annoncé : "+propre(c.operateurPaiement)+" vers "+propre(c.numeroEntreprise)+"<br>Référence utilisateur : <b>"+propre(c.referencePaiementUser)+"</b>";html+="<br>Identifiant : "+d.id;if(c.statut==="en_attente_paiement"||c.statut==="paiement_a_verifier")html+="<button onclick=\"confirmerDepot('"+d.id+"')\">Confirmer le dépôt reçu</button>";if(c.statut==="cycle_en_cours")html+="<button class='orange' onclick=\"validerResultat('"+d.id+"')\">Valider le résultat réel</button>";html+="</div>";});html+="<h3>Gestion des retraits</h3>";const retraits=await getDocs(collection(db,"retraits"));retraits.forEach(d=>{const r=d.data();html+="<div class='alerte'><b>"+propre(r.nom)+"</b> — "+propre(r.telephone)+"<br>"+(r.montant||0).toLocaleString()+" CDF par "+propre(r.moyen)+"<br>Numéro à payer : <b>"+propre(r.numeroReception||r.telephone)+"</b><br>Statut : <b>"+propre(r.statut)+"</b>";if(r.statut==="en_attente")html+="<button onclick=\"approuverRetrait('"+d.id+"')\">Approuver et réserver</button><button class='rouge' onclick=\"refuserRetrait('"+d.id+"')\">Refuser</button>";if(r.statut==="approuve")html+="<button onclick=\"payerRetrait('"+d.id+"')\">Confirmer le paiement effectué</button>";html+="</div>";});html+="<h3>Demandes de financement</h3>";const demandes=await getDocs(collection(db,"demandes"));demandes.forEach(d=>{const x=d.data(),taux=TAUX[x.categorie]||0,interet=(x.montantDemande||0)*taux/100;html+="<div class='alerte'><b>"+propre(x.nom)+"</b> — "+propre(x.telephone)+"<br>"+propre(x.categorie)+" : "+(x.montantDemande||0).toLocaleString()+" CDF<br>Bénéfice brut visé "+taux+" % : "+interet.toLocaleString()+" CDF<br>Statut : "+propre(x.statut)+"</div>";});$("listeAdmin").innerHTML=html;cacher();}catch(e){cacher();alert(e.message);}};
 </script>
 </body>
 </html>
